@@ -14,8 +14,9 @@ WHERE  { { ?n iado:hasProvision ?r } UNION { ?r iado:provisionOf ?n }
 INSERT { ?p iado:partOfDocument ?n . ?n iado:hasPart ?p . }
 WHERE  { { ?n iado:hasPart ?p } UNION { ?p iado:partOfDocument ?n } } ;
 
-# R1 a provision starts on the document's effective date, or else on its issue date, unless it says otherwise
-# ("with immediate effect"). For a stub the issue date is an upper bound. Adopting and correcting provisions get
+# R1 a provision starts on its own effectiveFrom date; otherwise it takes the document's entryIntoForceDate,
+# then its issueDate as an operational fallback. The issue-date fallback is not a determination of legal
+# commencement. For a stub the issue date is an upper bound. Adopting and correcting provisions get
 # their date from R2, R3. A provision with no end of its own ends on the document's expiry date, if one is given.
 INSERT { ?r iado:effectiveFrom ?d . }
 WHERE  { ?r iado:provisionOf ?n . ?n iado:entryIntoForceDate ?d .
@@ -68,9 +69,11 @@ WHERE  { ?n iado:hasProvision ?b . ?b iado:replaces|iado:withdraws ?x . ?x iado:
 
 # R5 implicit revision, value by value. Two values match when they have the same scope:
 #   - the same unit, the same base (percentOf) and the same period (paidPer);
-#   - the same SET of items set by their provisions, of groups (the value's own forGroup if stated, else its
-#     provision's appliesTo), of places (the value's own dct:spatial if stated, else its provision's) and of
-#     conditions (the value's own hasCondition together with its provision's hasCondition).
+#   - the same SET of items set by their provisions, of groups (value-level hasTargetGroup/applicableTo when
+#     present, otherwise provision-level applicableTo), of places (value-level dct:spatial when present,
+#     otherwise provision-level dct:spatial), and of conditions (the union of value- and provision-level
+#     hasCondition links). Value-level group/place scope replaces the provision default for that value; it
+#     does not intersect with or narrow that default. Conditions, unlike group/place defaults, are additive.
 # Sets are compared for equality, not overlap: a later rate for staff does not revise a rate that was for staff
 # and pensioners together, and a broader group does not revise a narrower one (no subsumption between groups).
 # A condition is compared by type and value when both are given, else by its printed words (case and spacing
@@ -84,8 +87,10 @@ WHERE  { ?n iado:hasProvision ?b . ?b iado:replaces|iado:withdraws ?x . ?x iado:
 # replace, correct or adopt the earlier one.
 # R5b two values with the same scope, the same effective date and the same issue date but a different amount or
 # wording conflict (iado:conflictsWith); neither revises the other, and shape S20 reports them.
-# R5c a provision whose values revise every value of an earlier provision implicitly replaces it; one that
-# revises only some of them modifies it.
+# R5c a provision implicitly replaces an earlier provision only when the earlier provision is explicitly
+# marked iado:allValuesRecorded true AND every recorded value is revised. Missing/false completeness means
+# completeness is unknown/not established: retain value-level revisions and infer modifies, never
+# implicitlyReplaces. This guards against treating a partial transcription of a schedule as a full replacement.
 INSERT { ?v tmp:base ?b ; tmp:e ?e ; tmp:k ?k . }
 WHERE  { ?r iado:hasValue ?v ; iado:effectiveFrom ?e ; iado:provisionOf/iado:issueDate ?k .
          FILTER NOT EXISTS { ?r iado:knownOnlyByCitation true }
@@ -151,6 +156,7 @@ INSERT { ?new iado:implicitlyReplaces ?old . }
 WHERE  { ?new iado:hasValue/iado:revisesValue/^iado:hasValue ?old . FILTER (?new != ?old)
          FILTER NOT EXISTS { ?old (iado:provisionOf)?/iado:knownOnlyByCitation true }
          FILTER NOT EXISTS { ?new (iado:provisionOf)?/iado:knownOnlyByCitation true }
+         FILTER EXISTS { ?old iado:allValuesRecorded true }
          FILTER NOT EXISTS { ?old iado:hasValue ?v1 . FILTER NOT EXISTS { ?new iado:hasValue/iado:revisesValue ?v1 } }
          FILTER NOT EXISTS { ?new iado:replaces|iado:corrects ?old } } ;
 INSERT { ?new iado:modifies ?old . }
