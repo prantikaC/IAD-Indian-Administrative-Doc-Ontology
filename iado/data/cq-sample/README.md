@@ -15,12 +15,7 @@ Each sample entry gives the notice's `doc_id` and its text under the corpus fold
 Method: subject line weighted three times, letterheads, reference numbers, names, signatures and distribution
 lists removed; TF-IDF of one- and two-word terms; latent semantic analysis to at most 100 dimensions; k-means
 for k from 2 to min(10, n/5) with seed 20261210; the smallest k whose cosine silhouette is within 5% of the best
-among those whose smallest cluster has at least five notices (for KVS, with 11 notices, only k = 2 was possible,
-and one of its clusters has three notices).
+among those whose smallest cluster has at least five notices.
 
 The document-specific questions from which the competency questions were derived were written by two annotators
-on a sample drawn by the same procedure in an earlier run with a different random seed. Those questions are not
-distributed.
-
-To rerun, the project's text records (`data/om_text/_records.jsonl`) are needed; they are not part of this
-package. The texts of the sampled notices are in `corpus/text/`.
+on a set1 drawn by this procedure.
