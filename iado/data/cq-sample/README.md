@@ -7,7 +7,6 @@ The notices of each portal were clustered separately, and two samples were drawn
 | `assignments.csv` | every retained notice with its corpus id (`doc_id`), form, subject and cluster |
 | `report.md`, `silhouette.csv` | per portal: notices retained, the silhouette for each k, the chosen k and example subjects per cluster |
 | `set1/samples.json` | first sample: the two notices nearest each cluster centre (ranks 1-2), 144 notices from 72 clusters |
-| `set2/samples.json` | second sample: ranks 3-4, 143 notices (one cluster has only three notices) |
 | `make_cq_sample.py`, `cluster_departments.py`, `select_cq_samples.py` | the scripts that produced these files |
 
 Each sample entry gives the notice's `doc_id` and its text under the corpus folder (`corpus_text`, e.g.
