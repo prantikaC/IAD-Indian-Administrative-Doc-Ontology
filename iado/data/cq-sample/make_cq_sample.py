@@ -7,7 +7,7 @@ Uses cluster_departments.py and select_cq_samples.py (copied here) with their se
 k from 2 to min(10, n/5), the smallest k whose cosine silhouette is within 5% of the best among the k whose
 smallest cluster has at least five notices, and no second-level split of any cluster. Notices are ranked by
 cosine to their cluster centre, preferring notices with a real subject line and at least 400 characters of
-text; the first sample takes ranks 1-2, the second ranks 3-4. The scripts read the project's text records
+text; the sample takes ranks 1-2. The scripts read the project's text records
 (data/om_text/_records.jsonl), which are not distributed; the texts themselves are in corpus/text/.
 """
 import sys
@@ -21,6 +21,6 @@ out = Path(sys.argv[1])
 cd.SUBSPLIT = {}          # no second-level split (the run in this folder)
 cd.OUT = out
 cd.main()
-for ranks, sub in (("1,2", "set1"), ("3,4", "set2")):
+for ranks, sub in (("1,2", "set1")):
     sys.argv = ["select_cq_samples.py", "--ranks", ranks, "--out", str(out / sub)]
     sel.main()
