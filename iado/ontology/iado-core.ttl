@@ -203,7 +203,7 @@ iado:SubjectDomain a owl:Class ; rdfs:subClassOf skos:Concept ;
 iado:ProvisionKind a owl:Class ; rdfs:subClassOf skos:Concept ;
     rdfs:label "provision kind"@en ; skos:definition "What a provision does."@en .
 iado:Modality a owl:Class ; rdfs:subClassOf skos:Concept ;
-    rdfs:label "modality"@en ; skos:definition "The normative force of a provision for its group: mandatory, permissive, prohibitive, advisory, or none (it informs). Modality says what the provision asks; it does not say whether the provision is valid or still applies."@en .
+    rdfs:label "modality"@en ; skos:definition "The normative force of a provision for its group: mandatory, permissive, prohibitive, requested, advisory, or informative. Requested is distinct from advisory: it records a request to act without stating that the addressee must act. Modality does not say whether the provision is valid or still applies."@en .
 iado:PartKind a owl:Class ; rdfs:subClassOf skos:Concept ;
     rdfs:label "part kind"@en ; skos:definition "The kind of a document part or a legal instrument part."@en .
 iado:AmendmentOperation a owl:Class ; rdfs:subClassOf skos:Concept ;
@@ -445,6 +445,11 @@ iado:statusDerived a owl:DatatypeProperty ;
     skos:definition "True when the document's status and status date were derived by rule R8 rather than stated in the data. A rerun of the rules replaces a derived status and keeps a stated one."@en ;
     rdfs:domain iado:AdministrativeDocument ; rdfs:range xsd:boolean .
 iado:knownOnlyByCitation a owl:DatatypeProperty ;
+
+iado:allValuesRecorded a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "all values recorded"@en ;
+    skos:definition "An explicit assertion that every value stated in the source provision, including every applicable schedule entry, has been recorded in the knowledge graph. Absence means that completeness is unknown."@en ;
+    rdfs:domain iado:Provision ; rdfs:range xsd:boolean .
     rdfs:label "known only by citation"@en ; skos:definition "True for a document or provision known only because another document cites it."@en ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( iado:AdministrativeDocument iado:Provision ) ] ; rdfs:range xsd:boolean .
 
