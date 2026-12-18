@@ -1,0 +1,61 @@
+# Notice -> file for every notice in the examples that has a source file in this
+# repository. Each expression is the English text; each file is the hand-checked transcription that the
+# evidence quotes point to (ex:src-*, declared in context.ttl). Stubs are only cited, so they have no file.
+# Four UGC circular files enclose the O.M. they forward, so one file carries two expressions.
+# ---------- DA chain (DoE O.M.s and the UGC circulars that forward them)
+
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+
+ex:csir-om-2025-05-13 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-csir-cgc ] .
+
+ex:doe-om-2012-04-03 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-3896090 ] .
+
+ex:doe-om-2012-09-28 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-6100406 ] .
+
+ex:doe-om-2013-09-25 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-3799130 ] .
+
+ex:doe-om-2021-10-25 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-3868541 ] .
+
+ex:doe-om-2022-03-31 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-3064138 ] .
+
+ex:doe-om-2024-03-12 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-6265488 ] .
+
+ex:doppw-om-2024-10-30 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-0554849 ] .
+
+ex:dst-om-2023-10-18 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-iacs-wise-phd ] .
+
+ex:iacs-corr-2023-12-21 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-iacs-Rac_21-12-237486 ] .
+
+ex:iacs-om-2022-12-13 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-iacs-student ] .
+
+ex:ugc-circ-2021-11-01 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-3868541 ] .
+
+ex:ugc-circ-2022-04-07 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-3064138 ] .
+
+ex:ugc-circ-2024-03-15 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-6265488 ] .
+
+ex:ugc-circ-2024-11-19 iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-0554849 ] .
+
+ex:src-csir-cgc iado:language "en" .
+
+ex:src-iacs-Rac_21-12-237486 iado:language "en" .
+
+ex:src-iacs-student iado:language "en" .
+
+ex:src-iacs-wise-phd iado:language "en" .
+
+ex:src-ugc-3799130 iado:language "en" .
+
+ex:src-ugc-3896090 iado:language "en" .
+
+ex:src-ugc-6100406 iado:language "en" .
+
+ex:src-ugc-0554849 iado:language "en" .
+
+ex:src-ugc-3064138 iado:language "en" .
+
+ex:src-ugc-3868541 iado:language "en" .
+
+ex:src-ugc-6265488 iado:language "en" .
+

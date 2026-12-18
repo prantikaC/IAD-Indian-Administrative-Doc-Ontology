@@ -1,0 +1,52 @@
+# A notice written in Hindi. ICMR's covering letter of 23.06.2026 sends the AIIMS advertisement of
+# 29.05.2026 (notice-envelopes.ttl) to all ICMR institutes "for information and necessary action".
+# Page 1 of the file is the Hindi letter, page 2 the English advertisement, so the file is tagged with
+# both languages. Quotes keep the Hindi text as printed (including the OCR reading "सचना" for "सूचना").
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:icmr-letter-2026-06-23 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:ServiceAndCareers ;
+    rdfs:label "ICMR covering letter (in Hindi), 23 June 2026"@en ;
+    iado:issueDate "2026-06-23"^^xsd:date ;
+    iado:addressedTo ex:ICMRInstitutes ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-aiims-plio ] ;
+    a iado:Letter ;
+    iado:hasProvision ex:icmr-letter-p1 ;
+    iado:issuedBy ex:ICMR ;
+    iado:documentNumber "सं. E16/73/2022-प्रशासन/E.Office.143839" ;
+    iado:cites ex:aiims-adv-2026-05-29 ;
+    iado:signedBy ex:ICMR-ADG-Admn .
+
+ex:ICMR-ADG-Admn a org:Post ;
+    rdfs:label "Assistant Director-General (Administration), ICMR"@en,
+        "सहायक महानिदेशक (प्रशासन)"@hi ;
+    org:postIn ex:ICMR .
+
+ex:icmr-letter-p1 a iado:Provision ;
+    iado:topicClass iado:Vacancy ;
+    iado:actionText "note the enclosed vacancy circulars and take the necessary action" ;
+    iado:applicableTo ex:ICMRInstitutes ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "अखिल भारतीय आयुर्विज्ञान संस्थान (एम्स), नई दिल्ली में वेतन मैट्रिक्स के स्तर-13 में प्रधान पुस्तकालय एवं सूचना अधिकारी के पद को प्रतिनियुक्ति के आधार पर भरे जाने के संबंध में।"@hi ; iado:evidenceIn ex:src-aiims-plio ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "विभिन्न मंत्रालयों/विभागों से प्राप्त निम्नलिखित पत्र, सचना एवं आवश्यक कार्यवाही के लिए संलग्न है।"@hi ; iado:evidenceIn ex:src-aiims-plio ] .
+
+ex:ICMRInstitutes a iado:InstitutionGroup ;
+    rdfs:label "All ICMR institutes and centres"@en,
+        "परिषद के सभी संस्थान/केन्द्र"@hi ;
+    iado:membershipDefinedBy ex:ICMR .
+
+ex:src-aiims-plio iado:language "hi" .
+
+ex:ICMR a iado:ResearchCouncil ;
+    rdfs:label "Indian Council of Medical Research"@en,
+        "भारतीय आयुर्विज्ञान अनुसंधान परिषद"@hi .
+
+
+# Modality of each provision, read from its wording (must, may, must not, informs).
+ex:icmr-letter-p1 iado:hasModality iado:Mandatory .

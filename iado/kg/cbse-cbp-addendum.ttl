@@ -1,0 +1,107 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# CBSE Notification CBSE/SE/DIR/2026 of 7 January 2026 (cbse-7282d4d93c, dev split), an addendum to Notification
+# No. Skill-147/2025 of 31 December 2025, which scheduled Capacity Building Programmes (CBPs) on skill education.
+# Two changes: the Kolkata programme moves from 17 to 16 January 2026 (p1 announces the new event and replaces the
+# earlier announcement), and the Udaipur programme of 17 January 2026 is postponed with the new date still to be
+# announced (p2 suspends the earlier announcement with no end date). The notification of 31 December 2025 is
+# known only from this addendum (stub), and only its two changed programmes are recorded.
+
+kg:cbse-ntf-2026-01-07 a iado:AdministrativeDocument , iado:Notification ;
+    iado:hasSubjectDomain iado:EducationAndResearch ;
+    iado:hasDocumentCharacteristic iado:Addendum ;
+    rdfs:label "CBSE Notification CBSE/SE/DIR/2026, 7 January 2026 (addendum: schedule of Capacity Building Programmes)" ;
+    iado:issueDate "2026-01-07"^^xsd:date ;
+    iado:issuedBy kg:CBSE ;
+    iado:documentNumber "CBSE/SE/DIR/2026" ;
+    iado:documentTitle "Addendum to Notification No. Skill-147/2025 dated 31.12.2025" ;
+    iado:inContinuationOf kg:cbse-ntf-2025-12-31 ;
+    iado:signedBy kg:CBSE-DirectorSkill ;
+    iado:signatory kg:BiswajitSaha ;
+    iado:copiedTo kg:CBSE-RegionalOffices ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-cbse-7282d4d93c ] ;
+    iado:hasPart kg:cbse-ntf-2026-01-07-item1 , kg:cbse-ntf-2026-01-07-item2 ;
+    iado:hasProvision kg:cbp-p1 , kg:cbp-p2 .
+
+kg:cbse-ntf-2026-01-07-item1 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "1" ;
+    rdfs:label "Preponement of CBP" .
+kg:cbse-ntf-2026-01-07-item2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2" ;
+    rdfs:label "Postponement of CBP" .
+
+kg:CBSE-RegionalOffices a iado:InstitutionGroup ;
+    rdfs:label "Regional Directors, Regional Officers and Heads of Centres of Excellence of CBSE" ; iado:membershipDefinedBy kg:CBSE .
+kg:GDGoenka-Kolkata a iado:School ; rdfs:label "GD Goenka Public School, Dakshineswar, Kolkata" .
+kg:Alok-Udaipur a iado:School ; rdfs:label "Alok Senior Secondary School, Hiran Magri, Udaipur" .
+
+kg:cbp-kolkata-new a iado:Training ;
+    rdfs:label "CBSE Capacity Building Programme on skill education, Kolkata (new date)" ;
+    iado:organisedBy kg:CBSE ;
+    iado:openTo kg:CBSEAffiliatedSchools ;
+    iado:venue "GD Goenka Public School, Dakshinewar, 48 A, Bidyayatan Sarani, Kolkata, West Bengal" ;
+    iado:startDate "2026-01-16"^^xsd:date .
+
+kg:cbp-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:cbse-ntf-2026-01-07-item1 ;
+    iado:applicableTo kg:CBSEAffiliatedSchools ;
+    iado:announces kg:cbp-kolkata-new ;
+    iado:replaces kg:cbp-kolkata-old-prov ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The Capacity Building Programme scheduled to be held on 17th January 2026 at GD Goenka Public School, Dakshinewar, 48 A, Bidyayatan Sarani, Kolkata, West Bengal, has been preponed and shall now be held on 16th January 2026." ; iado:evidenceIn kg:src-cbse-7282d4d93c ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "All other details w.r.t the venue remains unchanged." ; iado:evidenceIn kg:src-cbse-7282d4d93c ] .
+
+kg:cbp-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:cbse-ntf-2026-01-07-item2 ;
+    iado:applicableTo kg:CBSEAffiliatedSchools ;
+    iado:suspends kg:cbp-udaipur-old-prov ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The Capacity Building Programme scheduled to be held on 17th January 2026 at Alok Senior Secondary School, Hiran Magri Sec. 11, Udaipur, Rajasthan, has been postponement and new date for the same shall be announced in due course." ; iado:evidenceIn kg:src-cbse-7282d4d93c ] .
+
+# ---------- Notification No. Skill-147/2025 of 31 December 2025, known from this addendum (stub)
+
+kg:cbse-ntf-2025-12-31 a iado:AdministrativeDocument ;
+    a iado:Notification ;
+    rdfs:label "CBSE Notification No. Skill-147/2025, 31 December 2025 (Capacity Building Programmes)" ;
+    iado:issueDate "2025-12-31"^^xsd:date ;
+    iado:issuedBy kg:CBSE ;
+    iado:documentNumber "Skill-147/2025" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision kg:cbp-kolkata-old-prov , kg:cbp-udaipur-old-prov .
+
+kg:cbp-kolkata-old a iado:Training ;
+    rdfs:label "CBSE Capacity Building Programme on skill education, Kolkata (original date)" ;
+    iado:organisedBy kg:CBSE ;
+    iado:openTo kg:CBSEAffiliatedSchools ;
+    iado:startDate "2026-01-17"^^xsd:date .
+kg:cbp-udaipur-old a iado:Training ;
+    rdfs:label "CBSE Capacity Building Programme on skill education, Udaipur" ;
+    iado:organisedBy kg:CBSE ;
+    iado:openTo kg:CBSEAffiliatedSchools ;
+    iado:venue "Alok Senior Secondary School, Hiran Magri Sec. 11, Udaipur, Rajasthan" ;
+    iado:startDate "2026-01-17"^^xsd:date .
+
+kg:cbp-kolkata-old-prov a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo kg:CBSEAffiliatedSchools ;
+    iado:announces kg:cbp-kolkata-old ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The Capacity Building Programme scheduled to be held on 17th January 2026 at GD Goenka Public School" ; iado:evidenceIn kg:src-cbse-7282d4d93c ] .
+kg:cbp-udaipur-old-prov a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo kg:CBSEAffiliatedSchools ;
+    iado:announces kg:cbp-udaipur-old ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The Capacity Building Programme scheduled to be held on 17th January 2026 at Alok Senior Secondary School" ; iado:evidenceIn kg:src-cbse-7282d4d93c ] .
+
+kg:src-cbse-7282d4d93c a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/cbse/cbse-7282d4d93c.pdf" ;
+    iado:sourceURL "https://cbseacademic.nic.in/web_material/Notifications/2026/08_Notification_2026.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "7282d4d93c0acf83414fe8f1de8a95bda196c9f900bf331df097e063cffaa1dd"^^xsd:hexBinary ] .

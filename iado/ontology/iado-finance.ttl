@@ -1,0 +1,46 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://w3id.org/iado/finance> a owl:Ontology ;
+    owl:imports <https://w3id.org/iado/core> ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/finance> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO finance and procurement"@en ;
+    dct:description "Fees, penalties, grants to bodies, and procurement under the financial rules."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-15" .
+
+iado:Fee a owl:Class ; rdfs:subClassOf iado:Charge ;
+    rdfs:label "fee"@en ;
+    skos:definition "An amount that people or bodies pay for a service, an application or an examination."@en .
+
+iado:Penalty a owl:Class ; rdfs:subClassOf iado:Charge ;
+    rdfs:label "penalty"@en ;
+    skos:definition "An amount payable for a breach, such as a late fee or a fine."@en .
+
+iado:GrantInAid a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "grant-in-aid"@en ;
+    skos:definition "Money that a ministry or council releases to a body for its expenses."@en .
+
+iado:Procurement a owl:Class ; rdfs:subClassOf iado:Topic ;
+    rdfs:label "procurement"@en ;
+    skos:definition "The purchase of goods, works or services by a body under the financial rules, such as through GeM."@en .
+
+# Hindi labels
+iado:Fee rdfs:label "शुल्क"@hi .
+iado:GrantInAid rdfs:label "सहायता अनुदान"@hi .
+iado:Penalty rdfs:label "शास्ति"@hi .
+iado:Procurement rdfs:label "प्रापण"@hi .
+
+# Term status (written by scripts/term_evidence.py from the use of each term; do not edit by hand)
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+iado:Fee vs:term_status "stable" .
+iado:GrantInAid vs:term_status "unstable" .
+iado:Penalty vs:term_status "testing" .
+iado:Procurement vs:term_status "unstable" .

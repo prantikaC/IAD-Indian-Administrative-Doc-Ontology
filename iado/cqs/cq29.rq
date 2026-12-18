@@ -1,0 +1,17 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ29 Which bodies did ministry M administer, and which ministry administers them now that M was renamed or merged?
+# Test: M = Ministry of Human Resource Development; the rename must have evidence; each body is returned with the passage that states its ministry, if a source in the examples has one
+
+SELECT ?body ?ministryNow ?bodyEvidence WHERE {
+  ?event org:originalOrganization ex:MHRD ; org:resultingOrganization ?ministryNow .
+  FILTER EXISTS { ?event iado:hasEvidence ?renameEvidence }
+  ?body iado:hasAdministrativeMinistry ?ministryNow .
+  OPTIONAL { ?body iado:hasEvidence/iado:quotedText ?bodyEvidence . FILTER (CONTAINS(?bodyEvidence, "Ministry of Education")) }
+}

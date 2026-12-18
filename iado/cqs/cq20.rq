@@ -1,0 +1,19 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ20 Which provisions hold until further orders and are still in force?
+# Test: all provisions; today = 2026-12-18; stubs and provisions not yet started excluded
+
+SELECT ?provision ?value WHERE {
+  VALUES ?day { "2026-12-18"^^xsd:date }
+  ?provision iado:validity "until further orders" ; iado:effectiveFrom ?from .
+  FILTER(?from <= ?day)
+  FILTER NOT EXISTS { ?provision (iado:provisionOf)?/iado:knownOnlyByCitation true }
+  FILTER NOT EXISTS { ?provision (iado:endedOn|iado:effectiveUntil) ?until . FILTER (?until <= ?day) }
+  OPTIONAL { ?provision iado:hasValue/iado:amount ?value }
+}

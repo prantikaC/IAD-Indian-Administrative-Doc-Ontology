@@ -1,0 +1,29 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ9 What value did item I have for group G on date D, counting only documents issued on or before date K?
+# Test: I = DA rate, G = Central Government employees, D = K = 2022-02-15 (the original test on 2021-09-01 was dropped: its answer, 28%, rests on the order of 20 July 2021, which is in the test split); as for CQ8, counting only orders, revisions and withdrawals issued on or before K
+
+SELECT ?order ?value ?from ?issued WHERE {
+  VALUES ?cut { "2022-02-15"^^xsd:date }
+  VALUES ?day { "2022-02-15"^^xsd:date }
+  ?r iado:regulates ex:DArate ; iado:applicableTo ex:CentralGovtEmployees ;
+     iado:hasValue ?entry ; iado:effectiveFrom ?from ; iado:provisionOf ?order .
+  ?order iado:issuedBy ex:DoE ; iado:issueDate ?issued .
+  ?entry iado:amount ?value ; iado:percentOf ex:BasicPay .
+  FILTER (?from <= ?day && ?issued <= ?cut)
+  FILTER NOT EXISTS { ?order iado:knownOnlyByCitation true }
+  FILTER NOT EXISTS { ?r iado:knownOnlyByCitation true }
+  FILTER NOT EXISTS { ?r iado:effectiveUntil ?end . FILTER(?end <= ?day) }
+  FILTER NOT EXISTS { ?w iado:withdraws ?r ; iado:effectiveFrom ?wf ; iado:provisionOf/iado:issueDate ?wi . FILTER (?wf <= ?day && ?wi <= ?cut) }
+  FILTER NOT EXISTS {
+    ?later iado:revisesValue+ ?entry .
+    ?q iado:hasValue ?later ; iado:effectiveFrom ?since ; iado:provisionOf/iado:issueDate ?issued2 .
+    FILTER (?since <= ?day && ?issued2 <= ?cut)
+  }
+}

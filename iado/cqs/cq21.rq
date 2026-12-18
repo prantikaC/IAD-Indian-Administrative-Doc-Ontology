@@ -1,0 +1,15 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ21 Which fixed-term provisions end before date D?
+# Test: D = 2027-12-31
+
+SELECT ?provision ?until WHERE {
+  ?provision iado:validity "fixed term" ; iado:effectiveUntil ?until .
+  FILTER (?until < "2027-12-31"^^xsd:date)
+}

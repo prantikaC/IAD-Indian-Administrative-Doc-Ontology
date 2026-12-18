@@ -1,0 +1,17 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ11 What must group G do under document N, and by when?
+# Test: G = Central Ministries, N = D.O. letter of 7.09.2026 on Swachhata Hi Seva 2026; G is the group the action is assigned to; mandatory actions only
+
+SELECT ?action ?due ?cutoff WHERE {
+  VALUES (?document ?group) { (ex:shs-do-2026-09-07 ex:CentralMinistries) }
+  ?document iado:hasProvision ?r .
+  ?r iado:actionAssignedTo ?group ; iado:hasModality iado:Mandatory ; iado:actionText ?action .
+  OPTIONAL { ?r iado:deadline ?due } OPTIONAL { ?r iado:deadlineAt ?cutoff }
+}

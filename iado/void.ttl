@@ -1,0 +1,58 @@
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# VoID and DCAT description of the IADO release: the ontology, the example graphs and the curated knowledge
+# graph. Triple counts are for the Turtle files of release 1.0.0, each folder parsed on its own.
+
+@base <https://w3id.org/iado/void> .
+
+<> a void:DatasetDescription , dcat:Catalog ;
+    dct:title "IADO release 1.0.0: ontology, examples and knowledge graph"@en ;
+    dct:creator "Prantika Chakraborty" , "Debarshi Kumar Sanyal" ;
+    dct:publisher "Indian Association for the Cultivation of Science, Kolkata" ;
+    dct:issued "2026-12-16"^^xsd:date ;
+    dct:modified "2026-12-18"^^xsd:date ;
+    dcat:dataset <#ontology> , <#examples> , <#kg> ;
+    rdfs:seeAlso <https://github.com/prantikaC/IADO-Indian-Administrative-Doc-Ontology> .
+
+<#ontology> a dcat:Dataset ;
+    dct:title "IADO: Indian Administrative Documents Ontology"@en ;
+    dct:description "OWL 2 DL ontology of the administrative documents of Indian public bodies: a core, eight domain modules, an optional legal module and alignments."@en ;
+    dct:identifier "https://w3id.org/iado" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:hasVersion <https://w3id.org/iado/1.0.0> ;
+    dcat:landingPage <https://w3id.org/iado> ;
+    dcat:distribution [ a dcat:Distribution ;
+        dcat:downloadURL <https://raw.githubusercontent.com/prantikaC/IADO-Indian-Administrative-Doc-Ontology/main/iado/ontology/iado.ttl> ;
+        dcat:mediaType "text/turtle" ] .
+
+<#examples> a void:Dataset , dcat:Dataset ;
+    dct:title "IADO example graphs"@en ;
+    dct:description "Hand-written example graphs, one per case, that the competency-question tests run on. Every source is a dev-split document of the corpus."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:rights "Quotations from source documents keep the terms of their publishers."@en ;
+    void:vocabulary <https://w3id.org/iado#> ;
+    void:uriSpace "https://w3id.org/iado/example/" ;
+    void:triples 3906 ;
+    void:entities 536 ;
+    void:classes 71 ;
+    dcat:distribution [ a dcat:Distribution ;
+        dcat:accessURL <https://github.com/prantikaC/IADO-Indian-Administrative-Doc-Ontology/tree/main/iado/examples> ;
+        dcat:mediaType "text/turtle" ] .
+
+<#kg> a void:Dataset , dcat:Dataset ;
+    dct:title "IADO curated knowledge graph"@en ;
+    dct:description "A knowledge graph of 15 source files (17 documents read in full, 77 provisions, 9 cited-only documents), modelled by hand in IADO. Every provision and value carries a quotation from its source and each source file its SHA-256."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:rights "Quotations from source documents keep the terms of their publishers."@en ;
+    void:vocabulary <https://w3id.org/iado#> ;
+    void:uriSpace "https://w3id.org/iado/kg/" ;
+    void:triples 2572 ;
+    void:entities 435 ;
+    void:classes 63 ;
+    dcat:distribution [ a dcat:Distribution ;
+        dcat:accessURL <https://github.com/prantikaC/IADO-Indian-Administrative-Doc-Ontology/tree/main/iado/kg> ;
+        dcat:mediaType "text/turtle" ] .

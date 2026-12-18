@@ -1,0 +1,28 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ44 What value does item I take under each condition, and which document sets it?
+# Test: I = HRA for Central Government employees; provisions not ended by 2026-12-18 (no end date on or before it); stubs excluded
+
+SELECT DISTINCT ?document ?provision ?item ?entry ?value ?text ?action ?shared ?local ?exception WHERE {
+  VALUES (?item0 ?day) { (ex:HRA-CG "2026-12-18"^^xsd:date) }
+  ?provision iado:regulates ?item0 ; iado:provisionOf ?document .
+  FILTER NOT EXISTS { ?document iado:knownOnlyByCitation true }
+  FILTER NOT EXISTS { ?provision iado:knownOnlyByCitation true }
+  FILTER NOT EXISTS { ?provision iado:endedOn|iado:effectiveUntil ?u . FILTER (?u <= ?day) }
+  OPTIONAL { ?provision iado:actionText ?action } OPTIONAL { ?provision iado:regulates ?item }
+  OPTIONAL { ?provision iado:hasCondition ?pc . OPTIONAL { ?pc iado:conditionValue ?pv } OPTIONAL { ?pc iado:conditionText ?pt } OPTIONAL { ?pc iado:hasConditionType ?pk } BIND(COALESCE(?pv,?pt,?pk,?pc) AS ?shared) }
+  OPTIONAL { ?provision iado:exceptFor ?exception }
+  OPTIONAL { ?provision iado:hasValue ?entry .
+    OPTIONAL { ?entry iado:amount ?value } OPTIONAL { ?entry iado:textValue ?text }
+    OPTIONAL { ?entry iado:hasCondition ?vc . OPTIONAL { ?vc iado:conditionValue ?vv } OPTIONAL { ?vc iado:conditionText ?vt } OPTIONAL { ?vc iado:hasConditionType ?vk } BIND(COALESCE(?vv,?vt,?vk,?vc) AS ?local) }
+    OPTIONAL { ?entry iado:hasTargetGroup|iado:applicableTo ?vg }
+    OPTIONAL { ?entry dct:spatial ?vp }
+  }
+  FILTER(BOUND(?entry))
+}

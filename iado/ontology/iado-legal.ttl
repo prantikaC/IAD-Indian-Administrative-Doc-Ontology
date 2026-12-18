@@ -1,0 +1,76 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+
+<https://w3id.org/iado/legal> a owl:Ontology ;
+    owl:imports <https://w3id.org/iado/core> ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/legal> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO legal: legal instruments and their parts"@en ;
+    dct:description "Acts, statutory rules, regulations, policies, handbooks and guidelines under which administrative documents are issued, and their numbered parts, which documents cite, clarify and amend. Optional: the core does not depend on this module. It records what instruments exist and which of their parts a document changes; it does not record whether an instrument is legally valid or in force."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-16" .
+
+iado:LegalInstrument a owl:Class ;
+    rdfs:label "legal instrument"@en ;
+    skos:definition "An act, set of statutory rules, regulation, policy, handbook or guideline under which administrative documents are issued and which documents may amend. It is cited as a whole or by its parts. Identity: the instrument is the work, which stays the same through its amendments; its versions over time are not separate instruments, and its text on a date follows from the text amendments made to its parts."@en ;
+    skos:example "Foreign Trade Policy 2023; IRDAI (Insurance Products) Regulations, 2024; Central Civil Services (Leave) Rules, 1972; General Financial Rules, 2017."@en .
+iado:Act a owl:Class ; rdfs:subClassOf iado:LegalInstrument ;
+    rdfs:label "act"@en ; skos:definition "A law passed by Parliament or a state legislature."@en ;
+    skos:example "Foreign Trade (Development and Regulation) Act, 1992; Insurance Act, 1938; Right to Information Act, 2005."@en .
+iado:StatutoryRules a owl:Class ; rdfs:subClassOf iado:LegalInstrument ;
+    rdfs:label "statutory rules"@en ; skos:definition "Rules made by the government under an act, such as service, leave, pension or financial rules."@en .
+iado:Regulation a owl:Class ; rdfs:subClassOf iado:LegalInstrument ;
+    rdfs:label "regulation"@en ; skos:definition "Regulations that a statutory body makes under its act."@en .
+iado:Policy a owl:Class ; rdfs:subClassOf iado:LegalInstrument ;
+    rdfs:label "policy"@en ; skos:definition "A national or sectoral policy, such as the Foreign Trade Policy."@en .
+iado:Handbook a owl:Class ; rdfs:subClassOf iado:LegalInstrument ;
+    rdfs:label "handbook"@en ; skos:definition "A book of procedures issued with a policy or rules, such as the Handbook of Procedures of the Foreign Trade Policy or a manual of procurement."@en .
+iado:Guideline a owl:Class ; rdfs:subClassOf iado:LegalInstrument ;
+    rdfs:label "guideline"@en ; skos:definition "Guidelines that a body issues to explain how a rule or scheme works."@en .
+
+iado:LegalInstrumentPart a owl:Class ;
+    rdfs:label "legal instrument part"@en ;
+    skos:definition "A numbered part of a legal instrument, such as a chapter, section, rule, paragraph, clause or schedule, as it can be cited or amended. Its kind is given by iado:hasPartKind. Identity: a part belongs to the instrument as a work, not to one version of it, so paragraph 2.53 stays the same part when a document changes its words; each change is a text amendment that targets the part."@en ;
+    skos:example "Rule 54 of the CCS (Pension) Rules, 1972; paragraph 2.53 of the Foreign Trade Policy 2023; Schedule I of the ITC(HS) import policy."@en .
+
+iado:issuedUnder a owl:ObjectProperty ;
+    rdfs:label "issued under"@en ; skos:definition "The legal instrument, or the part of one, under which the document is issued."@en ;
+    rdfs:domain iado:AdministrativeDocument ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( iado:LegalInstrument iado:LegalInstrumentPart ) ] .
+iado:partOfInstrument a owl:ObjectProperty ;
+    rdfs:label "part of instrument"@en ; skos:definition "The instrument of which this is a part."@en ;
+    rdfs:domain iado:LegalInstrumentPart ; rdfs:range iado:LegalInstrument .
+
+# An instrument and its parts are neither documents of the corpus, their parts, provisions, values, groups or
+# bodies, nor each other.
+[] a owl:AllDisjointClasses ; owl:members ( iado:LegalInstrument iado:LegalInstrumentPart iado:AdministrativeDocument
+    iado:DocumentPart iado:SourceDocument iado:SourceCopy iado:EvidenceSpan iado:ContactPoint iado:Provision iado:Value
+    iado:Condition iado:RegulatedItem iado:Topic iado:GovernmentScheme iado:TargetGroup iado:Event iado:TextAmendment iado:PublishedList
+    skos:Concept ) .
+iado:LegalInstrument owl:disjointWith org:Organization . iado:LegalInstrumentPart owl:disjointWith org:Organization .
+
+# Hindi labels
+iado:Act rdfs:label "अधिनियम"@hi .
+iado:Guideline rdfs:label "दिशानिर्देश"@hi .
+iado:LegalInstrument rdfs:label "विधिक लिखत"@hi .
+iado:Policy rdfs:label "नीति"@hi .
+iado:Regulation rdfs:label "विनियम"@hi .
+iado:StatutoryRules rdfs:label "सांविधिक नियम"@hi .
+
+# Term status (written by scripts/term_evidence.py from the use of each term; do not edit by hand)
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+iado:Act vs:term_status "testing" .
+iado:Guideline vs:term_status "unstable" .
+iado:Handbook vs:term_status "stable" .
+iado:LegalInstrument vs:term_status "stable" .
+iado:LegalInstrumentPart vs:term_status "stable" .
+iado:Policy vs:term_status "stable" .
+iado:Regulation vs:term_status "unstable" .
+iado:StatutoryRules vs:term_status "unstable" .
+iado:issuedUnder vs:term_status "stable" .
+iado:partOfInstrument vs:term_status "stable" .

@@ -1,0 +1,46 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Shared context of the IADO knowledge graph of 15 notices (iado/kg/): the bodies, posts and groups that more
+# than one notice names, and the government above them. Each notice file adds its own.
+
+kg:GoI a org:FormalOrganization ; rdfs:label "Government of India" .
+
+kg:MoF a iado:Ministry ; rdfs:label "Ministry of Finance" ; org:subOrganizationOf kg:GoI .
+kg:MoPPGP a iado:Ministry ; rdfs:label "Ministry of Personnel, Public Grievances and Pensions" ; org:subOrganizationOf kg:GoI .
+kg:MoST a iado:Ministry ; rdfs:label "Ministry of Science and Technology" ; org:subOrganizationOf kg:GoI .
+kg:MoE a iado:Ministry ; rdfs:label "Ministry of Education (earlier Ministry of Human Resource Development)" ; org:subOrganizationOf kg:GoI .
+kg:MoHFW a iado:Ministry ; rdfs:label "Ministry of Health and Family Welfare" ; org:subOrganizationOf kg:GoI .
+kg:MoAFW a iado:Ministry ; rdfs:label "Ministry of Agriculture and Farmers Welfare" ; org:subOrganizationOf kg:GoI .
+
+kg:DoE a iado:Department ; rdfs:label "Department of Expenditure" ; org:subOrganizationOf kg:MoF .
+kg:DoPPW a iado:Department ; rdfs:label "Department of Pension and Pensioners' Welfare" ; org:subOrganizationOf kg:MoPPGP .
+kg:DST a iado:Department ; rdfs:label "Department of Science and Technology" ; org:subOrganizationOf kg:MoST .
+kg:DHR a iado:Department ; rdfs:label "Department of Health Research" ; org:subOrganizationOf kg:MoHFW .
+kg:DoEdu-1993 a iado:Department ; rdfs:label "Department of Education, Ministry of Human Resource Development" ;
+    org:subOrganizationOf kg:MoE .
+
+kg:ICMR a iado:ResearchCouncil ; rdfs:label "Indian Council of Medical Research" ; org:subOrganizationOf kg:DHR ;
+    iado:hasAdministrativeMinistry kg:MoHFW .
+kg:ICAR a iado:ResearchCouncil ; rdfs:label "Indian Council of Agricultural Research" ;
+    iado:hasAdministrativeMinistry kg:MoAFW .
+kg:CSIR a iado:ResearchCouncil ; rdfs:label "Council of Scientific and Industrial Research" ;
+    iado:hasAdministrativeMinistry kg:MoST .
+kg:CSIR-HRDG a org:OrganizationalUnit ; rdfs:label "CSIR Human Resource Development Group" ; org:subOrganizationOf kg:CSIR .
+kg:UGC a iado:Regulator ; rdfs:label "University Grants Commission" ; iado:hasAdministrativeMinistry kg:MoE .
+kg:AICTE a iado:Regulator ; rdfs:label "All India Council for Technical Education" ; iado:hasAdministrativeMinistry kg:MoE .
+kg:IRDAI a iado:Regulator ; rdfs:label "Insurance Regulatory and Development Authority of India" ; iado:hasAdministrativeMinistry kg:MoF .
+kg:CBSE a iado:SchoolBoard ; rdfs:label "Central Board of Secondary Education" ; iado:hasAdministrativeMinistry kg:MoE .
+kg:IACS a iado:Institute ; rdfs:label "Indian Association for the Cultivation of Science (deemed to be university)" ;
+    iado:hasAdministrativeMinistry kg:MoST .
+
+kg:CentralGovtEmployees a iado:StaffGroup ; rdfs:label "Central Government employees" ; iado:membershipDefinedBy kg:GoI .
+
+kg:CBSE-DirectorSkill a org:Post ; rdfs:label "Professor and Director (Skill Education), CBSE" ; org:postIn kg:CBSE .
+kg:BiswajitSaha a prov:Person ; rdfs:label "Dr. Biswajit Saha" ; iado:holdsPost kg:CBSE-DirectorSkill .
+kg:CBSEAffiliatedSchools a iado:InstitutionGroup ; rdfs:label "Schools affiliated to CBSE" ; iado:membershipDefinedBy kg:CBSE .

@@ -1,0 +1,28 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+
+# CQ42 Who is the current chair of committee Y, and who was the one before?
+# Test: Y = CSIR Central Grievance Committee, today = 2026-12-12; the chair on that day and the one before; an unbound predecessor means unknown
+
+SELECT DISTINCT ?person ?from ?end ?previous ?earlier WHERE {
+  VALUES ?day { "2026-12-12"^^xsd:date }
+  ?seat a iado:Chair ; org:postIn ex:CSIR-CGC .
+  ?r iado:makes ?a ; iado:effectiveFrom ?from . ?a a iado:Appointment ; iado:concernsPerson ?person ; iado:concernsPost ?seat .
+  OPTIONAL { ?r iado:endedOn ?actual } OPTIONAL { ?r iado:effectiveUntil ?expiry }
+  BIND(COALESCE(?actual,?expiry) AS ?end)
+  FILTER (?from <= ?day && (!BOUND(?end) || ?end > ?day))
+  FILTER NOT EXISTS { ?r (iado:provisionOf)?/iado:knownOnlyByCitation true }
+  OPTIONAL {
+    ?r iado:effectiveFrom ?start . ?chair a iado:Chair ; org:postIn ex:CSIR-CGC .
+    ?old iado:makes ?b ; iado:effectiveFrom ?earlier .
+    ?b a iado:Appointment ; iado:concernsPerson ?previous ; iado:concernsPost ?chair .
+    FILTER (?earlier < ?start)
+    FILTER NOT EXISTS { ?old (iado:provisionOf)?/iado:knownOnlyByCitation true }
+    FILTER NOT EXISTS { ?mid iado:makes ?other ; iado:effectiveFrom ?dt .
+      ?other a iado:Appointment ; iado:concernsPost ?post . ?post a iado:Chair ; org:postIn ex:CSIR-CGC .
+      FILTER NOT EXISTS { ?mid (iado:provisionOf)?/iado:knownOnlyByCitation true }
+      FILTER (?dt > ?earlier && ?dt < ?start) }
+  }
+}

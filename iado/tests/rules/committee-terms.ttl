@@ -1,0 +1,86 @@
+# Committees (CQ39-CQ43): c1 is constituted for two years in 2022 and re-constituted early in 2023 (r2 replaces
+# r1); c2 is constituted for two years in 2022 and dissolved in 2023 (d withdraws r3). P sits on c1 in both terms.
+# The printed end of a fixed-term rule stays as stated, so an early end is still visible.
+# expect: ASK { t:r1 iado:effectiveUntil "2024-01-01"^^xsd:date . t:r3 iado:effectiveUntil "2024-03-01"^^xsd:date }
+# expect: ASK { { SELECT (COUNT(DISTINCT ?r) AS ?k) WHERE { ?r iado:constitutes t:c1 } } FILTER (?k = 2) }
+# expect: ASK { { SELECT (COUNT(DISTINCT ?r) AS ?k) WHERE { ?r iado:makes ?a . ?a iado:concernsPerson t:P ; iado:concernsPost ?s . ?s org:postIn t:c1 } } FILTER (?k = 2) }
+# expect: ASK { { SELECT (COUNT(DISTINCT ?c) AS ?k) WHERE { ?r iado:constitutes ?c ; iado:effectiveUntil ?u . ?x iado:withdraws|iado:replaces ?r ; iado:effectiveFrom ?e . FILTER (?e < ?u) } } FILTER (?k = 2) }
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:n1 a iado:AdministrativeDocument ;
+    iado:issueDate "2022-01-01"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:m1,
+        t:r1 ;
+    iado:issuedBy t:B .
+
+t:n2 a iado:AdministrativeDocument ;
+    iado:issueDate "2023-06-01"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:m2,
+        t:r2 ;
+    iado:issuedBy t:B .
+
+t:n3 a iado:AdministrativeDocument ;
+    iado:issueDate "2022-03-01"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:r3 ;
+    iado:issuedBy t:B .
+
+t:n4 a iado:AdministrativeDocument ;
+    iado:issueDate "2023-09-01"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:d ;
+    iado:issuedBy t:B .
+
+t:a1 a iado:Appointment ;
+    iado:concernsPerson t:P ;
+    iado:concernsPost t:s1 .
+
+t:a2 a iado:Appointment ;
+    iado:concernsPerson t:P ;
+    iado:concernsPost t:s1 .
+
+t:c2 a iado:Committee .
+
+t:d a iado:Provision ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:withdraws t:r3 .
+
+t:m2 a iado:Provision ;
+    iado:effectiveUntil "2025-06-01"^^xsd:date ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:makes t:a2 ;
+    iado:replaces t:m1 .
+
+t:r2 a iado:Provision ;
+    iado:constitutes t:c1 ;
+    iado:effectiveUntil "2025-06-01"^^xsd:date ;
+    iado:hasProvisionKind iado:ConstitutionKind ;
+    iado:replaces t:r1 .
+
+t:m1 a iado:Provision ;
+    iado:effectiveUntil "2024-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:makes t:a1 .
+
+t:r1 a iado:Provision ;
+    iado:constitutes t:c1 ;
+    iado:effectiveUntil "2024-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:ConstitutionKind .
+
+t:r3 a iado:Provision ;
+    iado:constitutes t:c2 ;
+    iado:effectiveUntil "2024-03-01"^^xsd:date ;
+    iado:hasProvisionKind iado:ConstitutionKind .
+
+t:s1 a iado:Chair ;
+    org:postIn t:c1 .
+
+t:c1 a iado:Committee .
+

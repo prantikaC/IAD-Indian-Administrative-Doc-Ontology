@@ -1,0 +1,9 @@
+# expect: inconsistent
+# Entitlement and Charge are disjoint, so nothing is both a fee and pay.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+
+t:x a iado:Fee,
+        iado:Pay .
+

@@ -1,0 +1,19 @@
+PREFIX iado: <https://w3id.org/iado#>
+PREFIX kg:   <https://w3id.org/iado/kg/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# U5 Which earlier documents do the documents in set S rely on that are known only from a citation?
+# Test: the five documents of this use case.
+
+SELECT DISTINCT ?doc ?relation ?earlier ?earlierDate WHERE {
+  VALUES ?doc { kg:csir-om-2023-09-27 kg:doe-om-2025-06-05 kg:iacs-om-2025-06-18 kg:dst-om-2024-04-18
+                kg:doe-idnote-2023-12-13 }
+  { ?doc ?relation ?earlier }
+  UNION
+  { ?doc iado:hasProvision ?p . ?p ?relation ?ep . ?earlier iado:hasProvision ?ep }
+  ?earlier iado:knownOnlyByCitation true .
+  OPTIONAL { ?earlier iado:issueDate ?earlierDate }
+  FILTER (?relation != iado:hasProvision)
+}
+ORDER BY ?doc ?earlierDate

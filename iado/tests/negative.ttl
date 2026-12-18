@@ -1,0 +1,146 @@
+# Deliberately broken data. iado/scripts/check_iado.py runs the rules, then the shapes, and expects
+# each shape marked below to fire.
+# S1: two issue dates, no issuer
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:asg a iado:Appointment .
+
+t:cmt a iado:Committee .
+
+t:dup1 a iado:Provision ;
+    iado:applicableTo t:group ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:provisionOf t:new-om ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "DA shall be paid at 31%." ; iado:evidenceIn t:src ] ;
+    iado:regulates t:item2 .
+
+t:dup2 a iado:Provision ;
+    iado:applicableTo t:group ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:provisionOf t:new-om ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "da shall be paid at 31%" ; iado:evidenceIn t:src ] ;
+    iado:regulates t:item2 ;
+    iado:supersedesAllEarlierOn iado:HouseRentAllowance .
+
+t:empty a iado:Provision ;
+    iado:provisionOf t:new-om ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the following" ; iado:evidenceIn t:src ] .
+
+t:future-om a iado:AdministrativeDocument ;
+    iado:issueDate "2099-01-01"^^xsd:date ;
+    a iado:Circular ;
+    iado:issuedBy t:org ;
+    iado:documentNumber "X/3" .
+
+t:lonely a iado:StaffGroup .
+
+t:merge a org:ChangeEvent ;
+    org:originalOrganization t:org .
+
+t:neg a iado:Provision ;
+    iado:applicableTo t:group ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:provisionOf t:new-om ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "minus forty-six" ; iado:evidenceIn t:src ] ;
+    iado:regulates t:item2 ;
+    iado:hasValue t:neg-v .
+
+t:orphan a iado:SourceCopy .
+
+t:vac a iado:Vacancy ;
+    iado:numberOfPosts 2 .
+
+t:bad-om a iado:AdministrativeDocument ;
+    iado:issueDate "2020-01-01"^^xsd:date,
+        "2020-02-01"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:r-old ;
+    iado:documentNumber "X/1" .
+
+t:exam a iado:Examination ;
+    iado:endDate "2026-03-01"^^xsd:date ;
+    iado:startDate "2026-03-30"^^xsd:date,
+        "2026-03-31"^^xsd:date .
+
+t:item a iado:DearnessAllowance .
+
+t:mute a iado:ContactPoint .
+
+t:neg-v a iado:Value ;
+    iado:amount -46 ;
+    iado:hasUnit unit:PERCENT .
+
+t:r-new a iado:Provision ;
+    iado:actionText "do something" ;
+    iado:applicableTo t:group ;
+    iado:deadline "2021-02-01"^^xsd:date,
+        "2021-03-01"^^xsd:date ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "some quoted words here" ; iado:evidenceIn t:src ] .
+
+t:r-old a iado:Provision ;
+    iado:applicableTo t:group ;
+    iado:effectiveFrom "2020-03-01"^^xsd:date ;
+    iado:effectiveUntil "2020-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:regulates t:item ;
+    iado:hasValue t:r-old-v .
+
+t:r-old-v a iado:Value ;
+    iado:amount 5 ;
+    iado:textValue "five" .
+
+t:item2 a iado:HouseRentAllowance .
+
+t:new-om a iado:AdministrativeDocument ;
+    iado:issueDate "2021-01-01"^^xsd:date ;
+    iado:addressedTo t:exam ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:r-new ;
+    iado:issuedBy t:org ;
+    iado:documentNumber "X/2" ;
+    iado:signedBy t:mute ;
+    iado:supersedes t:bad-om .
+
+t:group a iado:StaffGroup .
+
+t:src a iado:SourceCopy .
+
+
+# S16 a substitution without the new words, and a text amendment that no provision makes
+t:neg-amend a iado:TextAmendment ; iado:hasAmendmentOperation iado:Substitute ; iado:amendsTextOf t:neg-part ; iado:oldText "six months" .
+t:neg-part a iado:DocumentPart .
+
+# S17 a condition with a value but no type and no printed words
+t:neg-cond a iado:Condition ; iado:conditionValue "X" .
+
+# S19 a notice with two forms
+t:neg-two-forms a iado:AdministrativeDocument ; a iado:Circular , iado:OfficeMemorandum ;
+    iado:issueDate "2024-01-01"^^xsd:date ; iado:issuedBy t:body ; iado:hasProvision t:neg-two-forms-p .
+
+# S4 a percentage written as a fraction with the wrong unit, and one written as a fraction in per cent
+t:neg-pct-p a iado:Provision ; iado:hasProvisionKind iado:TermsKind ; iado:hasModality iado:Permissive ; iado:applicableTo t:group ;
+    iado:regulates t:item2 ; iado:hasValue t:neg-pct-v , t:neg-frac-v .
+t:neg-pct-n a iado:AdministrativeDocument ; iado:issueDate "2024-02-01"^^xsd:date ; iado:issuedBy t:body ; iado:hasProvision t:neg-pct-p .
+t:neg-pct-v a iado:Value ; iado:amount 0.3 ; iado:hasUnit unit:UNITLESS ; iado:percentOf t:basic .
+t:neg-frac-v a iado:Value ; iado:amount 0.24 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic ; iado:paidPer "year" .
+
+# S20 two notices of the same day set different rates for the same scope
+t:neg-c1n a iado:AdministrativeDocument ; iado:issueDate "2024-03-01"^^xsd:date ; iado:issuedBy t:body ; iado:hasProvision t:neg-c1 .
+t:neg-c2n a iado:AdministrativeDocument ; iado:issueDate "2024-03-01"^^xsd:date ; iado:issuedBy t:body ; iado:hasProvision t:neg-c2 .
+t:neg-c1 a iado:Provision ; iado:applicableTo t:group ; iado:regulates t:neg-citem ; iado:hasValue t:neg-c1v .
+t:neg-c2 a iado:Provision ; iado:applicableTo t:group ; iado:regulates t:neg-citem ; iado:hasValue t:neg-c2v .
+t:neg-citem a iado:DearnessAllowance .
+t:neg-c1v a iado:Value ; iado:amount 50 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+t:neg-c2v a iado:Value ; iado:amount 53 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+
+# S21 an amount on the item, a start date on a scheme and an e-mail address on a body
+t:neg-misplaced-item a iado:Fellowship ; iado:amount 37000 .
+t:neg-misplaced-scheme a iado:GovernmentScheme ; iado:startDate "2024-04-01"^^xsd:date .
+t:neg-misplaced-body a org:Organization ; iado:email "office@example.org" .

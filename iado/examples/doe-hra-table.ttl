@@ -1,0 +1,187 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix ex:   <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# A table of rates in one provision: DoE O.M. No. 2/5/2017-E.II(B) of 7 July 2017 on HRA after the Seventh
+# Pay Commission (doe-ce31b4b4c5, dev split, question sample). One provision sets the HRA of Central
+# Government employees with three values, each under its own condition (class of city X, Y or Z) and with
+# its own quote. A second provision sets the minimum amounts per class, a third the rates that will apply
+# once DA crosses 25 % (a condition of type amount threshold), a fourth keeps the special orders of 2015 and
+# 2017 in force (a savings clause). The table and the list of cities are parts of the notice (iado:hasPart);
+# the rates provision is stated in the table part. The O.M. modifies the 6th CPC rates of O.M. No. 2(13)/2008
+# (a stub), which it replaces.
+
+ex:HRA-CG a iado:HouseRentAllowance ;
+    rdfs:label "House rent allowance of Central Government employees" .
+
+ex:CityClassX a iado:Condition ; iado:hasConditionType iado:PlaceClass ; iado:conditionValue "X" ;
+    iado:conditionText "X class cities" .
+ex:CityClassY a iado:Condition ; iado:hasConditionType iado:PlaceClass ; iado:conditionValue "Y" ;
+    iado:conditionText "Y class cities" .
+ex:CityClassZ a iado:Condition ; iado:hasConditionType iado:PlaceClass ; iado:conditionValue "Z" ;
+    iado:conditionText "Z class cities" .
+
+# ---------- the notice and its parts
+
+ex:doe-om-2017-07-07 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "DoE O.M. No. 2/5/2017-E.II(B), 7 July 2017" ;
+    iado:issueDate "2017-07-07"^^xsd:date ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "2/5/2017-E.II(B)" ;
+    iado:documentTitle "Implementation of recommendations of the Seventh Central Pay Commission relating to grant of House Rent Allowance (HRA) to Central Government employees." ;
+    iado:cites ex:doe-om-2008-08-29-hra , ex:doe-om-2015-07-21-hra , ex:doe-om-2017-02-03-hra ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-doe-ce31b4b4c5 ] ;
+    iado:hasPart ex:doe-om-2017-07-07-table , ex:doe-om-2017-07-07-para2 , ex:doe-om-2017-07-07-para3 ,
+        ex:doe-om-2017-07-07-para6 , ex:doe-om-2017-07-07-annexure ;
+    iado:hasProvision ex:hra17-rates , ex:hra17-floor , ex:hra17-at-da25 , ex:hra17-at-da50 , ex:hra17-special .
+
+ex:doe-om-2017-07-07-table a iado:DocumentPart ; iado:hasPartKind iado:Table ; iado:partNumber "1" ;
+    rdfs:label "Rates of HRA by class of city" .
+ex:doe-om-2017-07-07-para2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2" .
+ex:doe-om-2017-07-07-para3 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "3" .
+ex:doe-om-2017-07-07-para6 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "6" .
+ex:doe-om-2017-07-07-annexure a iado:DocumentPart ; iado:hasPartKind iado:Annexure ;
+    rdfs:label "List of cities/towns classified for grant of House Rent Allowance" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "LIST OF CITIES/TOWNS CLASSIFIED FOR GRANT OF" ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+
+# ---------- provisions
+
+ex:hra17-rates a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart ex:doe-om-2017-07-07-table ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:regulates ex:HRA-CG ;
+    iado:hasValue ex:hra17-x , ex:hra17-y , ex:hra17-z ;
+    iado:effectiveFrom "2017-07-01"^^xsd:date ;
+    iado:replaces ex:hra08-rates ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the admissibility of House Rent Allowance (HRA) shall be as under" ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "These orders shall be effective from 1st July, 2017." ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "The orders will apply to all civilian employees of the Central Government." ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+ex:hra17-x a iado:Value ; iado:amount 24 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:paidPer "month" ;
+    iado:hasCondition ex:CityClassX ; iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "X | 24 %" ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+ex:hra17-y a iado:Value ; iado:amount 16 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:paidPer "month" ;
+    iado:hasCondition ex:CityClassY ; iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Y | 16 %" ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+ex:hra17-z a iado:Value ; iado:amount 8 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:paidPer "month" ;
+    iado:hasCondition ex:CityClassZ ; iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Z | 8 %" ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+
+# The minimum amounts are values of the same item, under a provision-level condition that gives the printed words.
+# Their unit (rupees) differs from that of the percentage rates, so R5 never compares the two.
+ex:HRAMinimum a iado:Condition ; iado:hasConditionType iado:OtherCondition ; iado:conditionValue "minimum" ;
+    iado:conditionText "The rates of HRA will not be less than" .
+ex:hra17-floor a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart ex:doe-om-2017-07-07-para2 ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:regulates ex:HRA-CG ;
+    iado:hasCondition ex:HRAMinimum ;
+    iado:hasValue ex:hra17-floor-x , ex:hra17-floor-y , ex:hra17-floor-z ;
+    iado:effectiveFrom "2017-07-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The rates of HRA will not be less than Rs.5400/-, 3600/- & 1800/- at X, Y & Z class cities respectively." ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+ex:hra17-floor-x a iado:Value ; iado:amount 5400 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition ex:CityClassX .
+ex:hra17-floor-y a iado:Value ; iado:amount 3600 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition ex:CityClassY .
+ex:hra17-floor-z a iado:Value ; iado:amount 1800 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition ex:CityClassZ .
+
+# The rates once DA crosses 25 %: same item and group, but a value-level condition on DA as well as the city
+# class, so R5 does not read them as replacing the 24/16/8 % rates.
+ex:DACrosses25 a iado:Condition ; iado:hasConditionType iado:AmountThreshold ; iado:conditionValue "DA > 25 %" ;
+    iado:conditionText "when Dearness Allowance (DA) crosses 25%" .
+ex:hra17-at-da25 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart ex:doe-om-2017-07-07-para3 ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:regulates ex:HRA-CG ;
+    iado:hasCondition ex:DACrosses25 ;
+    iado:hasValue ex:hra17-da25-x , ex:hra17-da25-y , ex:hra17-da25-z ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The rates of HRA will be revised to 27% 18% & 9% for X, Y & Z class cities respectively when Dearness Allowance (DA) crosses 25%" ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+ex:hra17-da25-x a iado:Value ; iado:amount 27 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:hasCondition ex:CityClassX ; iado:paidPer "month" .
+ex:hra17-da25-y a iado:Value ; iado:amount 18 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:hasCondition ex:CityClassY ; iado:paidPer "month" .
+ex:hra17-da25-z a iado:Value ; iado:amount 9 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:hasCondition ex:CityClassZ ; iado:paidPer "month" .
+
+# The rates once DA crosses 50 % (paragraph 3, second part): a further threshold, built like the 25 % tier.
+ex:DACrosses50 a iado:Condition ; iado:hasConditionType iado:AmountThreshold ; iado:conditionValue "DA > 50 %" ;
+    iado:conditionText "when DA crosses 50%" .
+ex:hra17-at-da50 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart ex:doe-om-2017-07-07-para3 ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:regulates ex:HRA-CG ;
+    iado:hasCondition ex:DACrosses50 ;
+    iado:hasValue ex:hra17-da50-x , ex:hra17-da50-y , ex:hra17-da50-z ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "and further revised to 30%, 20% & 10% when DA crosses 50%." ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+ex:hra17-da50-x a iado:Value ; iado:amount 30 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:hasCondition ex:CityClassX ; iado:paidPer "month" .
+ex:hra17-da50-y a iado:Value ; iado:amount 20 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:hasCondition ex:CityClassY ; iado:paidPer "month" .
+ex:hra17-da50-z a iado:Value ; iado:amount 10 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:hasCondition ex:CityClassZ ; iado:paidPer "month" .
+
+# Savings clause: the special orders of 2015 (para 4) continue.
+ex:hra17-special a iado:Provision ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart ex:doe-om-2017-07-07-para6 ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:keepsApplicable ex:hra15-special , ex:hra17feb-special ;
+    iado:validity "until further orders" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "which have been allowed to continue vide Para '4' of this Ministry's O.M. No.2/5/2014-E.II(B) dated 21.07.2015 and O.M. No. 2/2/2016-E.II(B) dated 03.02.2017, shall continue till further orders." ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+
+# ---------- earlier notices, known only from the citation (stubs)
+
+ex:doe-om-2008-08-29-hra a iado:AdministrativeDocument ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "DoE O.M. No. 2(13)/2008-E.II(B), 29 August 2008 (HRA after the Sixth Pay Commission)" ;
+    iado:issueDate "2008-08-29"^^xsd:date ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "2(13)/2008-E.II(B)" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision ex:hra08-rates .
+ex:hra08-rates a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:regulates ex:HRA-CG ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "O.M. No.2(13)/2008-E.II(B) dated 29.08.2008" ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+
+ex:doe-om-2015-07-21-hra a iado:AdministrativeDocument ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "DoE O.M. No. 2/5/2014-E.II(B), 21 July 2015 (classification of cities for HRA)" ;
+    iado:issueDate "2015-07-21"^^xsd:date ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "2/5/2014-E.II(B)" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasPart ex:doe-om-2015-07-21-para4 ;
+    iado:hasProvision ex:hra15-special .
+ex:doe-om-2015-07-21-para4 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "4" .
+ex:hra15-special a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:inPart ex:doe-om-2015-07-21-para4 ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:regulates ex:HRA-CG ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Special orders on continuance of HRA at Delhi (\"X\" class city) rates to Central Government employees posted at Faridabad, Ghaziabad, NOIDA and Gurgaon" ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .
+
+ex:src-doe-ce31b4b4c5 a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/doe/doe-ce31b4b4c5.pdf" ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "ce31b4b4c520ecd07178510143f05bce990849789b0e0117b5ea3b6333a20b50"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/doe/doe-ce31b4b4c5.txt" .
+
+# The second order whose special HRA arrangements para 6 continues (v20, CQ14); known only from this citation (stub)
+ex:doe-om-2017-02-03-hra a iado:AdministrativeDocument , iado:OfficeMemorandum ;
+    rdfs:label "DoE O.M. No. 2/2/2016-E.II(B), 3 February 2017 (special HRA orders)" ;
+    iado:issueDate "2017-02-03"^^xsd:date ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "2/2/2016-E.II(B)" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision ex:hra17feb-special .
+ex:hra17feb-special a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:regulates ex:HRA-CG ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "O.M. No. 2/2/2016-E.II(B) dated 03.02.2017" ; iado:evidenceIn ex:src-doe-ce31b4b4c5 ] .

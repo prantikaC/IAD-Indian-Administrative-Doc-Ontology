@@ -1,0 +1,110 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# DoE O.M. No. 7(2)/EV/2016 of 17 March 2017 (doe-2d59a6c10b, dev split): the Tables of Benefits of the savings
+# fund of the Central Government Employees Group Insurance Scheme 1980 for 1.1.2017 to 31.3.2017, now issued
+# every quarter. The two tables (subscription Rs. 10 throughout; Rs. 10 up to 1989 and Rs. 15 from 1990) give
+# 2 x 36 x 3 amounts by year of entry and month of cessation. Four of these cells are recorded as values, each
+# under the conditions that pick its cell: the table (a condition of another kind), the year of entry and the
+# month of cessation (date conditions). The provision holds for one quarter only, so it lapses on 31.3.2017.
+
+kg:doe-om-2017-03-17 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension , iado:Insurance ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "DoE O.M. No. 7(2)/EV/2016, 17 March 2017 (CGEGIS Tables of Benefits, Jan-Mar 2017)" ;
+    iado:issueDate "2017-03-17"^^xsd:date ;
+    iado:issuedBy kg:DoE ;
+    iado:documentNumber "7(2)/EV/2016" ;
+    iado:documentTitle "Central Government Employees Group Insurance Scheme-1980 – Tables of Benefits for the savings fund for the period from 01.01.2017 to 31.03.2017." ;
+    iado:signedBy kg:DoE-Director-EV ;
+    iado:signatory kg:AmarNathSingh ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-doe-2d59a6c10b ] ;
+    iado:hasPart kg:doe-om-2017-03-17-para2 , kg:doe-om-2017-03-17-para3 , kg:doe-om-2017-03-17-para4 ,
+        kg:doe-om-2017-03-17-table1 , kg:doe-om-2017-03-17-table2 ;
+    iado:hasProvision kg:cgegis-p1 , kg:cgegis-p2 , kg:cgegis-p3 .
+
+kg:doe-om-2017-03-17-para2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2" .
+kg:doe-om-2017-03-17-para3 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "3" .
+kg:doe-om-2017-03-17-para4 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "4" .
+kg:doe-om-2017-03-17-table1 a iado:DocumentPart ; iado:hasPartKind iado:Table ; iado:partNumber "1" ;
+    rdfs:label "Table of Benefits, contribution Rs. 10 throughout" .
+kg:doe-om-2017-03-17-table2 a iado:DocumentPart ; iado:hasPartKind iado:Table ; iado:partNumber "2" ;
+    rdfs:label "Table of Benefits, contribution Rs. 10 up to 31.12.1989 and Rs. 15 from 1.1.1990" .
+
+kg:DoE-Director-EV a org:Post ; rdfs:label "Director, E-V Branch, Department of Expenditure" ; org:postIn kg:DoE .
+kg:AmarNathSingh a prov:Person ; rdfs:label "Amar Nath Singh" ; iado:holdsPost kg:DoE-Director-EV .
+
+kg:CGEGIS a iado:GovernmentScheme ; rdfs:label "Central Government Employees Group Insurance Scheme 1980 (CGEGIS)" ;
+    iado:administeredBy kg:DoE .
+kg:CGEGIS-Members a iado:StaffGroup ; rdfs:label "Members of CGEGIS-1980 who cease to be in service" ;
+    iado:membershipDefinedBy kg:CGEGIS .
+kg:CGEGIS-SavingsFund a iado:GroupInsurance ;
+    rdfs:label "Accumulated savings fund of CGEGIS paid on cessation of membership" ;
+    iado:underScheme kg:CGEGIS .
+
+kg:cgegis-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:doe-om-2017-03-17-para2 ;
+    iado:applicableTo kg:CGEGIS-Members ;
+    iado:topicClass iado:GroupInsurance ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "it has been decided that the Table of benefits will be issued on quarterly basis commencing from 1.1.2017 to 31.3.2017." ; iado:evidenceIn kg:src-doe-2d59a6c10b ] .
+
+kg:cgegis-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:doe-om-2017-03-17-para3 ;
+    iado:applicableTo kg:CGEGIS-Members ;
+    iado:regulates kg:CGEGIS-SavingsFund ;
+    iado:hasValue kg:cgegis-t1-1982-jan , kg:cgegis-t1-2017-mar , kg:cgegis-t2-1982-jan , kg:cgegis-t2-2017-mar ;
+    iado:effectiveFrom "2017-01-01"^^xsd:date ;
+    iado:effectiveUntil "2017-03-31"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The Two Tables under CGEGIS-80 for the first quarter of the year 2017 i.e. 01.01.2017 to 31.03.2017, prepared by IRDA, are enclosed." ; iado:evidenceIn kg:src-doe-2d59a6c10b ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "The benefits in the Tables have been worked out on the basis of interest @ 8% per annum (compounded quarterly), as notified by Department of Economic Affairs." ; iado:evidenceIn kg:src-doe-2d59a6c10b ] .
+
+kg:cgegis-table-10 a iado:Condition ; iado:hasConditionType iado:OtherCondition ;
+    iado:conditionText "Contribution @ Rs. 10/- throughout" .
+kg:cgegis-table-10-15 a iado:Condition ; iado:hasConditionType iado:OtherCondition ;
+    iado:conditionText "Contribution @ Rs. 10/- P.M upto 31.12.89 and Rs. 15 throughout after 1.1.90" .
+kg:cgegis-entry-1982 a iado:Condition ; iado:hasConditionType iado:DateCondition ; iado:conditionValue "1982" ;
+    iado:conditionText "Year of Entry 1982" .
+kg:cgegis-entry-2017 a iado:Condition ; iado:hasConditionType iado:DateCondition ; iado:conditionValue "2017" ;
+    iado:conditionText "Year of Entry 2017" .
+kg:cgegis-cease-2017-01 a iado:Condition ; iado:hasConditionType iado:DateCondition ; iado:conditionValue "2017-01" ;
+    iado:conditionText "Month of cessation of membership Jan, year of cessation 2017" .
+kg:cgegis-cease-2017-03 a iado:Condition ; iado:hasConditionType iado:DateCondition ; iado:conditionValue "2017-03" ;
+    iado:conditionText "Month of cessation of membership Mar, year of cessation 2017" .
+
+kg:cgegis-t1-1982-jan a iado:Value ; iado:amount 25649.69 ; iado:hasUnit unit:CCY_INR ;
+    iado:hasCondition kg:cgegis-table-10 , kg:cgegis-entry-1982 , kg:cgegis-cease-2017-01 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| 1982 | 25649.69 |" ; iado:evidenceIn kg:src-doe-2d59a6c10b ] .
+kg:cgegis-t1-2017-mar a iado:Value ; iado:amount 21.14 ; iado:hasUnit unit:CCY_INR ;
+    iado:hasCondition kg:cgegis-table-10 , kg:cgegis-entry-2017 , kg:cgegis-cease-2017-03 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| 2017 | 7.00 | 14.05 | 21.14 |" ; iado:evidenceIn kg:src-doe-2d59a6c10b ] .
+kg:cgegis-t2-1982-jan a iado:Value ; iado:amount 30757.80 ; iado:hasUnit unit:CCY_INR ;
+    iado:hasCondition kg:cgegis-table-10-15 , kg:cgegis-entry-1982 , kg:cgegis-cease-2017-01 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "1982 30757.80" ; iado:evidenceIn kg:src-doe-2d59a6c10b ] .
+kg:cgegis-t2-2017-mar a iado:Value ; iado:amount 31.71 ; iado:hasUnit unit:CCY_INR ;
+    iado:hasCondition kg:cgegis-table-10-15 , kg:cgegis-entry-2017 , kg:cgegis-cease-2017-03 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "2017 10.50 21.07 31.71" ; iado:evidenceIn kg:src-doe-2d59a6c10b ] .
+
+kg:cgegis-p3 a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:doe-om-2017-03-17-para4 ;
+    iado:applicableTo kg:CGEGIS-Members ;
+    iado:actionText "deduct an unrecovered subscription from the accumulated amount payable" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "While calculating the amount it has been assumed that the subscription has been recovered or will be recovered from the salary of the month in which a member ceases to be in service failing which it should be deducted from accumulated amounts payable." ; iado:evidenceIn kg:src-doe-2d59a6c10b ] .
+
+kg:src-doe-2d59a6c10b a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/doe/doe-2d59a6c10b.pdf" ;
+    iado:sourceURL "https://doe.gov.in/files/circulars_document/CGEGIS_Table_1_1_2017_31_3_2017.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "2d59a6c10b3e8f8429a249151c17ebda575452ad7b621c1bbab818cf2a2016a2"^^xsd:hexBinary ] .

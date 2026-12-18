@@ -1,0 +1,110 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# DST O.M. No. AI/1/8/SCTIMST/2021 (E-33242) of 18 April 2024 (iacs-7c6a86bb27, dev split; taken from the IACS
+# website): the benefit of gratuity under the Payment of Gratuity Act, 1972 may be extended to NPS employees of
+# the autonomous bodies under DST, and the bodies are asked to act. The file also holds the DoE I.D. Note
+# No. 1(16)/E-V/2017 of 13.12.2023 that advised it; an I.D. Note has no form class in IADO, so it is typed only iado:AdministrativeDocument.
+# The Ministry of Labour and Employment O.M. of 15.03.2024, which clarified the Act, is a stub.
+
+kg:dst-om-2024-04-18 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension , iado:LegalAndRegulatory ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "DST O.M. No. AI/1/8/SCTIMST/2021 (E-33242), 18 April 2024 (Payment of Gratuity Act for ABs)" ;
+    iado:issueDate "2024-04-18"^^xsd:date ;
+    iado:issuedBy kg:DST ;
+    iado:documentNumber "AI/1/8/SCTIMST/2021 (E-33242)" ;
+    iado:documentTitle "Applicability of Payment of Gratuity Act 1972 to ABs under the Department of Science & Technology- Reg." ;
+    iado:addressedTo kg:DST-ABs ;
+    iado:signedBy kg:DST-Director-AI ;
+    iado:cites kg:doe-idnote-2023-12-13 , kg:mole-om-2024-03-15 ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-iacs-7c6a86bb27 ] ;
+    iado:hasPart kg:dst-om-2024-04-18-para4 , kg:dst-om-2024-04-18-para5 ;
+    iado:hasProvision kg:grat-p1 , kg:grat-p2 .
+
+kg:dst-om-2024-04-18-para4 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "4" .
+kg:dst-om-2024-04-18-para5 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "5" .
+
+kg:DST-Director-AI a org:Post ; rdfs:label "Director, Autonomous Institutions (AI) Division, DST" ; org:postIn kg:DST .
+kg:DST-ABs a iado:InstitutionGroup ; rdfs:label "Autonomous Bodies under the Department of Science and Technology" ;
+    iado:membershipDefinedBy kg:DST .
+kg:DST-AB-NPS-Employees a iado:StaffGroup ;
+    rdfs:label "Employees of the Autonomous Bodies under DST who are covered under NPS" ; iado:membershipDefinedBy kg:DST .
+
+kg:PaymentOfGratuityAct a iado:Act ; rdfs:label "Payment of Gratuity Act, 1972" .
+kg:PaymentOfGratuityAct-s4-5 a iado:LegalInstrumentPart ; iado:partOfInstrument kg:PaymentOfGratuityAct ;
+    iado:hasPartKind iado:Section ; iado:partNumber "4(5)" .
+kg:Gratuity-PGA a iado:Gratuity ; rdfs:label "Gratuity under the Payment of Gratuity Act, 1972" .
+kg:covered-by-nps a iado:Condition ; iado:hasConditionType iado:ServiceStatus ; iado:conditionValue "NPS" ;
+    iado:conditionText "who are covered under the NPS Scheme" .
+
+kg:grat-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:dst-om-2024-04-18-para4 ;
+    iado:applicableTo kg:DST-AB-NPS-Employees ;
+    iado:regulates kg:Gratuity-PGA ;
+    iado:hasCondition kg:covered-by-nps ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the benefit of the payment of gratuity under Payment of Gratuity Act, 1972 may be extended to the employees of the Autonomous Bodies under DST, who are covered under the NPS Scheme." ; iado:evidenceIn kg:src-iacs-7c6a86bb27 ] .
+
+kg:grat-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Requested ;
+    iado:actionAssignedTo kg:DST-ABs ;
+    iado:inPart kg:dst-om-2024-04-18-para5 ;
+    iado:applicableTo kg:DST-ABs ;
+    iado:actionText "extend gratuity under the Payment of Gratuity Act, 1972 to employees covered under NPS, within the limits and rules of the Government" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the Autonomous Bodies under DST are requested that the necessary action may be taken for extending the facility of the payment of gratuity under Payment of Gratuity Act, 1972 to their employees who are covered under the NPS Scheme, subject to the Limit/ Rules/ Guidelines issued by the Government in this regard." ; iado:evidenceIn kg:src-iacs-7c6a86bb27 ] .
+
+# ---------- the DoE I.D. Note enclosed in the same file
+
+kg:doe-idnote-2023-12-13 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension , iado:LegalAndRegulatory ;
+    rdfs:label "DoE I.D. Note No. 1(16)/E-V/2017, 13 December 2023" ;
+    rdfs:comment "An inter-departmental note, printed as page 2 of the DST O.M." ;
+    iado:issueDate "2023-12-13"^^xsd:date ;
+    iado:issuedBy kg:DoE ;
+    iado:documentNumber "1(16)/E-V/2017" ;
+    iado:addressedTo kg:DST ;
+    iado:approvedBy kg:DoE-CompetentAuthority ;
+    iado:signedBy kg:DoE-US-EV ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-iacs-7c6a86bb27 ] ;
+    iado:hasProvision kg:idnote-p1 .
+kg:DoE-CompetentAuthority a org:Post ; rdfs:label "Competent Authority, Department of Expenditure" ; org:postIn kg:DoE .
+kg:DoE-US-EV a org:Post ; rdfs:label "Under Secretary, E-V Branch, Department of Expenditure" ; org:postIn kg:DoE .
+
+kg:idnote-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo kg:DST-AB-NPS-Employees ;
+    iado:regulates kg:Gratuity-PGA ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "it is informed that the employees of Autonomous Bodies of DST, borne on NPS may be brought under Payment of Gratuity Act, 1972 in consultation with the Ministry of Labour & Employment, including the 05 ABs who have already adopted for Gratuity scheme in terms of OM dated 26.08.2016 of DoP&PW." ; iado:evidenceIn kg:src-iacs-7c6a86bb27 ] .
+
+# ---------- the Ministry of Labour and Employment O.M., known from the DST O.M. (stub)
+
+kg:MoLE a iado:Ministry ; rdfs:label "Ministry of Labour and Employment" ; org:subOrganizationOf kg:GoI .
+kg:mole-om-2024-03-15 a iado:AdministrativeDocument ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "MoLE O.M. No. Z-13025/1/2023-SS.II-Part (1), 15 March 2024" ;
+    iado:issueDate "2024-03-15"^^xsd:date ;
+    iado:issuedBy kg:MoLE ;
+    iado:documentNumber "Z-13025/1/2023- SS. II- Part (1)" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision kg:mole-clar .
+kg:mole-clar a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvisionKind iado:ClarificationKind ;
+    iado:clarifies kg:PaymentOfGratuityAct , kg:PaymentOfGratuityAct-s4-5 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the M/o L&E has clarified that as per the provisions of the Payment of Gratuity Act, 1972, gratuity is mandatory to all the employees of an establishment employing ten or more persons and is not applicable to employees of Central and State Governments who are governed by any other Act or by any rules providing for payment of gratuity." ; iado:evidenceIn kg:src-iacs-7c6a86bb27 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "section 4(5) of the Payment of Gratuity Act provides that nothing in this section shall affect the right of an employee to receive better terms of gratuity under any award or agreement or contract with the employer." ; iado:evidenceIn kg:src-iacs-7c6a86bb27 ] .
+
+kg:src-iacs-7c6a86bb27 a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/iacs/iacs-7c6a86bb27.pdf" ;
+    iado:sourceURL "https://www.iacs.res.in/modules/news/images/news_26-09-254476.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "7c6a86bb27ca9cca608aa38fa2dcec8a88e305886e2bf5d9735ed7a6d52cbd48"^^xsd:hexBinary ] .

@@ -1,0 +1,64 @@
+# A corrigendum from the IACS crawl pool (data/raw_om_extension/iacs/iacs_oms/Rac_21-12-237486.pdf).
+# It is TITLED a corrigendum but it postpones the interview, which is an amendment from its own date,
+# not an ab initio correction. IADO keeps the class of the notice (iado:Corrigendum) apart from the kind of
+# change its rule makes (iado:replaces). Each date is an interview event announced by one rule.
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:iacs-ad-sr-sms-069 a iado:AdministrativeDocument ;
+    rdfs:label "IACS advertisement SR/SMS/069, 5 December 2023 (stub)" ;
+    iado:issueDate "2023-12-05"^^xsd:date ;
+    a iado:PublicNotice ;
+    iado:hasProvision ex:ad-interview ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:IACS ;
+    iado:documentNumber "SR/SMS/069" .
+
+ex:iacs-corr-2023-12-21 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:ServiceAndCareers , iado:EducationAndResearch ;
+    rdfs:label "IACS corrigendum to advertisement SR/SMS/069 (December 2023)" ;
+    iado:issueDate "2023-12-21"^^xsd:date ;
+    rdfs:comment "No date or number is printed. iado:issueDate is read from the file name Rac_21-12-23... and needs checking." ;
+    iado:hasDocumentCharacteristic iado:Corrigendum ;
+    iado:hasProvision ex:corr-interview ;
+    iado:issuedBy ex:IACS ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Corrigendum for the advertisement for the RA-I/Bridging fellow in the School of Materials Sciences (SR/SMS/069, dated 05.12.2023)" ; iado:evidenceIn ex:src-iacs-Rac_21-12-237486 ] ;
+    iado:signedBy ex:IACS-SMS-Professor .
+
+ex:corr-interview a iado:Provision ;
+    iado:topicClass iado:Interview ;
+    iado:announces ex:interview-sr-sms-069-new ;
+    iado:applicableTo ex:SR-SMS-069-Applicants ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "is now being postponed by 7 days (January 11, 2024), due to unavoidable circumstances" ; iado:evidenceIn ex:src-iacs-Rac_21-12-237486 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "the interview date for the advertisement (SR/SMS/069 dated 05.12.2023) had been mentioned as January 4, 2024 in the notice which is now being postponed by 7 days" ; iado:evidenceIn ex:src-iacs-Rac_21-12-237486 ] ;
+    iado:replaces ex:ad-interview ;
+    iado:validity "one time" .
+
+ex:interview-sr-sms-069-new a iado:Interview ;
+    rdfs:label "Interview for RA-I/Bridging fellow, SR/SMS/069 (postponed date)" ;
+    iado:openTo ex:SR-SMS-069-Applicants ;
+    iado:organisedBy ex:IACS ;
+    iado:startDate "2024-01-11"^^xsd:date .
+
+ex:interview-sr-sms-069-old a iado:Interview ;
+    rdfs:label "Interview for RA-I/Bridging fellow, SR/SMS/069 (original date)" ;
+    iado:openTo ex:SR-SMS-069-Applicants ;
+    iado:organisedBy ex:IACS ;
+    iado:startDate "2024-01-04"^^xsd:date .
+
+ex:ad-interview a iado:Provision ;
+    rdfs:comment "STUB: the original interview date, known from the corrigendum." ;
+    iado:topicClass iado:Interview ;
+    iado:announces ex:interview-sr-sms-069-old ;
+    iado:applicableTo ex:SR-SMS-069-Applicants ;
+    iado:knownOnlyByCitation true ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "had been mentioned as January 4, 2024 in the notice" ; iado:evidenceIn ex:src-iacs-Rac_21-12-237486 ] .
+
+
+# Modality of each provision, read from its wording (must, may, must not, informs).
+ex:corr-interview iado:hasModality iado:Informative .

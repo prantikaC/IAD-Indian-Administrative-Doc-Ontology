@@ -1,0 +1,8 @@
+# expect: not-entailed
+# Dearness Relief is paid to pensioners; it is not an allowance.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+iado:DearnessRelief rdfs:subClassOf iado:Allowance .
+

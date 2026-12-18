@@ -1,0 +1,16 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ4 Which documents does document N refer to, and which documents refer to N?
+# Test: N = DoE O.M. 1/4/2021-E-II(B)
+
+SELECT ?direction ?other WHERE {
+  { ex:doe-om-2021-10-25 iado:cites ?other . BIND("refers to" AS ?direction) }
+  UNION
+  { ?other iado:cites ex:doe-om-2021-10-25 . BIND("referred to by" AS ?direction) }
+}

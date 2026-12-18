@@ -1,0 +1,43 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://w3id.org/iado/trade> a owl:Ontology ;
+    owl:imports <https://w3id.org/iado/core> ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/trade> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO trade"@en ;
+    dct:description "Traded goods, their import and export policy, export benefits and the traders they apply to, as in documents of the Directorate General of Foreign Trade."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-15" .
+
+iado:TradedGood a owl:Class ; rdfs:subClassOf iado:RegulatedItem ;
+    rdfs:label "traded good"@en ;
+    skos:definition "A good identified by its ITC(HS) code, whose import or export policy a provision sets, as free, restricted or prohibited, or under conditions."@en ;
+    skos:example "almonds in shell (ITC(HS) 08021100)"@en .
+
+iado:ExportBenefit a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "export benefit"@en ;
+    skos:definition "A rate or amount that exporters receive under a scheme, such as the RoDTEP rates and value caps of a tariff line."@en ;
+    skos:example "RoDTEP rates of Appendix 4R"@en .
+
+iado:TraderGroup a owl:Class ; rdfs:subClassOf iado:TargetGroup ;
+    rdfs:label "trader group"@en ;
+    skos:definition "Exporters, importers or holders of an authorisation, as a group that a provision applies to."@en ;
+    skos:example "exporters of products under ITC HS Chapters 01 to 24; holders of Advance Authorisations"@en .
+
+iado:itcHsCode a owl:DatatypeProperty ;
+    rdfs:label "ITC(HS) code"@en ; skos:definition "The trade classification code of the item."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( iado:TradedGood iado:ExportBenefit ) ] ; rdfs:range xsd:string .
+
+# Term status (written by scripts/term_evidence.py from the use of each term; do not edit by hand)
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+iado:ExportBenefit vs:term_status "stable" .
+iado:TradedGood vs:term_status "testing" .
+iado:TraderGroup vs:term_status "testing" .
+iado:itcHsCode vs:term_status "testing" .

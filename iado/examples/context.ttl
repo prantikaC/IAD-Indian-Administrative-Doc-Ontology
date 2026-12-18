@@ -1,0 +1,260 @@
+# Shared context for the IADO examples: organisations, posts, groups, items and source files.
+# Each source file has spdx:fileName (relative to the corpus folder, file named by document ID) and
+# spdx:checksum (SHA-256). ex:localPath is a project-internal helper (relative to the project root)
+# that scripts/check_ontology.py uses to verify that every iado:quotedText occurs in its source.
+# ---------- organisations
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:BasicPay a iado:Pay ;
+    rdfs:label "Basic pay of Central Government employees" .
+
+ex:BasicPension a iado:Pension ;
+    rdfs:label "Basic pension and family pension of Central Government pensioners" .
+
+ex:CSIR-DS-HRIII a org:Post ;
+    rdfs:label "Deputy Secretary (HR III), CSIR" ;
+    org:postIn ex:CSIR .
+
+ex:CSIREmployees a iado:StaffGroup ;
+    rdfs:label "CSIR employees" ;
+    iado:membershipDefinedBy ex:CSIR .
+
+ex:CentralGovtEmployees a iado:StaffGroup ;
+    rdfs:label "Central Government employees" ;
+    iado:membershipDefinedBy ex:GoI .
+
+ex:CentralGovtPensioners a iado:PensionerGroup ;
+    rdfs:label "Central Government pensioners and family pensioners" ;
+    iado:membershipDefinedBy ex:GoI .
+
+ex:DArate a iado:DearnessAllowance ;
+    rdfs:label "Dearness Allowance, % of basic pay (Central Government employees)" ;
+    rdfs:comment "The rate in the 7th CPC pay series (from 2016). The basis changed with the 7th CPC pay matrix (para 2 of DoE O.M. No. 1/2/2022-E-II(B)), so the 2012 and 2013 rates of the earlier series are a separate item, ex:DA_pre2014; the 2014-2020 orders are not in the corpus." .
+
+ex:DRrate a iado:DearnessRelief ;
+    rdfs:label "Dearness Relief rate, % of basic pension/family pension" .
+
+ex:DST-WISE-Head a org:Post ;
+    rdfs:label "Adviser/Scientist 'G' & Head, WISE-KIRAN Division" ;
+    org:postIn ex:DST-WISE-KIRAN .
+
+ex:DoE-Director a org:Post ;
+    rdfs:label "Director, Department of Expenditure" ;
+    org:postIn ex:DoE .
+
+ex:DoE-US a org:Post ;
+    rdfs:label "Under Secretary to the Government of India, Department of Expenditure" ;
+    org:postIn ex:DoE .
+
+ex:DoPPW-US a org:Post ;
+    rdfs:label "Under Secretary, Department of Pension & Pensioners' Welfare" ;
+    org:postIn ex:DoPPW .
+
+ex:IACS-Registrar a org:Post ;
+    rdfs:label "Registrar, IACS" ;
+    org:postIn ex:IACS .
+
+ex:IACS-SMS-Professor a org:Post ;
+    rdfs:label "Professor, School of Materials Sciences, IACS" ;
+    org:postIn ex:IACS .
+
+ex:IACSStudents a iado:StudentGroup ;
+    rdfs:label "IACS students and scholars" ;
+    iado:membershipDefinedBy ex:IACS .
+
+ex:IACSStudentsAdmittedJulDec2017 a iado:StudentGroup ;
+    rdfs:label "IACS students admitted between 1 July 2017 and 31 December 2017" ;
+    iado:membershipDefinedBy ex:IACS .
+
+ex:InterviewDate-SR-SMS-069 rdfs:label "Interview date for IACS advertisement SR/SMS/069" .
+
+ex:SR-SMS-069-Applicants a iado:TargetGroup ;
+    rdfs:label "Applicants to advertisement SR/SMS/069 (IACS)" ;
+    iado:membershipDefinedBy ex:IACS .
+
+ex:UGC-US-Admn a org:Post ;
+    rdfs:label "Under Secretary (Admn.), UGC" ;
+    org:postIn ex:UGC .
+
+ex:UGCPensioners a iado:PensionerGroup ;
+    rdfs:label "UGC pensioners and family pensioners" ;
+    iado:membershipDefinedBy ex:UGC .
+
+ex:WISEPhDFellows a iado:ResearchScholarGroup ;
+    rdfs:label "WISE-PhD fellows" ;
+    iado:membershipDefinedBy ex:WISE-PhD .
+
+ex:WISEPhDFellowship a iado:Fellowship ;
+    rdfs:label "WISE-PhD fellowship amount per month" ;
+    iado:underScheme ex:WISE-PhD .
+
+ex:src-csir-cgc a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "209a33ba878b9246424f63078ba38131e36f896b5363e6cbb607483ac92af2ef"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/csir/csir_om_text_files/cgc.txt" ;
+    spdx:fileName "text/csir/idiom-csir-209a33ba87.txt" .
+
+ex:src-iacs-Rac_21-12-237486 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "1bd7ab9588e8a1f0b476c11d091c5f09901120cb00408f810a2811e31a3291af"^^xsd:hexBinary ] ;
+    ex:localPath "data/raw_om_extension/iacs/iacs_oms/Rac_21-12-237486.pdf" ;
+    spdx:fileName "pdf/iacs/iacs-1bd7ab9588.pdf" ;
+    iado:sourceURL "https://www.iacs.res.in/modules/careersrscientist/images/Rac_21-12-237486.pdf"^^xsd:anyURI .
+
+ex:src-iacs-student a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "e31cbf3bc9092505a5d2299c34822523727f845e82eb365b2f0d45affcaf795b"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/iacs/iacs_om_text_files/student.txt" ;
+    spdx:fileName "text/iacs/idiom-iacs-e31cbf3bc9.txt" .
+
+ex:src-iacs-wise-phd a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "ff49e565735b11acca0026022226042cbe28efee0c27447db04a7e4b7829d241"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/iacs/iacs_om_text_files/Fellowship Hike WISE-PhD 20231018.txt" ;
+    spdx:fileName "text/iacs/idiom-iacs-ff49e56573.txt" .
+
+ex:src-ugc-0554849 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "e162883c0713dbce2503b2cb3c4881271224af7b42766418d0946b602df411dd"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/ugc/ugc_om_text_files/0554849_Dearness-allowance.txt" ;
+    spdx:fileName "text/ugc/idiom-ugc-e162883c07.txt" .
+
+ex:src-ugc-3064138 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "b0a88dc9783babe2b4f01c5935f28338a94605fdd9071287c7d376a1f3fe92e1"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/ugc/ugc_om_text_files/3064138_Circular-DA-March.txt" ;
+    spdx:fileName "text/ugc/idiom-ugc-b0a88dc978.txt" .
+
+ex:src-ugc-3799130 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "ebcd4dc5d39edc9177a7478b1cc4ad6084ae981ef883b4c7d14b85c8bc6a698f"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/ugc/ugc_om_text_files/3799130_Office-Memorandum-Dearness-Allowances-.txt" ;
+    spdx:fileName "text/ugc/idiom-ugc-ebcd4dc5d3.txt" .
+
+ex:src-ugc-3896090 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "8531df3cb0b247081b0bc55d6b4c23a38a185aaab3689e2fca7882b2daf7c49e"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/ugc/ugc_om_text_files/3896090_revised-rates-dearness-allowance-04-12.txt" ;
+    spdx:fileName "text/ugc/idiom-ugc-8531df3cb0.txt" .
+
+ex:src-ugc-6100406 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "81c19e4648ac27ad7f154dd57401cccbeb84eafd8a99c77850c0991ed1643087"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/ugc/ugc_om_text_files/6100406_om.txt" ;
+    spdx:fileName "text/ugc/idiom-ugc-81c19e4648.txt" .
+
+ex:src-ugc-6265488 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "40183e5ac7e7599cda238938e8f2284d706ed82f7a447356588c3dbfa06dd09c"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/ugc/ugc_om_text_files/6265488_DA-Circular.txt" ;
+    spdx:fileName "text/ugc/idiom-ugc-40183e5ac7.txt" .
+
+ex:ugc-circ-2018-03-28 a iado:AdministrativeDocument ;
+    rdfs:label "UGC Circular No.F. 3-2/2006 (Admn.I/A&B)Part File, 28 March 2018" ;
+    iado:issueDate "2018-03-28"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-3631171 ] ;
+    a iado:Circular ;
+    iado:hasProvision ex:ugc-dpc-p1 ;
+    iado:issuedBy ex:UGC ;
+    iado:documentNumber "No.F. 3-2/2006 (Admn.I/A&B)Part File" .
+
+ex:DST-WISE-KIRAN a org:OrganizationalUnit ;
+    rdfs:label "WISE-KIRAN Division, DST" ;
+    org:unitOf ex:DST .
+
+ex:DoPPW a iado:Department ;
+    rdfs:label "Department of Pension & Pensioners' Welfare" ;
+    org:subOrganizationOf ex:MoPPGP .
+
+ex:MHRD a iado:Ministry ;
+    rdfs:label "Ministry of Human Resource Development, Government of India" ;
+    org:changedBy ex:MHRD-renamed-MoE .
+
+ex:MoF a iado:Ministry ;
+    rdfs:label "Ministry of Finance, Government of India" .
+
+ex:MoPPGP a iado:Ministry ;
+    rdfs:label "Ministry of Personnel, Public Grievances & Pensions" .
+
+ex:UGCEmployees a iado:StaffGroup ;
+    rdfs:label "UGC employees" ;
+    iado:membershipDefinedBy ex:UGC .
+
+ex:src-ugc-3868541 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "44177e1ea4220a52b251e1eff08eacad7d25c38ff63bb9e56d9d6bdda4eb4949"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/ugc/ugc_om_text_files/3868541_DA-Circular.txt" ;
+    spdx:fileName "text/ugc/idiom-ugc-44177e1ea4.txt" .
+
+ex:ugc-dpc-p1 a iado:Provision ;
+    iado:topicClass iado:Promotion ;
+    iado:actionText "note the enclosed DoPT O.M. No. 22011/4/2013-Estt.(D) of 8 May 2017 on the Model Calendar for Departmental Promotion Committees" ;
+    iado:applicableTo ex:UGCEmployees ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The undersigned is directed to circulate the following Office Memorandum received from the Ministry of Personnel, P.G. and Pension & Pensioners Welfare, Govt. of India" ; iado:evidenceIn ex:src-ugc-3631171 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "This may be noted for future reference." ; iado:evidenceIn ex:src-ugc-3631171 ] .
+
+ex:CSIR a iado:ResearchCouncil ;
+    rdfs:label "Council of Scientific and Industrial Research" ;
+    iado:hasAdministrativeMinistry ex:MoST .
+
+ex:DST a iado:Department ;
+    rdfs:label "Department of Science and Technology" ;
+    org:subOrganizationOf ex:MoST .
+
+ex:DoE a iado:Department ;
+    rdfs:label "Department of Expenditure" ;
+    org:subOrganizationOf ex:MoF .
+
+ex:GoI a org:FormalOrganization ;
+    rdfs:label "Government of India (Central Government)" ;
+    rdfs:comment "Defines the groups 'Central Government employees' and 'pensioners', and approves the UGC notification of 17.02.1969." .
+
+ex:MHRD-renamed-MoE a org:ChangeEvent ;
+    rdfs:label "Ministry of Human Resource Development renamed as the Ministry of Education" ;
+    org:originalOrganization ex:MHRD ;
+    org:resultingOrganization ex:MoE ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "(Ministry of Education, Govt. of India)" ; iado:evidenceIn ex:src-ugc-3868541 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "(Ministry of Human Resource Development, Govt. of India)" ; iado:evidenceIn ex:src-ugc-3631171 ] .
+
+ex:MoE a iado:Ministry ;
+    rdfs:label "Ministry of Education, Government of India" ;
+    org:resultedFrom ex:MHRD-renamed-MoE .
+
+ex:MoST a iado:Ministry ;
+    rdfs:label "Ministry of Science and Technology" .
+
+ex:WISE-PhD a iado:GovernmentScheme ;
+    rdfs:label "WISE Fellowship for Ph.D. (WISE-PhD)" ;
+    iado:administeredBy ex:DST .
+
+ex:src-ugc-3631171 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "6f1cfc2623f4a40b56cded1bd223a5ea1d199c21c95e8fd41a0742372ac9fb1e"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/ugc/ugc_om_text_files/3631171_Circular-DPCs.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/ugc/idiom-ugc-6f1cfc2623.txt" .
+
+ex:UGC a iado:Regulator ;
+    rdfs:label "University Grants Commission" ;
+    iado:hasAdministrativeMinistry ex:MoE .
+
+ex:IACS a iado:Institute ;
+    rdfs:label "Indian Association for the Cultivation of Science" .
+
+
+# Modality of each provision, read from its wording (must, may, must not, informs).
+ex:ugc-dpc-p1 iado:hasModality iado:Informative .
+
+# The ministry each body is under, as its own letterhead states it (v20, CQ29). NVS and NTA appear in the example
+# sources only as recipients or organisers; no source here states their ministry.
+ex:UGC iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "(Ministry of Education, Govt. of India)" ; iado:evidenceIn ex:src-ugc-3868541 ] .
+ex:CBSE iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "(An Autonomous Organisation Under the Ministry of Education, Govt. of India)" ; iado:evidenceIn ex:src-cbse-visit ] .
+ex:KVS iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "An Autonomous Body under Ministry of Education, Govt. of India" ; iado:evidenceIn ex:src-kvs-cpd ] .

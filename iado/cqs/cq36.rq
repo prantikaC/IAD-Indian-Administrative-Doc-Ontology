@@ -1,0 +1,19 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ36 Which events of kind K must bodies take part in, over which dates, and where must they report what they did?
+# Test: K = Campaign or Observance
+
+SELECT ?event ?actor ?action ?start ?end ?portal WHERE {
+  { ?event a iado:Campaign } UNION { ?event a iado:Observance }
+  ?event iado:startDate ?start ; iado:endDate ?end .
+  ?r iado:announces ?event ; iado:provisionOf ?n .
+  ?n iado:hasProvision ?q . ?q <http://purl.org/dc/terms/relation> ?event ; iado:hasModality iado:Mandatory ; iado:actionAssignedTo ?actor ;
+     iado:actionText ?action ; iado:respondVia ?portal .
+  FILTER (STRSTARTS(STR(?portal), "http"))
+}

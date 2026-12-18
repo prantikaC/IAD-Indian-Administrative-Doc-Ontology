@@ -1,0 +1,16 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+
+# CQ47 Which list does document N publish, which earlier list does it replace, and how, where and by when can objections be made?
+# Test: N = ICAR circular of 05.08.2026 (a final seniority list replacing the provisional one) and ICMR office
+#       memorandum of 12.02.2026 (a provisional seniority list inviting objections)
+
+SELECT ?document ?list ?earlier ?action ?via ?due WHERE {
+  VALUES ?document { ex:icar-circ-2026-08-05 ex:icmr-om-2026-02-12 }
+  ?document iado:hasProvision ?p .
+  ?p iado:publishes ?list .
+  OPTIONAL { ?p iado:replaces ?old . ?old iado:publishes ?earlier }
+  OPTIONAL { ?p iado:actionText ?action }
+  OPTIONAL { ?p iado:respondVia ?via }
+  OPTIONAL { ?p iado:deadline ?due }
+}

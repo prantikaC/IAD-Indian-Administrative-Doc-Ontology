@@ -1,0 +1,12 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+
+# CQ41 How many times has committee Y been constituted in the last five years?
+# Test: Y = CSIR Central Grievance Committee, today = 2026-12-12; a re-constitution is a new provision that constitutes the same committee
+
+SELECT (COUNT(DISTINCT ?r) AS ?times) WHERE {
+  ?r iado:constitutes ex:CSIR-CGC ; iado:effectiveFrom ?from .
+  FILTER (?from > "2021-12-12"^^xsd:date && ?from <= "2026-12-12"^^xsd:date)
+}

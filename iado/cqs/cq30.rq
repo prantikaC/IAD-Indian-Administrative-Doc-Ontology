@@ -1,0 +1,17 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ30 Who was appointed, promoted or transferred to which post by document N, and from when?
+# Test: N = UGC press release of 19.01.2013
+
+SELECT ?person ?post ?kind ?from WHERE {
+  ex:ugc-pr-2013-01-19 iado:hasProvision ?r .
+  ?r iado:makes ?c ; iado:effectiveFrom ?from .
+  ?c iado:concernsPerson ?person ; iado:concernsPost ?post ; a ?kind .
+  ?kind rdfs:subClassOf iado:CareerChange . VALUES ?kind { iado:Appointment iado:Promotion iado:Transfer }
+}

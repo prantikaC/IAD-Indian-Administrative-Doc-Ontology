@@ -1,0 +1,25 @@
+PREFIX iado: <https://w3id.org/iado#>
+PREFIX kg:   <https://w3id.org/iado/kg/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# U2 Which procurement provisions reach institution X, directly or through a document X forwarded, with their
+#    limits, conditions and the forwarding document?
+# Test: IACS.
+
+SELECT ?order ?forwardedBy ?forwardedOn ?provision ?item ?amount ?limitText ?valueCondition ?action ?modality
+       ?conditions ?status WHERE {
+  VALUES ?inst { kg:IACS }
+  { ?fwd iado:issuedBy ?inst ; iado:forwards ?order ; iado:issueDate ?forwardedOn . BIND (?fwd AS ?forwardedBy) }
+  UNION { ?order iado:addressedTo ?inst }
+  ?order iado:hasProvision ?provision .
+  ?provision iado:topicClass iado:Procurement ; iado:hasModality ?modality .
+  OPTIONAL { ?provision iado:regulates/rdfs:label ?item }
+  OPTIONAL { ?provision iado:hasValue ?v . ?v iado:amount ?amount .
+             OPTIONAL { ?v iado:textValue ?limitText } OPTIONAL { ?v iado:hasCondition/iado:conditionText ?valueCondition } }
+  OPTIONAL { ?provision iado:actionText ?action }
+  OPTIONAL { SELECT ?provision (GROUP_CONCAT(DISTINCT ?cond; separator=" / ") AS ?conditions)
+             WHERE { ?provision iado:hasCondition/iado:conditionText ?cond } GROUP BY ?provision }
+  OPTIONAL { ?order iado:hasStatus ?status }
+}
+ORDER BY ?provision ?amount

@@ -1,0 +1,193 @@
+# Approvals, published lists and degrees: three notices from the question-writing sample (dev split).
+# 1. ICAR circular of 05.08.2026 (icar-4bd7ff664f): the final seniority list of Senior Administrative Officers,
+#    which replaces the provisional list of 25.06.2026 (a stub, known from this circular); approved by the
+#    competent authority.
+# 2. ICMR office memorandum of February 2026 (icmr-b6c6062566): a provisional seniority list of Accounts
+#    Officers, with objections invited by e-mail within 10 days.
+# 3. UGC notification of 17.02.1969 (ugc-4426ab9a7c): degrees of four universities specified under Section 22
+#    of the UGC Act, with the approval of the Central Government.
+# Every quote occurs in its source text (check step 6). The lists themselves are recorded as published lists;
+# their entries are not copied into the graph.
+
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# =====================================================================================
+# 1. ICAR circular of 05.08.2026: final seniority list of Senior Administrative Officers
+# =====================================================================================
+
+ex:ICAR a iado:ResearchCouncil ;
+    rdfs:label "Indian Council of Agricultural Research"@en, "भारतीय कृषि अनुसंधान परिषद"@hi .
+ex:ICAR-CompetentAuthority a org:Post ; rdfs:label "Competent Authority, ICAR" ; org:postIn ex:ICAR .
+ex:ICAR-US-Admn a org:Post ; rdfs:label "Under Secretary (Admn), ICAR" ; org:postIn ex:ICAR .
+ex:SandeepSinghDudi a prov:Person ; rdfs:label "Sandeep Singh Dudi" ; iado:holdsPost ex:ICAR-US-Admn .
+ex:ICAR-SeniorAdministrativeOfficers a iado:StaffGroup ;
+    rdfs:label "Senior Administrative Officers in ICAR" ; iado:membershipDefinedBy ex:ICAR .
+
+ex:icar-sao-seniority-2025-final a iado:SeniorityList ;
+    rdfs:label "Final seniority list of Senior Administrative Officers in ICAR as on 31.12.2025" .
+ex:icar-sao-seniority-2025-provisional a iado:SeniorityList ;
+    rdfs:label "Provisional seniority list of Senior Administrative Officers in ICAR as on 31.12.2025" .
+
+ex:icar-circ-2026-08-05 a iado:AdministrativeDocument, iado:Circular ;
+    iado:hasSubjectDomain iado:ServiceAndCareers ;
+    rdfs:label "ICAR Circular F.No. Admn:5-2/2017-Estt.I, 5 August 2026 (final seniority list of SAOs)" ;
+    iado:issueDate "2026-08-05"^^xsd:date ;
+    iado:issuedBy ex:ICAR ;
+    iado:documentNumber "Admn:5-2/2017-Estt.I" ;
+    iado:documentTitle "Final Seniority list of Senior Administrative Officer in ICAR as on 31.12.2025-reg" ;
+    iado:approvedBy ex:ICAR-CompetentAuthority ;
+    iado:signedBy ex:ICAR-US-Admn ;
+    iado:signatory ex:SandeepSinghDudi ;
+    iado:cites ex:icar-circ-2026-06-25 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ;
+        iado:quotedText "has been finalized with the approval of competent authority and is circulated herewith for information of all concerned." ;
+        iado:evidenceIn ex:src-icar-sao ] ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-icar-sao ] ;
+    iado:hasProvision ex:icar-saosl-p1 .
+
+ex:icar-saosl-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:applicableTo ex:ICAR-SeniorAdministrativeOfficers ;
+    iado:publishes ex:icar-sao-seniority-2025-final ;
+    iado:replaces ex:icar-saosl-prov ;
+    iado:hasEvidence [ a iado:EvidenceSpan ;
+        iado:quotedText "After examining representations received from the concerned officers, the seniority list for the post of Sr. Administrative Officers in ICAR as on 31.12.2025 has been finalized with the approval of competent authority and is circulated herewith for information of all concerned." ;
+        iado:evidenceIn ex:src-icar-sao ] .
+
+# The provisional list, known only from the circular above (stub)
+ex:icar-circ-2026-06-25 a iado:AdministrativeDocument, iado:Circular ;
+    rdfs:label "ICAR Circular of even number, 25 June 2026 (provisional seniority list of SAOs)" ;
+    iado:issueDate "2026-06-25"^^xsd:date ;
+    iado:issuedBy ex:ICAR ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision ex:icar-saosl-prov .
+
+ex:icar-saosl-prov a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo ex:ICAR-SeniorAdministrativeOfficers ;
+    iado:publishes ex:icar-sao-seniority-2025-provisional ;
+    iado:hasEvidence [ a iado:EvidenceSpan ;
+        iado:quotedText "The provisional seniority list of Sr. Administrative Officers at ICAR as on 31.12.2025 was issued vide circular of even No. dated 25.06.2026 for information of all concerned, inviting representation/objections thereon." ;
+        iado:evidenceIn ex:src-icar-sao ] .
+
+ex:src-icar-sao a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "7719c7b468e716e5fce5615c1d7783a105dbef88ca83d8fe8458b724cb8c8eab"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_distractors/icar/1786018321765FinalSeniority_SAO_05082026001.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/icar/icar-4bd7ff664f.txt" .
+
+# =====================================================================================
+# 2. ICMR office memorandum of February 2026: provisional seniority list of Accounts Officers
+# =====================================================================================
+
+ex:ReemaSharma a prov:Person ; rdfs:label "Reema Sharma" ; iado:holdsPost ex:ICMR-ADG-Admn .
+ex:ICMR-AccountsOfficers a iado:StaffGroup ;
+    rdfs:label "Accounts Officers of ICMR Headquarters and its Institutes/Centres, appointed on regular basis" ;
+    iado:membershipDefinedBy ex:ICMR .
+
+ex:icmr-ao-seniority-provisional a iado:SeniorityList ;
+    rdfs:label "Provisional common seniority list of Accounts Officers, ICMR Hqrs and its Institutes/Centres" .
+
+ex:icmr-om-2026-02-12 a iado:AdministrativeDocument, iado:OfficeMemorandum ;
+    iado:hasSubjectDomain iado:ServiceAndCareers ;
+    rdfs:label "ICMR Office Memorandum No. ICMR/R&PCell/Seniority/ACO/2025, February 2026 (provisional seniority list of Accounts Officers)" ;
+    rdfs:comment "The printed date line reads '.02.2026' without the day; the issue date is the date of the digital signature." ;
+    iado:issueDate "2026-02-12"^^xsd:date ;
+    iado:issuedBy ex:ICMR ;
+    iado:documentNumber "ICMR/R&PCell/Seniority/ACO/2025" ;
+    iado:documentTitle "Provisional Common Seniority List of Accounts Officer in respect of ICMR Hqrs and its Institutes/Centres." ;
+    iado:signedBy ex:ICMR-ADG-Admn ;
+    iado:signatory ex:ReemaSharma ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Date: 12-02-2026" ; iado:evidenceIn ex:src-icmr-aosl ] ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-icmr-aosl ] ;
+    iado:hasProvision ex:icmr-aosl-p1 .
+
+ex:icmr-aosl-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo ex:ICMR-AccountsOfficers ;
+    iado:publishes ex:icmr-ao-seniority-provisional ;
+    iado:actionText "check their seniority and send any objections or comments through proper channel within 10 days from the date of issue" ;
+    iado:respondVia "mailto:ao.rpcell@icmr.gov.in"^^xsd:anyURI ;
+    iado:hasEvidence [ a iado:EvidenceSpan ;
+        iado:quotedText "All the officers holding the post of Accounts Officer on regular basis may check their seniority and furnish objection / comments, if any, through proper channel, to Recruitment & Promotion Cell, ICMR Hqrs. through email at ao.rpcell@icmr.gov.in within 10 days from the date of issue of this office memorandum." ;
+        iado:evidenceIn ex:src-icmr-aosl ] .
+
+ex:src-icmr-aosl a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "a34fd1392c8075a7c0669b1ee1f85c7eaad890329e4baf0cf33192c281679321"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_distractors/icmr/1770975505_provisionalcommonsenioritylistofacodated.txt" ;
+    iado:language "en", "hi" ;
+    spdx:fileName "text/icmr/icmr-b6c6062566.txt" .
+
+# =====================================================================================
+# 3. UGC notification of 17.02.1969: degrees specified under Section 22 of the UGC Act
+# =====================================================================================
+
+ex:UGC-Secretary a org:Post ; rdfs:label "Secretary, UGC" ; org:postIn ex:UGC .
+ex:PJPhilip a prov:Person ; rdfs:label "P.J. Philip" ; iado:holdsPost ex:UGC-Secretary .
+
+ex:GurukulKangri a iado:University ; rdfs:label "Gurukul Kangri Vishwavidyalaya" .
+ex:GujaratVidyapeeth a iado:University ; rdfs:label "Gujarat Vidyapeeth" .
+ex:BHU a iado:University ; rdfs:label "Banaras Hindu University" .
+
+ex:Degree-Alankar a iado:Degree ; rdfs:label "Alankar (Bachelor's degree)" .
+ex:Degree-SamajVidyaVisharad a iado:Degree ; rdfs:label "Samaj Vidya Visharad (Bachelor's degree)" .
+ex:Degree-ShikshanVisharad a iado:Degree ; rdfs:label "Shikshan Visharad (Bachelor's degree)" .
+ex:Degree-HindiShikshaVisharad a iado:Degree ; rdfs:label "Hindi Shiksha Visharad (Bachelor's degree)" .
+ex:Degree-Parangat a iado:Degree ; rdfs:label "Parangat (Master's degree)" .
+ex:Degree-DAyM a iado:Degree ; rdfs:label "Doctor of Ayurvedic Medicine (D.Ay-M) (Doctorate)" .
+
+ex:ugc-notif-1969-02-17 a iado:AdministrativeDocument, iado:Notification ;
+    iado:hasSubjectDomain iado:EducationAndResearch ;
+    rdfs:label "UGC Notification No. F.1-59/66(CD), 17 February 1969 (degrees specified under Section 22)" ;
+    iado:issueDate "1969-02-17"^^xsd:date ;
+    iado:issuedBy ex:UGC ;
+    iado:documentNumber "F.1-59/66(CD)" ;
+    iado:approvedBy ex:GoI ;
+    iado:signedBy ex:UGC-Secretary ;
+    iado:signatory ex:PJPhilip ;
+    iado:hasEvidence [ a iado:EvidenceSpan ;
+        iado:quotedText "the University Grants Commission with the approval of the Central Government hereby specifies the following additional degrees for the purposes of the said Section:" ;
+        iado:evidenceIn ex:src-ugc-deg ] ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-deg ] ;
+    iado:hasProvision ex:ugc-deg-p1, ex:ugc-deg-p2, ex:ugc-deg-p3 .
+
+ex:ugc-deg-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo ex:GurukulKangri ;
+    iado:regulates ex:Degree-Alankar ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "i. Alankar (Gurukul Kangri Vishwavidyalaya)" ; iado:evidenceIn ex:src-ugc-deg ] .
+
+ex:ugc-deg-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo ex:GujaratVidyapeeth ;
+    iado:regulates ex:Degree-SamajVidyaVisharad, ex:Degree-ShikshanVisharad, ex:Degree-HindiShikshaVisharad, ex:Degree-Parangat ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "ii. Samaj Vidya Visharad (Gujarat Vidyapeeth)" ; iado:evidenceIn ex:src-ugc-deg ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "iii. Shikshan Visharaid (Gujarat Vidyapeeth)" ; iado:evidenceIn ex:src-ugc-deg ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "iv. Hindi Shiksha Visharad (Gujarat Vidyapeeth)" ; iado:evidenceIn ex:src-ugc-deg ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "i. Parangat (Gujarat Vidyapeeth)" ; iado:evidenceIn ex:src-ugc-deg ] .
+
+ex:ugc-deg-p3 a iado:Provision ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo ex:BHU ;
+    iado:regulates ex:Degree-DAyM ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "i. Doctor of Ayurvedic Medicine (D.Ay-M) (Banaras Hindu University)" ; iado:evidenceIn ex:src-ugc-deg ] .
+
+ex:src-ugc-deg a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "cc32a976f5087d3e991322e47e07f9927c06200da75da240045432331fb93148"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_extension/ugc/F_1_59_66feb.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/ugc/ugc-4426ab9a7c.txt" .

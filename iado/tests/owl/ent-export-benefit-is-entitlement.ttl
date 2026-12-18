@@ -1,0 +1,7 @@
+# expect: entailed
+# An export benefit is an entitlement, so it is never a charge.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+iado:ExportBenefit rdfs:subClassOf iado:Entitlement .

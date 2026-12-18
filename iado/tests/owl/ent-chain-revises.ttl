@@ -1,0 +1,9 @@
+# expect: entailed
+# premise: ontology+examples
+# hasProvision o changes o provisionOf -> revises: the corrigendum rule replaces the advertisement rule.
+
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+
+ex:iacs-corr-2023-12-21 iado:revises ex:iacs-ad-sr-sms-069 .
+

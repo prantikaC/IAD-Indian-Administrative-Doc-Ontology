@@ -1,0 +1,128 @@
+# A forwarding letter is not an order (from the v19 review, cases/Washing.ttl, rewritten for 1.0.0).
+# UGC letter F.No.25-4/2007 (CU)pt.file of June 2012 (idiom-ugc-ce2694df07, IDiOM pool) to the Registrars of the
+# Central Universities, enclosing the DoPT O.M. No.14/3/2008-JCA of 11 September 2008, which raised the washing
+# allowance from Rs.30 to Rs.60 a month from 1 September 2008. The letter and the order are two documents linked
+# by iado:forwards; both are in the same source file.
+
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------- the UGC covering letter
+ex:ugc-wash-letter a iado:AdministrativeDocument, iado:Letter ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "UGC letter F.No.25-4/2007 (CU)pt.file, 4 June 2012 (forwarding the washing allowance order)" ;
+    rdfs:comment "The printed date line reads 'June, 2012' without a day; the day is that of the date stamp '4 JUN 2012'." ;
+    iado:issueDate "2012-06-04"^^xsd:date ;
+    iado:issuedBy ex:UGC ;
+    iado:documentNumber "F.No.25-4/2007 (CU)pt.file" ;
+    iado:documentTitle "Grant of increased rate of Washing Allowance to common categories of Group 'C' and 'D' employees of various Ministries / Departments." ;
+    iado:addressedTo ex:CU-Registrars ;
+    iado:copiedTo ex:UGC-PublicationOfficer ;
+    iado:signedBy ex:UGC-US-CU ;
+    iado:signatory ex:AKSaroya ;
+    iado:forwards ex:dopt-om-2008-09-11 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "June, 2012" ; iado:evidenceIn ex:src-ugc-wash ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "4 JUN 2012" ; iado:evidenceIn ex:src-ugc-wash ] ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-wash ] ;
+    iado:hasProvision ex:wash-letter-p1, ex:wash-letter-p2 .
+
+ex:wash-letter-p1 a iado:Provision ;
+    rdfs:comment "Coded Requested: the letter encloses the order 'for your information and necessary action' and states no obligation of its own." ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Requested ;
+    iado:applicableTo ex:CU-Registrars ;
+    iado:actionAssignedTo ex:CU-Registrars ;
+    iado:actionText "Take necessary action on the enclosed memorandum." ;
+    iado:hasEvidence [ a iado:EvidenceSpan ;
+        iado:quotedText "I am directed to enclose herewith a copy of Office Memorandum No.14/3/2008-JCA dated 11th September, 2008 issued by the Government of India, Ministry of Personnel, Public Grievances and Pensions (Department of Personnel & Training), New Delhi on the above subject which is self explanatory for your information and necessary action." ;
+        iado:evidenceIn ex:src-ugc-wash ] .
+
+ex:wash-letter-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Requested ;
+    iado:applicableTo ex:UGC-PublicationOfficer ;
+    iado:actionAssignedTo ex:UGC-PublicationOfficer ;
+    iado:actionText "Upload the circular to the UGC website." ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Publication Officer (Website) with a request to upload this circular on the UGC website." ; iado:evidenceIn ex:src-ugc-wash ] .
+
+ex:CU-Registrars a iado:TargetGroup ;
+    rdfs:label "Registrars of all Central Universities (including UCMS)" ; iado:membershipDefinedBy ex:UGC .
+ex:UGC-PublicationOfficer a org:Post ; rdfs:label "Publication Officer (Website), UGC" ; org:postIn ex:UGC .
+ex:UGC-US-CU a org:Post ; rdfs:label "Under Secretary (CU), UGC" ; org:postIn ex:UGC .
+ex:AKSaroya a prov:Person ; rdfs:label "A. K. Saroya" ; iado:holdsPost ex:UGC-US-CU .
+
+# ---------- the enclosed DoPT order
+ex:dopt-om-2008-09-11 a iado:AdministrativeDocument, iado:OfficeMemorandum ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "DoPT O.M. No.14/3/2008-JCA, 11 September 2008 (washing allowance)" ;
+    iado:issueDate "2008-09-11"^^xsd:date ;
+    iado:issuedBy ex:DoPT ;
+    iado:documentNumber "14/3/2008-JCA" ;
+    iado:documentTitle "Grant of increased rate of Washing Allowance to common categories of Group 'C' and 'D' employees of various Ministries/ Departments." ;
+    iado:cites ex:dopt-om-2000-12-12 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Dated, the 11 September 2008" ; iado:evidenceIn ex:src-ugc-wash ] ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-wash ] ;
+    iado:hasProvision ex:wash-rate, ex:wash-increase .
+
+ex:WashingAllowance a iado:Allowance ; rdfs:label "Washing allowance of Group C and D employees supplied with uniforms" .
+ex:UniformedGroupCD a iado:StaffGroup ;
+    rdfs:label "Common categories of Group C and D employees supplied with uniforms" ; iado:membershipDefinedBy ex:GoI .
+
+ex:wash-rate a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo ex:UniformedGroupCD ;
+    iado:regulates ex:WashingAllowance ;
+    iado:effectiveFrom "2008-09-01"^^xsd:date ;
+    iado:hasValue ex:wash-rate-v ;
+    iado:replaces ex:wash-2000-rate ;
+    iado:hasEvidence [ a iado:EvidenceSpan ;
+        iado:quotedText "in supersession of this Department’s O.M. No.14/9/95-JCA dated 12.12.2000" ;
+        iado:evidenceIn ex:src-ugc-wash ] ,
+      [ a iado:EvidenceSpan ;
+        iado:quotedText "the rate of Washing Allowance will be revised from the existing Rs.30/- per month to Rs.60/- per month for all common categories of Group ‘C’ and ‘D’ employees who have been supplied with uniforms." ;
+        iado:evidenceIn ex:src-ugc-wash ] ,
+      [ a iado:EvidenceSpan ; iado:quotedText "These orders shall be effective from 1st September, 2008." ; iado:evidenceIn ex:src-ugc-wash ] .
+ex:wash-rate-v a iado:Value ;
+    iado:amount 60 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ;
+    iado:statedPreviousAmount 30 .
+
+ex:wash-increase a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Informative ;
+    iado:applicableTo ex:UniformedGroupCD ;
+    iado:regulates ex:WashingAllowance ;
+    iado:effectiveFrom "2008-09-01"^^xsd:date ;
+    iado:actionText "Raise the allowance by 25% each time the DA on revised pay scales rises by 50%." ;
+    iado:hasEvidence [ a iado:EvidenceSpan ;
+        iado:quotedText "Moreover, the rate of washing allowance will be increased by 25% every time the Dearness Allowance payable on revised pay scales goes up by 50%." ;
+        iado:evidenceIn ex:src-ugc-wash ] .
+
+# The superseded DoPT order of 12.12.2000, known only from the 2008 order (stub)
+ex:dopt-om-2000-12-12 a iado:AdministrativeDocument, iado:OfficeMemorandum ;
+    rdfs:label "DoPT O.M. No.14/9/95-JCA, 12 December 2000 (washing allowance; stub)" ;
+    iado:issueDate "2000-12-12"^^xsd:date ;
+    iado:issuedBy ex:DoPT ;
+    iado:documentNumber "14/9/95-JCA" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision ex:wash-2000-rate .
+ex:wash-2000-rate a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo ex:UniformedGroupCD ;
+    iado:regulates ex:WashingAllowance ;
+    iado:hasValue ex:wash-2000-rate-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "revised from the existing Rs.30/- per month" ; iado:evidenceIn ex:src-ugc-wash ] .
+ex:wash-2000-rate-v a iado:Value ; iado:amount 30 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" .
+
+ex:src-ugc-wash a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "ce2694df07944f44adfad964904a65e1772a1360aa30dbac9176fc82847d6f5e"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/ugc/ugc_om_text_files/8802803_grantincreasedrate060612.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/ugc/idiom-ugc-ce2694df07.txt" .

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use IADO, please cite it as below."
+title: "IADO: Indian Administrative Documents Ontology"
+version: "1.0.0"
+date-released: "2026-12-17"
+license:
+  - CC-BY-4.0
+  - MIT
+url: "https://w3id.org/iado"
+repository-code: "https://github.com/prantikaC/IADO-Indian-Administrative-Doc-Ontology"
+keywords: ["ontology", "OWL 2 DL", "public administration", "administrative documents", "temporal validity", "implicit revision", "India", "SHACL", "SPARQL rules", "knowledge graph"]
+authors:
+  - family-names: "Chakraborty"
+    given-names: "Prantika"
+    affiliation: "Indian Association for the Cultivation of Science, Kolkata, India"
+  - family-names: "Sanyal"
+    given-names: "Debarshi Kumar"
+    affiliation: "Indian Association for the Cultivation of Science, Kolkata, India"

@@ -1,0 +1,23 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ19 Which provisions of document N are still in force, and which were replaced?
+# Test: N = DoE O.M. 1/2/2022-E-II(B), today = 2026-12-18; a stub or a provision without a start is undetermined
+
+SELECT DISTINCT ?provision ?state ?changedBy WHERE {
+  VALUES (?document ?day) { (ex:doe-om-2022-03-31 "2026-12-18"^^xsd:date) }
+  ?document iado:hasProvision ?provision .
+  OPTIONAL { ?provision iado:effectiveFrom ?from }
+  OPTIONAL { ?provision iado:endedOn ?actual } OPTIONAL { ?provision iado:effectiveUntil ?expiry }
+  BIND(COALESCE(?actual,?expiry) AS ?end)
+  OPTIONAL { ?changedBy (iado:replaces|iado:implicitlyReplaces|iado:corrects|iado:withdraws) ?provision ; iado:effectiveFrom ?change . FILTER(?change <= ?day) }
+  BIND(IF(!BOUND(?from) || EXISTS { ?provision iado:knownOnlyByCitation true } || EXISTS { ?document iado:knownOnlyByCitation true }, "undetermined",
+       IF(BOUND(?end) && ?end <= ?day, "ended", IF(?from > ?day, "future",
+       IF(BOUND(?changedBy) && EXISTS { ?s iado:keepsApplicable ?provision }, "saved",
+       IF(BOUND(?changedBy),"ended","started, no end recorded"))))) AS ?state)
+}

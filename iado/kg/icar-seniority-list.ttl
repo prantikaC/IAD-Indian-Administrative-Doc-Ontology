@@ -1,0 +1,77 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ICAR Circular No. Admn.5-1/2017-Estt.I of 16 September 2026 (icar-33f1bf867b, dev split): the final combined
+# seniority list of Administrative Officers as on 31.12.2025. The final list replaces the provisional list of
+# the circular of 11.08.2026 (a stub, known from this circular). The list itself (92 officers, with dates of
+# birth) is recorded as one published list; the entries are not copied into the graph.
+
+kg:icar-circ-2026-09-16 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:ServiceAndCareers ;
+    a iado:Circular ;
+    rdfs:label "ICAR Circular No. Admn.5-1/2017-Estt.I, 16 September 2026" ;
+    iado:issueDate "2026-09-16"^^xsd:date ;
+    iado:issuedBy kg:ICAR ;
+    iado:documentNumber "Admn.5-1/2017-Estt.I" ;
+    iado:documentTitle "Final Seniority list of Administrative Officers in ICAR as on 31.12.2025 - circulation thereof." ;
+    iado:approvedBy kg:ICAR-CompetentAuthority ;
+    iado:signedBy kg:ICAR-US-Admn ;
+    iado:signatory kg:SandeepSinghDudi ;
+    iado:cites kg:icar-circ-2026-08-11 ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-icar-33f1bf867b ] ;
+    iado:hasPart kg:icar-circ-2026-09-16-para2 , kg:icar-circ-2026-09-16-list ;
+    iado:hasProvision kg:icar-sl-p1 .
+
+kg:icar-circ-2026-09-16-para2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2" .
+kg:icar-circ-2026-09-16-list a iado:DocumentPart ; iado:hasPartKind iado:Annexure ;
+    rdfs:label "Final combined seniority list of Administrative Officers in ICAR as on 31.12.2025" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "FINAL COMBINED SENIORITY LIST OF ADMINISTRATIVE OFFICERS IN ICAR AS ON 31.12.2025" ; iado:evidenceIn kg:src-icar-33f1bf867b ] .
+
+kg:ICAR-CompetentAuthority a org:Post ; rdfs:label "Competent Authority, ICAR" ; org:postIn kg:ICAR .
+kg:ICAR-US-Admn a org:Post ; rdfs:label "Under Secretary (Admn.), ICAR" ; org:postIn kg:ICAR .
+kg:SandeepSinghDudi a prov:Person ; rdfs:label "Sandeep Singh Dudi" ; iado:holdsPost kg:ICAR-US-Admn .
+kg:ICAR-AdministrativeOfficers a iado:StaffGroup ;
+    rdfs:label "Administrative Officers in the combined cadre of ICAR" ; iado:membershipDefinedBy kg:ICAR .
+
+kg:icar-ao-seniority-2025-final a iado:SeniorityList ;
+    rdfs:label "Final combined seniority list of Administrative Officers in ICAR as on 31.12.2025" .
+kg:icar-ao-seniority-2025-provisional a iado:SeniorityList ;
+    rdfs:label "Provisional seniority list of Administrative Officers in ICAR as on 31.12.2025" .
+
+kg:icar-sl-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:icar-circ-2026-09-16-para2 ;
+    iado:applicableTo kg:ICAR-AdministrativeOfficers ;
+    iado:publishes kg:icar-ao-seniority-2025-final ;
+    iado:replaces kg:icar-sl-prov ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the seniority list for the post of Administrative Officers in ICAR as on 31.12.2025 has been finalized with the approval of the competent authority and is circulated herewith for information of all concerned." ; iado:evidenceIn kg:src-icar-33f1bf867b ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "A copy of finalized seniority list has also been placed on ICAR website (www.icar.org.in) and on e-Office Notice Board." ; iado:evidenceIn kg:src-icar-33f1bf867b ] .
+
+# ---------- the provisional list, known from this circular (stub)
+
+kg:icar-circ-2026-08-11 a iado:AdministrativeDocument ;
+    a iado:Circular ;
+    rdfs:label "ICAR Circular of even number, 11 August 2026 (provisional seniority list of AOs)" ;
+    iado:issueDate "2026-08-11"^^xsd:date ;
+    iado:issuedBy kg:ICAR ;
+    iado:documentNumber "Admn.5-1/2017-Estt.I" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision kg:icar-sl-prov .
+kg:icar-sl-prov a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo kg:ICAR-AdministrativeOfficers ;
+    iado:publishes kg:icar-ao-seniority-2025-provisional ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "A provisional Seniority List of Administrative Officers under the combined cadre of Administrative Officers as on 31.12.2025 was issued vide circular of even number dated 11.08.2026 inviting attention of all concerned to bring to notice the discrepancies/omissions, if any in the said list." ; iado:evidenceIn kg:src-icar-33f1bf867b ] .
+
+kg:src-icar-33f1bf867b a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/icar/icar-33f1bf867b.pdf" ;
+    iado:sourceURL "https://icar.org.in/sites/default/files/Circulars/Document.2026-09-17.1789630295473_1789630295478FinalSenioritylist_AO_16092026001.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "33f1bf867b45b8d8acb3ff6c8eceff5756909af53b522dbbaf6c6e0202f22d2a"^^xsd:hexBinary ] .

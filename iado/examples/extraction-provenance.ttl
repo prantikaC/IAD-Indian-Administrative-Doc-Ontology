@@ -1,0 +1,34 @@
+# How a fact was read, and a reading that was rejected (from the v19 review, cases/Provenance.ttl, rewritten
+# for 1.0.0). The UGC circular of March 2024 (idiom-ugc-40183e5ac7) encloses the DoE O.M. of 12 March 2024 on
+# DA at 50%. The PDF's embedded text layer gives the date of the O.M. as "72th March"; the page image reads
+# "12th March, 2024". The text-layer reading is kept as a note on its extraction activity, not as a quotation,
+# because it is not in the reviewed transcript; the accepted date is quoted from the transcript.
+
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:doe-om-2024-03-12 iado:hasEvidence ex:doe-om-2024-03-12-date .
+
+ex:doe-om-2024-03-12-date a iado:EvidenceSpan ;
+    iado:quotedText "Dated the 12th March, 2024" ;
+    iado:evidenceIn ex:src-ugc-6265488 ;
+    iado:wasReviewedBy ex:review-date-2024-03-12 ;
+    prov:wasGeneratedBy ex:review-date-2024-03-12 .
+
+ex:pdftotext a prov:SoftwareAgent ; rdfs:label "pdftotext (Poppler)" .
+
+ex:extract-textlayer-6265488 a iado:ExtractionActivity ;
+    rdfs:label "Text-layer extraction of the UGC DA circular of March 2024" ;
+    rdfs:comment "Read the date of the enclosed O.M. as '72th March'. Rejected: the page image reads '12th March, 2024'. Never use this reading as a date." ;
+    prov:used ex:src-ugc-6265488 ;
+    prov:wasAssociatedWith ex:pdftotext ;
+    iado:activityMethod "pdftotext -layout on the embedded text layer" ;
+    iado:softwareVersion "25.03.0" .
+
+ex:review-date-2024-03-12 a iado:ReviewActivity ;
+    rdfs:label "Check of the date of the DoE O.M. of March 2024" ;
+    prov:used ex:src-ugc-6265488 ;
+    iado:activityMethod "AI-assisted comparison of the text-layer reading with the page image and the enclosure heading" ;
+    iado:reviewOutcome "Accepted 12 March 2024; the text-layer reading '72th March' rejected. Human confirmation pending." .

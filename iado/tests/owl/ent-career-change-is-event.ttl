@@ -1,0 +1,8 @@
+# expect: entailed
+# premise: ontology+examples
+# The UGC chairman's appointment is a career change, and so an event.
+
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+
+ex:asg-ved-prakash-2013 a iado:Event .

@@ -1,0 +1,17 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ31 Which posts does document N advertise, how many, by which mode, for whom, and by when must one apply?
+# Test: N = AIIMS advertisement of 29.05.2026; one row per eligible group and one per condition on the applicants
+
+SELECT ?post ?number ?mode ?group ?condition ?due WHERE {
+  ex:aiims-adv-2026-05-29 iado:hasProvision ?r .
+  ?r iado:advertises ?v . OPTIONAL { ?r iado:deadline ?due }
+  ?v iado:vacantPost ?post . OPTIONAL { ?v iado:numberOfPosts ?number } OPTIONAL { ?v iado:recruitmentMode ?mode }
+  { ?r iado:applicableTo ?group } UNION { ?r iado:hasCondition/iado:conditionText ?condition }
+}

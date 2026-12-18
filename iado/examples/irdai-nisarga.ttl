@@ -1,0 +1,132 @@
+# A rule that applies in named places only: IRDAI circular of 08.06.2020 after Cyclone Nisarga, from the
+# question sample (irdai-58c45f55be). General and health insurers must name a nodal officer for the affected
+# states, Maharashtra, Gujarat "and Other Neighboring States". The named states are Wikidata items given
+# with dct:spatial; the open end of the list stays in the printed condition. The rule starts on the issue
+# date (R1) and has no end date.
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:irdai-cir-2020-06-08 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:Insurance ;
+    rdfs:label "IRDAI circular IRDA/NL/CIR/MISC/141/06/2020, 8 June 2020" ;
+    iado:issueDate "2020-06-08"^^xsd:date ;
+    iado:addressedTo ex:GeneralAndHealthInsurers ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-irdai-58c45f55be ] ;
+    a iado:Circular ;
+    iado:hasProvision ex:irdai141-nodal ;
+    iado:issuedBy ex:IRDAI ;
+    iado:documentNumber "IRDA/NL/CIR/MISC/141/06/2020" ;
+    iado:signedBy ex:IRDAI-CGMNonLife ;
+    iado:documentTitle "Guidelines on Insurance Claims of victims of Cyclone Nisarga (June 2020) in the calamity affected districts." .
+
+wd:Q1061 rdfs:label "Gujarat" .
+
+wd:Q1191 rdfs:label "Maharashtra" .
+
+ex:IRDAI-CGMNonLife a org:Post ;
+    rdfs:label "Chief General Manager (Non-Life), IRDAI" ;
+    org:postIn ex:IRDAI .
+
+ex:irdai141-nodal a iado:Provision ;
+    dct:spatial wd:Q1061,
+        wd:Q1191 ;
+    iado:actionText "nominate a senior officer at the company level as Nodal Officer for the affected states, to coordinate the receipt, processing and settlement of all eligible claims" ;
+    iado:applicableTo ex:GeneralAndHealthInsurers ;
+    iado:hasCondition ex:irdai141-nodal-c ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Please nominate a senior officer at the company level who would act as a Nodal Officer for the affected states." ; iado:evidenceIn ex:src-irdai-58c45f55be ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "cyclone Nisarga, has caused loss to property in parts of Maharashtra, Gujarat and Other Neighboring States." ; iado:evidenceIn ex:src-irdai-58c45f55be ] .
+
+ex:irdai141-nodal-c a iado:Condition ;
+    iado:conditionText "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states" .
+
+ex:GeneralAndHealthInsurers a iado:InstitutionGroup ;
+    rdfs:label "All General Insurance Companies and Stand-Alone Health Insurance Companies" ;
+    iado:membershipDefinedBy ex:IRDAI .
+
+ex:src-irdai-58c45f55be a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "58c45f55bea350dd792167de50b6506e616eaf87a6baf63faa26c612b593566a"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_fulltext/raw_om_distractors/irdai/guidelines_on_insurance_claims_of_victims_of_cyclone_nisarga_june_2020_in.pdf.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/irdai/irdai-58c45f55be.pdf" .
+
+ex:IRDAI a org:Organization ;
+    rdfs:label "Insurance Regulatory and Development Authority of India" .
+
+
+# Modality of each provision, read from its wording (must, may, must not, informs).
+ex:irdai141-nodal iado:hasModality iado:Mandatory .
+
+# The other steps of paragraphs 2 and 3 (v20, CQ38), each coded by its own wording
+ex:irdai-cir-2020-06-08 iado:hasProvision ex:irdai141-district , ex:irdai141-contact , ex:irdai141-death , ex:irdai141-camps , ex:irdai141-survey , ex:irdai141-surveyors , ex:irdai141-awareness , ex:irdai141-electronic , ex:irdai141-gic .
+ex:irdai141-district a iado:Provision ;
+    dct:spatial wd:Q1061 , wd:Q1191 ;
+    iado:hasCondition ex:irdai141-nodal-c ;
+    iado:hasProvisionKind iado:ProcedureKind ; iado:hasModality iado:Requested ;
+    iado:applicableTo ex:GeneralAndHealthInsurers ; iado:actionAssignedTo ex:GeneralAndHealthInsurers ;
+    iado:actionText "appoint a district-level nodal officer in each affected district to liaise with the district administration" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "b. Similarly, District level Nodal officer may be appointed in each affected district to liaise with DM/District Administration." ; iado:evidenceIn ex:src-irdai-58c45f55be ] .
+ex:irdai141-contact a iado:Provision ;
+    dct:spatial wd:Q1061 , wd:Q1191 ;
+    iado:hasCondition ex:irdai141-nodal-c ;
+    iado:hasProvisionKind iado:ProcedureKind ; iado:hasModality iado:Requested ;
+    iado:applicableTo ex:GeneralAndHealthInsurers ; iado:actionAssignedTo ex:GeneralAndHealthInsurers ;
+    iado:actionText "convey the nodal officer's contact details to IRDAI, publicise them, and start 24/7 help lines" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "c. The contact particulars of the Nodal Officer may also be conveyed to us and the same may be given due publicity in the press and though State Govt to enable immediate filing of Claims. In addition to this 24/7 help lines may be started." ; iado:evidenceIn ex:src-irdai-58c45f55be ] .
+ex:irdai141-death a iado:Provision ;
+    dct:spatial wd:Q1061 , wd:Q1191 ;
+    iado:hasCondition ex:irdai141-nodal-c ;
+    iado:hasProvisionKind iado:ProcedureKind ; iado:hasModality iado:Requested ;
+    iado:applicableTo ex:GeneralAndHealthInsurers ; iado:actionAssignedTo ex:GeneralAndHealthInsurers ;
+    iado:actionText "for death claims without a death certificate, consider the process followed for the Jammu & Kashmir floods" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "If there are any death claims and death certificate is difficult to obtain on account of non-recovery of body etc, the process followed in the case of Jammu & Kashmir floods" ; iado:evidenceIn ex:src-irdai-58c45f55be ] .
+ex:irdai141-camps a iado:Provision ;
+    dct:spatial wd:Q1061 , wd:Q1191 ;
+    iado:hasCondition ex:irdai141-nodal-c ;
+    iado:hasProvisionKind iado:ProcedureKind ; iado:hasModality iado:Requested ;
+    iado:applicableTo ex:GeneralAndHealthInsurers ; iado:actionAssignedTo ex:GeneralAndHealthInsurers ;
+    iado:actionText "publicise the offices and special camps set up for claims" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "e. Details of offices/ special camps set up for the purpose and other relevant details may be publicized through your website, media and through State Government channels to enable filing of claims." ; iado:evidenceIn ex:src-irdai-58c45f55be ] .
+ex:irdai141-survey a iado:Provision ;
+    dct:spatial wd:Q1061 , wd:Q1191 ;
+    iado:hasCondition ex:irdai141-nodal-c ;
+    iado:hasProvisionKind iado:InstructionKind ; iado:hasModality iado:Mandatory ;
+    iado:applicableTo ex:GeneralAndHealthInsurers ; iado:actionAssignedTo ex:GeneralAndHealthInsurers ;
+    iado:actionText "survey all claims immediately and pay them within the stipulated time" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "f. It needs to be ensured that all claims are surveyed immediately and claim payments/on account payments are disbursed at the earliest and in any case not exceeding the stipulated time-line." ; iado:evidenceIn ex:src-irdai-58c45f55be ] .
+ex:irdai141-surveyors a iado:Provision ;
+    dct:spatial wd:Q1061 , wd:Q1191 ;
+    iado:hasCondition ex:irdai141-nodal-c ;
+    iado:hasProvisionKind iado:ProcedureKind ; iado:hasModality iado:Requested ;
+    iado:applicableTo ex:GeneralAndHealthInsurers ; iado:actionAssignedTo ex:GeneralAndHealthInsurers ;
+    iado:actionText "engage an adequate number of surveyors" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "g. Adequate number of surveyors may be engaged immediately as required." ; iado:evidenceIn ex:src-irdai-58c45f55be ] .
+ex:irdai141-awareness a iado:Provision ;
+    dct:spatial wd:Q1061 , wd:Q1191 ;
+    iado:hasCondition ex:irdai141-nodal-c ;
+    iado:hasProvisionKind iado:InstructionKind ; iado:hasModality iado:Requested ;
+    iado:applicableTo ex:GeneralAndHealthInsurers ; iado:actionAssignedTo ex:GeneralAndHealthInsurers ;
+    iado:actionText "launch an awareness campaign in the affected states" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "h. You are also requested to launch extensive awareness campaign in the affected states duly highlighting the measures taken by you." ; iado:evidenceIn ex:src-irdai-58c45f55be ] .
+ex:irdai141-electronic a iado:Provision ;
+    dct:spatial wd:Q1061 , wd:Q1191 ;
+    iado:hasCondition ex:irdai141-nodal-c ;
+    iado:hasProvisionKind iado:InstructionKind ; iado:hasModality iado:Mandatory ;
+    iado:applicableTo ex:GeneralAndHealthInsurers ; iado:actionAssignedTo ex:GeneralAndHealthInsurers ;
+    iado:actionText "encourage policyholders to use electronic communication for claims" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "i. In view of Corona Virus (Covid-19) pandemic, the Insurers shall encourage the policyholders to use electronic communication wherever possible for correspondence while intimating the claim and filing all the relevant documents." ; iado:evidenceIn ex:src-irdai-58c45f55be ] .
+ex:irdai141-gic a iado:Provision ;
+    dct:spatial wd:Q1061 , wd:Q1191 ;
+    iado:hasCondition ex:irdai141-nodal-c ;
+    iado:hasProvisionKind iado:ProcedureKind ; iado:hasModality iado:Advisory ;
+    iado:applicableTo ex:GeneralAndHealthInsurers ; iado:actionAssignedTo ex:GeneralAndHealthInsurers ;
+    iado:actionText "submit information on Cyclone Nisarga claims to the General Insurance Council" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "3. All non-life insurers (including Standalone Health Insurers) are advised to submit information related to Cyclone Nisarga(June 2020) insurance claims to General Insurance Council in the format already used for Amphan cyclone claims." ; iado:evidenceIn ex:src-irdai-58c45f55be ] .

@@ -1,0 +1,459 @@
+# Trade: DGFT notifications and public notices from the dev split, modelled with the core and the trade module.
+#
+# Export policy of onions (ITC HS 0703 10 19)
+#   67/2023 (06.03.2024)    export permitted through NCEL to Bhutan, Bahrain and Mauritius, a quantity for each:
+#                           one provision, three values, each with its own country (dct:spatial)
+#   10/2024-25 (07.05.2024) export policy amended from prohibited to free (replaces the prohibition, a stub: the
+#                           notification that prohibited export is not in the corpus), subject to a minimum
+#                           export price (MEP) of USD 550 per tonne, a separate provision
+#   28/2024-25 (13.09.2024) the MEP condition is removed (withdraws the MEP provision of 10/2024-25), so
+#                           10/2024-25 is partly superseded: export stays free
+# 28/2024-25 cites 10/2024-25 as dated 4 May 2024; 10/2024-25 prints 7 May 2024. The printed date is used.
+#
+# Import of inputs without the mandatory Quality Control Orders (QCOs)
+#   Notification 69/2023 (07.03.2024) inserts para 4.18A in the Foreign Trade Policy 2023 and appends (c) to
+#                           para 2.03, which points to a new Appendix 2Y
+#   Notification 71/2023 (11.03.2024) "in supersession of" 69/2023: inserts para 2.03A (Advance Authorisation, EOU
+#                           and SEZ) and appends (c) to para 2.03 again
+#   Public Notices 47/2023, 50/2023, 04/2024-25, 10/2024-25 and 31/2024-25 create Appendix 2Y and add one
+#                           ministry or department to it at a time: five text amendments of one part
+# Each public notice reprints the whole appendix; the amendment records the entry it adds, as its "Effect"
+# paragraph states.
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Onions
+
+ex:dgft-notif-2024-03-06 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Notification No. 67/2023, 6 March 2024" ;
+    iado:issueDate "2024-03-06"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-0714ea5e6d ] ;
+    a iado:Notification ;
+    iado:hasProvision ex:onion67-ncel ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTDRAct ;
+    iado:documentNumber "67/2023" ;
+    iado:cites ex:dgft-notif-2023-12-07 ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Export of Onions (under HS code 0703 10 19) to Bhutan, Bahrain and Mauritius." .
+
+ex:dgft-notif-2023-12-07 a iado:AdministrativeDocument ;
+    rdfs:label "DGFT Notification No. 49/2023, 7 December 2023 (cited; not in the corpus)" ;
+    iado:issueDate "2023-12-07"^^xsd:date ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DGFT ;
+    iado:documentNumber "49/2023" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "in accordance with the provision contained in Para 3 of Notification No. 49/2023 dt. 07.12.2023" ; iado:evidenceIn ex:src-dgft-0714ea5e6d ] .
+
+ex:onion67-ncel a iado:Provision ;
+    iado:applicableTo ex:NCELExports ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the Central Government permits export of onions (under HS code 0703 10 19), to the following countries through National Cooperative Exports Limited (NCEL)" ; iado:evidenceIn ex:src-dgft-0714ea5e6d ] ;
+    iado:regulates ex:OnionExportQuotaNCEL ;
+    iado:hasValue ex:onion67-bhutan , ex:onion67-bahrain , ex:onion67-mauritius .
+ex:onion67-bhutan a iado:Value ; iado:amount 550 ; iado:hasUnit unit:TONNE ; dct:spatial wd:Q917 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| 1 | Bhutan | 550 MT |" ; iado:evidenceIn ex:src-dgft-0714ea5e6d ] .
+ex:onion67-bahrain a iado:Value ; iado:amount 3000 ; iado:hasUnit unit:TONNE ; dct:spatial wd:Q398 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| 2 | Bahrain | 3000 MT |" ; iado:evidenceIn ex:src-dgft-0714ea5e6d ] .
+ex:onion67-mauritius a iado:Value ; iado:amount 1200 ; iado:hasUnit unit:TONNE ; dct:spatial wd:Q1027 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| 3 | Mauritius | 1200 MT |" ; iado:evidenceIn ex:src-dgft-0714ea5e6d ] .
+
+ex:dgft-notif-2024-05-07 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Notification No. 10/2024-25, 7 May 2024" ;
+    iado:issueDate "2024-05-07"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-bddfbed2e9 ] ;
+    a iado:Notification ;
+    iado:hasProvision ex:onion10-policy , ex:onion10-mep ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTDRAct ;
+    iado:documentNumber "10 /2024-25" ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Amendment in the Export policy of Onions." .
+
+ex:onion10-policy a iado:Provision ;
+    iado:applicableTo ex:OnionExporters ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The export policy of Onions is amended from 'prohibited' to 'free' subject to MEP of USD 550 per Metric Ton (MT) with immediate effect and until further orders." ; iado:evidenceIn ex:src-dgft-bddfbed2e9 ] ;
+    iado:replaces ex:onion-prohibited ;
+    iado:regulates ex:OnionExportPolicy ;
+    iado:validity "until further orders" ;
+    iado:hasValue ex:onion10-policy-v .
+ex:onion10-policy-v a iado:Value ; iado:textValue "Free" .
+
+ex:onion10-mep a iado:Provision ;
+    iado:applicableTo ex:OnionExporters ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Export is subject to a Minimum Export Price (MEP) of USD 550 per Metric Ton (MT)" ; iado:evidenceIn ex:src-dgft-bddfbed2e9 ] ;
+    iado:regulates ex:OnionMEP ;
+    iado:validity "until further orders" ;
+    iado:hasValue ex:onion10-mep-v .
+ex:onion10-mep-v a iado:Value ; iado:amount 550 ; iado:hasUnit unit:CCY_USD ; iado:paidPer "metric ton" .
+
+# The prohibition that 10/2024-25 lifts: the table gives it as the existing policy; the notification that set it
+# is not in the corpus, so the stub has no number or date.
+ex:dgft-onion-prohibition a iado:AdministrativeDocument ;
+    rdfs:label "Earlier DGFT notification prohibiting export of onions (not in the corpus)" ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DGFT ;
+    iado:hasProvision ex:onion-prohibited .
+ex:onion-prohibited a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo ex:OnionExporters ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| 07031019 | Onions | Prohibited | Nil |" ; iado:evidenceIn ex:src-dgft-bddfbed2e9 ] ;
+    iado:regulates ex:OnionExportPolicy ;
+    iado:hasValue ex:onion-prohibited-v .
+ex:onion-prohibited-v a iado:Value ; iado:textValue "Prohibited" .
+
+ex:dgft-notif-2024-09-13 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Notification No. 28/2024-25, 13 September 2024" ;
+    rdfs:comment "Cites Notification No. 10/2024-25 as dated 4th May 2024; that notification prints 7th May, 2024." ;
+    iado:issueDate "2024-09-13"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-1d36d39441 ] ;
+    a iado:Notification ;
+    iado:hasProvision ex:onion28-mep ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTDRAct ;
+    iado:documentNumber "28 /2024-25" ;
+    iado:cites ex:dgft-notif-2024-05-07 ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Amendment in Export policy Conditions of Onions -reg" .
+
+ex:onion28-mep a iado:Provision ;
+    iado:applicableTo ex:OnionExporters ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "in amendment of the earlier Notification No. 10/2024-25 dt. 4th May 2024" ; iado:evidenceIn ex:src-dgft-1d36d39441 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "The Minimum Export Price (MEP) condition on Export of Onions is removed with immediate effect and until further orders." ; iado:evidenceIn ex:src-dgft-1d36d39441 ] ;
+    iado:withdraws ex:onion10-mep .
+
+ex:OnionExportPolicy a iado:TradedGood ;
+    rdfs:label "Export policy of onions (ITC HS 0703 10 19)" ;
+    iado:itcHsCode "07031019" .
+ex:OnionMEP a iado:RegulatedItem ;
+    rdfs:label "Minimum export price of onions (ITC HS 0703 10 19)" .
+ex:OnionExportQuotaNCEL a iado:TradedGood ;
+    rdfs:label "Quantity of onions (ITC HS 0703 10 19) that may be exported through NCEL, by country" ;
+    iado:itcHsCode "07031019" .
+ex:OnionExporters a iado:TraderGroup ;
+    rdfs:label "Exporters of onions (ITC HS 0703 10 19)" .
+ex:NCELExports a iado:TraderGroup ;
+    rdfs:label "Exports through National Cooperative Exports Limited (NCEL)" .
+wd:Q917 rdfs:label "Bhutan" .
+wd:Q398 rdfs:label "Bahrain" .
+wd:Q1027 rdfs:label "Mauritius" .
+
+#################################################################
+# Inputs without the mandatory QCOs
+
+ex:dgft-notif-2024-03-07 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Notification No. 69/2023, 7 March 2024" ;
+    iado:issueDate "2024-03-07"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-2a3bc63fc8 ] ;
+    a iado:Notification ;
+    iado:hasProvision ex:qco69-p418a , ex:qco69-p203c ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTDRAct ;
+    iado:documentNumber "69 /2023" ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Enabling provisions for import of inputs that are subjected to mandatory Quality Control Orders (QCOs) by Advance Authorisation holders and EOU-reg" .
+
+ex:qco69-p418a a iado:Provision ;
+    iado:applicableTo ex:AAHoldersAndEOUs ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Below para 4.18 of FTP 2023, a new para 4.18 (A) is inserted as follows:" ; iado:evidenceIn ex:src-dgft-2a3bc63fc8 ] ;
+    iado:hasTextAmendment ex:qco69-a418a .
+ex:qco69-a418a a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023-para4.18 ;
+    iado:newText "4.18A Importability of items under Advance Authorisation without mandatory Quality Control Orders (QCOs)" .
+
+ex:qco69-p203c a iado:Provision ;
+    iado:applicableTo ex:AAHoldersAndEOUs ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The following sub-para is appended to the existing para 2.03 of FTP 2023:" ; iado:evidenceIn ex:src-dgft-2a3bc63fc8 ] ;
+    iado:hasTextAmendment ex:qco69-a203c .
+ex:qco69-a203c a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023-para2.03 ;
+    iado:newText "(c) The list of Ministries/Departments whose notifications on mandatory QCOs, that are exempted by the DGFT for goods to be utilised/consumed in manufacture of export products, are given in Appendix-2Y of FTP 2023." .
+
+ex:dgft-notif-2024-03-11 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Notification No. 71/2023, 11 March 2024" ;
+    iado:issueDate "2024-03-11"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-ceec4a76d3 ] ;
+    a iado:Notification ;
+    iado:hasProvision ex:qco71-supersession , ex:qco71-p203a , ex:qco71-p203c ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTDRAct ;
+    iado:documentNumber "71 /2023" ;
+    iado:cites ex:dgft-notif-2024-03-07 ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Enabling provisions for import of inputs that are subjected to mandatory Quality Control Orders (QCOs) by Advance Authorisation holders, EOU and SEZ." .
+
+ex:qco71-supersession a iado:Provision ;
+    iado:applicableTo ex:AAHoldersEOUsAndSEZUnits ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the Central Government hereby makes the following amendments to FTP, 2023 with immediate effect, in supersession of Notification No. 69/2023 dated 07.03.2024." ; iado:evidenceIn ex:src-dgft-ceec4a76d3 ] ;
+    iado:replaces ex:qco69-p418a , ex:qco69-p203c .
+
+ex:qco71-p203a a iado:Provision ;
+    iado:applicableTo ex:AAHoldersEOUsAndSEZUnits ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "A new para 2.03 (A) is inserted below para 2.03 of FTP 2023, as follows:" ; iado:evidenceIn ex:src-dgft-ceec4a76d3 ] ;
+    iado:hasTextAmendment ex:qco71-a203a .
+ex:qco71-a203a a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023-para2.03 ;
+    iado:newText "2.03A Importability of items under Advance Authorisation/EOU/SEZ without compliance to the mandatory Quality Control Orders (QCOs)" .
+
+ex:qco71-p203c a iado:Provision ;
+    iado:applicableTo ex:AAHoldersEOUsAndSEZUnits ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The following sub-para (c) is appended to the existing para 2.03 of FTP 2023:" ; iado:evidenceIn ex:src-dgft-ceec4a76d3 ] ;
+    iado:hasTextAmendment ex:qco71-a203c .
+ex:qco71-a203c a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023-para2.03 ;
+    iado:newText "(c) The list of Ministries/Departments whose notifications on mandatory QCOs, that are exempted by the DGFT for goods to be utilised/consumed in manufacture of export products, are given in Appendix-2Y of FTP 2023" .
+
+# Appendix 2Y and the public notices that keep it
+ex:dgft-pn-2024-03-07 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Public Notice No. 47/2023, 7 March 2024" ;
+    iado:issueDate "2024-03-07"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-3352a0009b ] ;
+    a iado:PublicNotice ;
+    iado:hasProvision ex:pn47-app2y ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTP2023-para1.03 , ex:FTP2023-para2.04 ;
+    iado:documentNumber "47/2023" ;
+    iado:cites ex:dgft-notif-2024-03-07 ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Enabling provisions for import of inputs that are subjected to mandatory Quality Control Orders (QCOs) by Advance Authorisation holders and EOU-reg" .
+ex:pn47-app2y a iado:Provision ;
+    iado:applicableTo ex:AAHoldersAndEOUs ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In pursuance of Notification No. 69/2023 dated 07.03.2024, a new Appendix 2Y under FTP, 2023 has been created with immediate effect" ; iado:evidenceIn ex:src-dgft-3352a0009b ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "| 1 | Ministry of Steel (MoS) |" ; iado:evidenceIn ex:src-dgft-3352a0009b ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "| 2 | Department for Promotion of Industry and Internal Trade (DPIIT) |" ; iado:evidenceIn ex:src-dgft-3352a0009b ] ;
+    iado:hasTextAmendment ex:pn47-a .
+ex:pn47-a a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023 ;
+    iado:newText "Appendix -2Y (Refer Para 2.03(c) of FTP)" .
+
+ex:dgft-pn-2024-03-11 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Public Notice No. 50/2023, 11 March 2024" ;
+    iado:issueDate "2024-03-11"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-6d406da5c2 ] ;
+    a iado:PublicNotice ;
+    iado:hasProvision ex:pn50-app2y ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTP2023-para1.03 , ex:FTP2023-para2.04 ;
+    iado:documentNumber "50 /2023" ;
+    iado:cites ex:dgft-notif-2024-03-11 ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Enabling provisions for import of inputs that are subjected to mandatory Quality Control Orders (QCOs) by Advance Authorisation holders, EOU and SEZ - regarding." .
+ex:pn50-app2y a iado:Provision ;
+    iado:applicableTo ex:AAHoldersEOUsAndSEZUnits ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In pursuance of Notification No. 71/2023 dated 11.03.2024, a new Appendix 2Y under FTP, 2023 has been created with immediate effect" ; iado:evidenceIn ex:src-dgft-6d406da5c2 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "| 3 | Ministry of Textiles |" ; iado:evidenceIn ex:src-dgft-6d406da5c2 ] ;
+    iado:hasTextAmendment ex:pn50-a .
+ex:pn50-a a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023-app2Y ;
+    iado:newText "Ministry of Textiles" .
+
+ex:dgft-pn-2024-05-10 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Public Notice No. 04/2024-25, 10 May 2024" ;
+    iado:issueDate "2024-05-10"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-f5e6c38f8d ] ;
+    a iado:PublicNotice ;
+    iado:hasProvision ex:pn04-app2y ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTP2023-para1.03 , ex:FTP2023-para2.04 ;
+    iado:documentNumber "04 / 2024-25" ;
+    iado:cites ex:dgft-notif-2024-03-11 ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Enabling provisions for import of inputs that are subjected to mandatory Quality Control Orders (QCOs) by Advance Authorisation holders, EOU and SEZ - regarding." .
+ex:pn04-app2y a iado:Provision ;
+    iado:applicableTo ex:AAHoldersEOUsAndSEZUnits ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Ministry of Mines have been added in the list of Ministries/Departments under Appendix 2Y of FTP, 2023, with immediate effect." ; iado:evidenceIn ex:src-dgft-f5e6c38f8d ] ;
+    iado:hasTextAmendment ex:pn04-a .
+ex:pn04-a a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023-app2Y ;
+    iado:newText "Ministry of Mines" .
+
+ex:dgft-pn-2024-06-06 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Public Notice No. 10/2024-25, 6 June 2024" ;
+    iado:issueDate "2024-06-06"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-a20a49d2a0 ] ;
+    a iado:PublicNotice ;
+    iado:hasProvision ex:pn10-app2y ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTP2023-para1.03 , ex:FTP2023-para2.04 ;
+    iado:documentNumber "10 /2024-25" ;
+    iado:cites ex:dgft-notif-2024-03-11 ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Enabling provisions for import of inputs that are subjected to mandatory Quality Control Orders (QCOs) by Advance Authorisation holders, EOU and SEZ - regarding." .
+ex:pn10-app2y a iado:Provision ;
+    iado:applicableTo ex:AAHoldersEOUsAndSEZUnits ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Department of Chemicals & Petro-chemicals have been added in the list of Ministries/Departments under Appendix 2Y of FTP, 2023, with immediate effect." ; iado:evidenceIn ex:src-dgft-a20a49d2a0 ] ;
+    iado:hasTextAmendment ex:pn10-a .
+ex:pn10-a a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023-app2Y ;
+    iado:newText "Department of Chemicals & Petro-chemicals (DCPC)" .
+
+ex:dgft-pn-2024-11-05 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Public Notice No. 31/2024-25, 5 November 2024" ;
+    iado:issueDate "2024-11-05"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-7d08d04dcb ] ;
+    a iado:PublicNotice ;
+    iado:hasProvision ex:pn31-app2y ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTP2023-para1.03 , ex:FTP2023-para2.04 ;
+    iado:documentNumber "31 /2024-25" ;
+    iado:cites ex:dgft-notif-2024-03-11 ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Enabling provisions for import of inputs that are subjected to mandatory Quality Control Orders (QCOs) by Advance Authorisation holders, EOU and SEZ - regarding." .
+ex:pn31-app2y a iado:Provision ;
+    iado:applicableTo ex:AAHoldersEOUsAndSEZUnits ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Ministry of Heavy Industries have been added in the list of Ministries/ Department under Appendix 2Y of FTP 2023, with immediate effect." ; iado:evidenceIn ex:src-dgft-7d08d04dcb ] ;
+    iado:hasTextAmendment ex:pn31-a .
+ex:pn31-a a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023-app2Y ;
+    iado:newText "Ministry of Heavy Industries" .
+
+ex:FTP2023-para2.03 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2.03" .
+ex:FTP2023-para4.18 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:hasPartKind iado:Paragraph ; iado:partNumber "4.18" .
+ex:FTP2023-app2Y a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:hasPartKind iado:Annexure ; iado:partNumber "2Y" ;
+    rdfs:label "Appendix 2Y of the Foreign Trade Policy 2023: ministries and departments whose QCOs the DGFT exempts for inputs of export products" .
+ex:AAHoldersAndEOUs a iado:TraderGroup ;
+    rdfs:label "Advance Authorisation holders and EOUs importing inputs for export production" .
+ex:AAHoldersEOUsAndSEZUnits a iado:TraderGroup ;
+    rdfs:label "Advance Authorisation holders, EOUs and SEZ units importing inputs for export production" .
+
+#################################################################
+# Source files
+ex:src-dgft-0714ea5e6d a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "0714ea5e6d8b3187e23d37f101536eec1ffe77bc51e8cb5c82ac0fafbd870b11"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-0714ea5e6d.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-0714ea5e6d.pdf" .
+
+ex:src-dgft-bddfbed2e9 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "bddfbed2e9b79b1edf5e9b1c90513d64d057d368e901a5102cfcd7d814505ac3"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-bddfbed2e9.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-bddfbed2e9.pdf" .
+
+ex:src-dgft-1d36d39441 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "1d36d39441488a0ff86053a42a8a61bbc49e51638876ff60d5c19c2482a33e0f"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-1d36d39441.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-1d36d39441.pdf" .
+
+ex:src-dgft-2a3bc63fc8 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "2a3bc63fc83cc1d4cbdcd57d2df71f769fd1ffcba43d5e8345bb797787aba500"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-2a3bc63fc8.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-2a3bc63fc8.pdf" .
+
+ex:src-dgft-ceec4a76d3 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "ceec4a76d3bd6a33d6afc8f163dbe30dd839409c03ca09bf970acab1dbd35a2f"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-ceec4a76d3.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-ceec4a76d3.pdf" .
+
+ex:src-dgft-3352a0009b a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "3352a0009b1a9b88c2d430c45f44b4845afdfba8f684edcd6d900eed2cbc94ba"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-3352a0009b.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-3352a0009b.pdf" .
+
+ex:src-dgft-6d406da5c2 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "6d406da5c2e88b270839bfdc39bb469325bd2773dc46566eaa094c83e5f1d548"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-6d406da5c2.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-6d406da5c2.pdf" .
+
+ex:src-dgft-f5e6c38f8d a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "f5e6c38f8d8c2c45fdfc5dc10b51aa8b218a693642509df37546e0275fd72e2d"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-f5e6c38f8d.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-f5e6c38f8d.pdf" .
+
+ex:src-dgft-a20a49d2a0 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "a20a49d2a0c140caea7355857e4d9eaeeab37cc9fad55517292b44ed6f6f0b22"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-a20a49d2a0.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-a20a49d2a0.pdf" .
+
+ex:src-dgft-7d08d04dcb a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "7d08d04dcbf5c452a9f786fbed6542d8f163bc2a8c4b785c49900444aefa1192"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-7d08d04dcb.txt" ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-7d08d04dcb.pdf" .
+
+# Legal basis as the empowering clause states it: the Act and the paragraphs of the FTP 2023 it is read with (CQ6)
+ex:dgft-notif-2024-09-13 iado:issuedUnder ex:FTP2023-para1.02 , ex:FTP2023-para2.01 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In exercise of powers conferred by Section 3 read with Section 5 of the Foreign Trade (Development & Regulation) Act, 1992, as amended time to time, read with Para 1.02 and 2.01 of the Foreign Trade Policy 2023" ; iado:evidenceIn ex:src-dgft-1d36d39441 ] .
+ex:dgft-notif-2024-03-11 iado:issuedUnder ex:FTP2023-para1.02 , ex:FTP2023-para2.03 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In exercise of powers conferred by Section 3 read with Section 5 of the Foreign Trade (Development & Regulation) Act, 1992 (No. 22 of 1992), as amended, read with Para 1.02 and 2.03 of the Foreign Trade Policy (FTP), 2023" ; iado:evidenceIn ex:src-dgft-ceec4a76d3 ] .
+ex:dgft-notif-2024-03-06 iado:issuedUnder ex:FTP2023-para1.02 , ex:FTP2023-para2.01 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In exercise of powers conferred by Section 3 read with section 5 of the Foreign Trade (Development & Regulation) Act, 1992 (No. 22 of 1992), as amended, read with Para 1.02 and 2.01 of the Foreign Trade Policy, 2023" ; iado:evidenceIn ex:src-dgft-0714ea5e6d ] .
+ex:dgft-notif-2024-03-07 iado:issuedUnder ex:FTP2023-para1.02 , ex:FTP2023-para2.01 , ex:FTP2023-para2.03 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In exercise of powers conferred by Section 3 read with Section 5 of the Foreign Trade (Development & Regulation) Act, 1992 (No. 22 of 1992), as amended, read with Para 1.02, 2.01 and 2.03 of the Foreign Trade Policy (FTP), 2023" ; iado:evidenceIn ex:src-dgft-2a3bc63fc8 ] .
+ex:dgft-notif-2024-05-07 iado:issuedUnder ex:FTP2023-para1.02 , ex:FTP2023-para2.01 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In exercise of powers conferred by Section 3 read with Section 5 of the Foreign Trade (Development & Regulation) Act, 1992 (No. 22 of 1992), as amended, read with Para 1.02 and 2.01 of the Foreign Trade Policy, 2023" ; iado:evidenceIn ex:src-dgft-bddfbed2e9 ] .
+
+# The two further sub-paras the notification appends (v20, CQ45)
+ex:dgft-notif-2024-03-07 iado:hasProvision ex:qco69-p424d , ex:qco69-p607k .
+ex:qco69-p424d a iado:Provision ;
+    iado:applicableTo ex:AAHoldersAndEOUs ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The following sub-para is appended to the existing para 4.24 of FTP 2023:" ; iado:evidenceIn ex:src-dgft-2a3bc63fc8 ] ;
+    iado:hasTextAmendment ex:qco69-a424d .
+ex:qco69-a424d a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023-para4.24 ;
+    iado:newText "(d) Import of Inputs without compliance to the mandatory QCOs under DFIA scheme is not allowed." .
+ex:qco69-p607k a iado:Provision ;
+    iado:applicableTo ex:AAHoldersAndEOUs ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The following sub-para is appended to the existing para 6.07 of FTP 2023:" ; iado:evidenceIn ex:src-dgft-2a3bc63fc8 ] ;
+    iado:hasTextAmendment ex:qco69-a607k .
+ex:qco69-a607k a iado:TextAmendment ; iado:hasAmendmentOperation iado:Insert ; iado:amendsTextOf ex:FTP2023-para6.07 ;
+    iado:newText "(k) Exemption from applicability of mandatory Quality Control Orders (QCOs) issued under the BIS Act, 2016, shall be provided to EOU on import of inputs which are required for export production. An undertaking to that effect will be submitted to the Customs authorities by the EOU at the time of importation and a copy of the same shall also be submitted to the Development Commissioner concerned. No DTA clearance of such inputs or goods manufactured made out of such inputs, are allowed. The exemption from QCO will be available for physical exports only and such exemption will not be allowed for deemed exports. This exemption is further subjected to para 2.03 (c) of FTP." .
+ex:FTP2023-para4.24 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:hasPartKind iado:Paragraph ; iado:partNumber "4.24" .
+ex:FTP2023-para6.07 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:hasPartKind iado:Paragraph ; iado:partNumber "6.07" .

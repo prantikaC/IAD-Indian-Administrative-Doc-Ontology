@@ -1,0 +1,41 @@
+{
+ "same_parameter_other_group": {
+  "file": "same_parameter_other_group.rq",
+  "expected": [
+   [
+    "ex:da7-31",
+    "ex:CentralGovtEmployees",
+    "ex:ugc-da7-31",
+    "ex:UGCEmployees",
+    "false"
+   ],
+   [
+    "ex:da7-34",
+    "ex:CentralGovtEmployees",
+    "ex:ugc-da7-34",
+    "ex:UGCEmployees",
+    "false"
+   ],
+   [
+    "ex:da7-50",
+    "ex:CentralGovtEmployees",
+    "ex:ugc-da7-50",
+    "ex:UGCEmployees",
+    "false"
+   ],
+   [
+    "ex:dr-53",
+    "ex:CentralGovtPensioners",
+    "ex:ugc-dr-53",
+    "ex:UGCPensioners",
+    "false"
+   ]
+  ],
+  "note": "same item, different group: DoE vs UGC copies (DA and DR are different classes; see cqs/checks/dr_not_da.rq)"
+ },
+ "dr_not_da": {
+  "file": "dr_not_da.rq",
+  "expected": false,
+  "note": "no Dearness Relief rule replaces a DA rule"
+ }
+}

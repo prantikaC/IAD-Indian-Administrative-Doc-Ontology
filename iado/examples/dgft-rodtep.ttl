@@ -1,0 +1,82 @@
+# Trade: DGFT Notification No. 35/2025 (30.09.2025) on the RoDTEP export remission scheme: the scheme
+# continues up to 31.03.2026 and the existing rates continue. The later RoDTEP notifications are in the test
+# split and are left out, so as known from this graph the scheme lapses on 01.04.2026.
+# Also the body, its post, the Act and the scheme that dgft-trade-policy.ttl uses.
+# effectiveUntil is the first day a rule no longer applies, so "up to 31.03.2026" is 2026-04-01.
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:dgft-notif-2025-09-30 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport ;
+    rdfs:label "DGFT Notification No. 35/2025, 30 September 2025" ;
+    iado:issueDate "2025-09-30"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-c895306645 ] ;
+    a iado:Notification ;
+    iado:hasProvision ex:rodtep35-rates,
+        ex:rodtep35-scheme ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTDRAct ;
+    iado:documentNumber "35/2025" ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:documentTitle "Extension of RoDTEP Scheme for DTA Units beyond 30.09.2025 and Applicability to DTA/AA/SEZ/EOU Exports till 31.03.2026" .
+
+ex:DGFT-DG a org:Post ;
+    rdfs:label "Director General of Foreign Trade" ;
+    org:postIn ex:DGFT .
+
+ex:FTDRAct a iado:Act ;
+    rdfs:label "Foreign Trade (Development and Regulation) Act, 1992" .
+
+ex:RoDTEPRates a iado:ExportBenefit ;
+    rdfs:label "RoDTEP rates and value caps (Appendix 4R and Appendix 4RE)" ;
+    iado:underScheme ex:RoDTEP .
+
+ex:rodtep35-rates a iado:Provision ;
+    iado:applicableTo ex:RoDTEPExporters ;
+    iado:effectiveFrom "2025-10-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The existing RoDTEP rates, as notified, shall continue to apply for all export items." ; iado:evidenceIn ex:src-dgft-c895306645 ] ;
+    iado:regulates ex:RoDTEPRates ;
+    iado:hasValue ex:rodtep35-rates-v .
+
+ex:rodtep35-rates-v a iado:Value ;
+    iado:textValue "the existing rates and value caps, as notified" .
+
+ex:rodtep35-scheme a iado:Provision ;
+    iado:applicableTo ex:RoDTEPExporters ;
+    iado:effectiveFrom "2025-10-01"^^xsd:date ;
+    iado:effectiveUntil "2026-04-01"^^xsd:date ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the RoDTEP Scheme shall remain in force and be applicable to exports made from Domestic Tariff Area (DTA) units, Advance Authorisation (AA) holders, Special Economic Zone (SEZ) units, and Export Oriented Units (EOUs) up to 31.03.2026." ; iado:evidenceIn ex:src-dgft-c895306645 ] ;
+    iado:validity "fixed term" .
+
+ex:RoDTEP a iado:GovernmentScheme ;
+    rdfs:label "Remission of Duties and Taxes on Exported Products (RoDTEP)" ;
+    iado:administeredBy ex:DGFT .
+
+ex:RoDTEPExporters a iado:TraderGroup ;
+    rdfs:label "Exporters from DTA units, AA holders, SEZ units and EOUs" ;
+    iado:membershipDefinedBy ex:RoDTEP .
+
+ex:DGFT a org:Organization ;
+    rdfs:label "Directorate General of Foreign Trade" ;
+    org:subOrganizationOf ex:GoI .
+
+ex:src-dgft-c895306645 a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "c895306645735a532780ffbd60029d451d113c940dfb3eeb5d2ea46dd1b9f47d"^^xsd:hexBinary ] ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-c895306645.pdf" ;
+    ex:localPath "data/om_fulltext/raw_om_distractors/dgft/RODTEP_NOTIFICATION_30.09.2025-ENGLISH.txt" .
+
+# Legal basis as the empowering clause states it: the Act and the paragraphs of the FTP 2023 it is read with (CQ6)
+ex:dgft-notif-2025-09-30 iado:issuedUnder ex:FTP2023-para1.02 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In exercise of the powers conferred under Section 5 of the Foreign Trade (Development and Regulation) Act, 1992, as amended, read with Para 1.02 of the Foreign Trade Policy (FTP) 2023" ; iado:evidenceIn ex:src-dgft-c895306645 ] .

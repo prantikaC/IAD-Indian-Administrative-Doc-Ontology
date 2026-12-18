@@ -1,0 +1,8 @@
+# expect: not-entailed
+# premise: ontology+examples
+
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+
+ex:iacs-ad-sr-sms-069 iado:revises ex:iacs-corr-2023-12-21 .
+

@@ -1,0 +1,52 @@
+# R5 order and ties. Two notices of the same day with the same effective date and different rates for the
+# same scope conflict, and neither revises the other. Same effective date, later issue: the later issue revises.
+# A notice issued later but effective earlier sits earlier in the chain: it is revised by the value that
+# takes effect after it, not the other way round.
+# expect: ASK { t:tie-a iado:conflictsWith t:tie-b }
+# expect: ASK { t:tie-b iado:conflictsWith t:tie-a }
+# expect-not: ASK { t:tie-a iado:revisesValue t:tie-b }
+# expect-not: ASK { t:tie-b iado:revisesValue t:tie-a }
+# expect: ASK { t:late-v iado:revisesValue t:early-v }
+# expect-not: ASK { t:early-v iado:revisesValue t:late-v }
+# expect: ASK { t:mid-v iado:revisesValue t:retro-v }
+# expect-not: ASK { t:retro-v iado:revisesValue t:mid-v }
+# expect-not: ASK { t:mid-v iado:conflictsWith ?any }
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:na a iado:AdministrativeDocument ; iado:issueDate "2020-03-01"^^xsd:date ; iado:hasProvision t:tie-pa , t:early-p .
+t:nb a iado:AdministrativeDocument ; iado:issueDate "2020-03-01"^^xsd:date ; iado:hasProvision t:tie-pb .
+t:tie-pa a iado:Provision ; iado:regulates t:da ; iado:applicableTo t:staff ; iado:hasValue t:tie-a .
+t:tie-a a iado:Value ; iado:amount 50 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+t:tie-pb a iado:Provision ; iado:regulates t:da ; iado:applicableTo t:staff ; iado:hasValue t:tie-b .
+t:tie-b a iado:Value ; iado:amount 53 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+
+# same effective date, later issue
+t:early-p a iado:Provision ; iado:regulates t:hra ; iado:applicableTo t:staff ; iado:effectiveFrom "2020-01-01"^^xsd:date ; iado:hasValue t:early-v .
+t:early-v a iado:Value ; iado:amount 24 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+t:nc a iado:AdministrativeDocument ; iado:issueDate "2020-06-01"^^xsd:date ; iado:hasProvision t:late-p .
+t:late-p a iado:Provision ; iado:regulates t:hra ; iado:applicableTo t:staff ; iado:effectiveFrom "2020-01-01"^^xsd:date ; iado:hasValue t:late-v .
+t:late-v a iado:Value ; iado:amount 27 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+
+# issued later, effective earlier
+t:nd a iado:AdministrativeDocument ; iado:issueDate "2021-01-01"^^xsd:date ; iado:hasProvision t:mid-p .
+t:mid-p a iado:Provision ; iado:regulates t:ta ; iado:applicableTo t:staff ; iado:hasValue t:mid-v .
+t:mid-v a iado:Value ; iado:amount 3600 ; iado:hasUnit unit:INR .
+t:ne a iado:AdministrativeDocument ; iado:issueDate "2022-01-01"^^xsd:date ; iado:hasProvision t:retro-p .
+t:retro-p a iado:Provision ; iado:regulates t:ta ; iado:applicableTo t:staff ; iado:effectiveFrom "2019-01-01"^^xsd:date ; iado:hasValue t:retro-v .
+t:retro-v a iado:Value ; iado:amount 3200 ; iado:hasUnit unit:INR .
+
+<https://w3id.org/iado/test/na> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/nb> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/nc> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/nd> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/ne> iado:issuedBy <urn:audit:issuer> .
+

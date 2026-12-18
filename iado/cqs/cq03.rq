@@ -1,0 +1,16 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ3 To whom is document N addressed, and to whom is it copied?
+# Test: N = KVS letter of 28.03.2025
+
+SELECT ?role ?recipient WHERE {
+  { ex:kvs-ltr-2025-03-28 iado:addressedTo ?recipient . BIND ("to" AS ?role) }
+  UNION
+  { ex:kvs-ltr-2025-03-28 iado:copiedTo ?recipient . BIND ("copy" AS ?role) }
+}

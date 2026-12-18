@@ -1,0 +1,67 @@
+# R5 and corrections: a corrigendum rule with the same item, group, condition and unit corrects the rule,
+# it does not implicitly replace it. A later rule replaces the corrected rule.
+# expect: ASK { t:fix iado:corrects t:r1 }
+# expect-not: ASK { t:fix iado:implicitlyReplaces t:r1 }
+# expect: ASK { t:r2 iado:implicitlyReplaces t:fix }
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:c1 a iado:AdministrativeDocument ;
+    iado:issueDate "2025-03-05"^^xsd:date ;
+    iado:hasDocumentCharacteristic iado:Corrigendum ;
+    iado:hasProvision t:fix .
+
+t:n1 a iado:AdministrativeDocument ;
+    iado:issueDate "2025-03-01"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:r1 .
+
+t:n2 a iado:AdministrativeDocument ;
+    iado:issueDate "2025-09-01"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:r2 .
+
+t:fix a iado:Provision ;
+    iado:applicableTo t:G ;
+    iado:corrects t:r1 ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:regulates t:DA ;
+    iado:hasValue t:fix-v .
+
+t:fix-v a iado:Value ;
+    iado:amount 55 ;
+    iado:hasUnit unit:PERCENT .
+
+t:r1-v a iado:Value ;
+    iado:amount 53 ;
+    iado:hasUnit unit:PERCENT .
+
+t:r2 a iado:Provision ;
+    iado:applicableTo t:G ;
+    iado:effectiveFrom "2025-07-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:regulates t:DA ;
+    iado:hasValue t:r2-v .
+
+t:r2-v a iado:Value ;
+    iado:amount 58 ;
+    iado:hasUnit unit:PERCENT .
+
+t:r1 a iado:Provision ;
+    iado:applicableTo t:G ;
+    iado:effectiveFrom "2025-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:regulates t:DA ;
+    iado:hasValue t:r1-v .
+
+
+<https://w3id.org/iado/test/c1> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/n1> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/n2> iado:issuedBy <urn:audit:issuer> .
+

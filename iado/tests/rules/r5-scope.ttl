@@ -1,0 +1,51 @@
+# R5 scope must match exactly. The same amount for another group, a rate on another base, a rate for a
+# subset of the groups, and a rate for a broader group revise nothing (groups are matched exactly, with no
+# subsumption). A rate for the same groups listed in another order does revise.
+# expect-not: ASK { t:pen-v iado:revisesValue t:staff-v }
+# expect-not: ASK { t:pay-v iado:revisesValue t:basic-v }
+# expect-not: ASK { t:only-staff-v iado:revisesValue t:both-v }
+# expect-not: ASK { t:all-v iado:revisesValue t:groupc-v }
+# expect: ASK { t:both2-v iado:revisesValue t:both-v }
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:n1 a iado:AdministrativeDocument ; iado:issueDate "2010-01-01"^^xsd:date ; iado:hasProvision t:staff-p , t:basic-p , t:both-p , t:groupc-p .
+t:n2 a iado:AdministrativeDocument ; iado:issueDate "2015-01-01"^^xsd:date ; iado:hasProvision t:pen-p , t:pay-p , t:only-staff-p , t:all-p .
+t:n3 a iado:AdministrativeDocument ; iado:issueDate "2016-01-01"^^xsd:date ; iado:hasProvision t:both2-p .
+
+# same amount, different group
+t:staff-p a iado:Provision ; iado:regulates t:da ; iado:applicableTo t:staff ; iado:hasValue t:staff-v .
+t:staff-v a iado:Value ; iado:amount 50 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+t:pen-p a iado:Provision ; iado:regulates t:da ; iado:applicableTo t:pensioners ; iado:hasValue t:pen-v .
+t:pen-v a iado:Value ; iado:amount 50 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+
+# different base
+t:basic-p a iado:Provision ; iado:regulates t:allowance ; iado:applicableTo t:staff ; iado:hasValue t:basic-v .
+t:basic-v a iado:Value ; iado:amount 10 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+t:pay-p a iado:Provision ; iado:regulates t:allowance ; iado:applicableTo t:staff ; iado:hasValue t:pay-v .
+t:pay-v a iado:Value ; iado:amount 12 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic-plus-da .
+
+# group set {staff, pensioners} against {staff}, then against the same set in another order
+t:both-p a iado:Provision ; iado:regulates t:relief ; iado:applicableTo t:staff , t:pensioners ; iado:hasValue t:both-v .
+t:both-v a iado:Value ; iado:amount 4 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+t:only-staff-p a iado:Provision ; iado:regulates t:relief ; iado:applicableTo t:staff ; iado:hasValue t:only-staff-v .
+t:only-staff-v a iado:Value ; iado:amount 5 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+t:both2-p a iado:Provision ; iado:regulates t:relief ; iado:applicableTo t:pensioners , t:staff ; iado:hasValue t:both2-v .
+t:both2-v a iado:Value ; iado:amount 6 ; iado:hasUnit unit:PERCENT ; iado:percentOf t:basic .
+
+# broader group: all central staff against Group C staff
+t:groupc-p a iado:Provision ; iado:regulates t:bonus ; iado:applicableTo t:groupc ; iado:hasValue t:groupc-v .
+t:groupc-v a iado:Value ; iado:amount 7000 ; iado:hasUnit unit:INR .
+t:all-p a iado:Provision ; iado:regulates t:bonus ; iado:applicableTo t:all-central-staff ; iado:hasValue t:all-v .
+t:all-v a iado:Value ; iado:amount 7500 ; iado:hasUnit unit:INR .
+
+<https://w3id.org/iado/test/n1> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/n2> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/n3> iado:issuedBy <urn:audit:issuer> .
+

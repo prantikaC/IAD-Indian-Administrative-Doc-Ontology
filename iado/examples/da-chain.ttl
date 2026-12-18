@@ -1,0 +1,478 @@
+# Dearness Allowance chain: Department of Expenditure O.M.s and the UGC circulars that forward them.
+# Facts come from the benchmark transcriptions (data/benchmark/corpus/ugc/...). Nothing here says
+# "supersedes": every later rate replaces the earlier one implicitly (rule R5, rules/iado-rules.ru).
+# "Existing rate" values (58%, 80%, 46%, 28%) belong to O.M.s that are not in the corpus. They are
+# stubs on the referenced O.M.s; rule R1 gives a stub its issue date as effectiveFrom, which is an
+# upper bound on the true date (the 28% stub carries a stated date that needs checking).
+# Orders between the ones listed (2014-2020, 38% and 42% in 2022-23) are not in the corpus.
+# =====================================================================  6th CPC series (2012-2013)
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:doe-om-2008-08-29 a iado:AdministrativeDocument ;
+    rdfs:label "DoE O.M. No. 1(3)/2008-E-II(B), 29 August 2008 (stub)" ;
+    iado:issueDate "2008-08-29"^^xsd:date ;
+    rdfs:comment "STUB: known only from references in later O.M.s; not in the corpus." ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:doe-2008-paras-3-5 ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "No. 1(3)/2008-E-II(B)" .
+
+ex:doe-om-2012-09-28 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "DoE O.M. No. 1(8)/2012-E-II (B), 28 September 2012" ;
+    iado:issueDate "2012-09-28"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:da6-2012-saving,
+        ex:da6-72 ;
+    iado:issuedBy ex:DoE ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "refer to this Ministry's Office Memorandum No. 1(1)/2012-E-II (B) dated 3rd April, 2012" ; iado:evidenceIn ex:src-ugc-6100406 ] ;
+    iado:documentNumber "No. 1(8)/2012-E-II (B)" ;
+    iado:cites ex:doe-om-2012-04-03 ;
+    iado:signedBy ex:DoE-US .
+
+ex:doe-om-2013-09-25 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "DoE O.M. No. 1-8/2013-E-II (B), 25 September 2013" ;
+    iado:issueDate "2013-09-25"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:da6-2013-saving,
+        ex:da6-90 ;
+    iado:issuedBy ex:DoE ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "refer to this Ministry's Office Memorandum No. 1(2)/2013-E-II(B) dated 25th April, 2013" ; iado:evidenceIn ex:src-ugc-3799130 ] ;
+    iado:documentNumber "No. 1-8/2013-E-II (B)" ;
+    iado:cites ex:doe-om-2013-04-25 .
+
+ex:ugc-circ-2021-11-01 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "UGC Circular No.F.3-1/2004(Admn.I/A&B), November 2021" ;
+    iado:issueDate "2021-11-01"^^xsd:date ;
+    rdfs:comment "The printed date line reads 'November, 2021' without a day. The day is that of the date stamp, which is visible on the scan and noted by the transcriber but not transcribed; check it against the PDF." ;
+    a iado:Circular ;
+    iado:forwards ex:doe-om-2021-10-25 ;
+    iado:hasProvision ex:ugc-da7-31 ;
+    iado:issuedBy ex:UGC ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "This undersigned is directed to circulate the following Office Memorandum received from Govt. of India, Ministry of Finance, Department of Expenditure" ; iado:evidenceIn ex:src-ugc-3868541 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "November, 2021" ; iado:evidenceIn ex:src-ugc-3868541 ] ;
+    iado:copiedTo ex:sections31 ;
+    iado:documentNumber "No.F.3-1/2004(Admn.I/A&B)" ;
+    iado:signedBy ex:UGC-US-Admn .
+
+ex:ugc-circ-2022-04-07 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "UGC Circular No.F.3-1/2004(Admn.I/A&B), 7 April 2022" ;
+    iado:issueDate "2022-04-07"^^xsd:date ;
+    rdfs:comment "The printed date line reads 'April, 2022'; the day is that of the date stamp '07 APR 2022' above it." ;
+    a iado:Circular ;
+    iado:forwards ex:doe-om-2022-03-31 ;
+    iado:hasProvision ex:ugc-da7-34 ;
+    iado:issuedBy ex:UGC ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "This undersigned is directed to circulate the following Office Memorandum received from Government of India, Ministry of Finance, Department of Expenditure, New Delhi" ; iado:evidenceIn ex:src-ugc-3064138 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "07 APR 2022 April, 2022" ; iado:evidenceIn ex:src-ugc-3064138 ] ;
+    iado:copiedTo ex:sections34 ;
+    iado:documentNumber "No.F.3-1/2004(Admn.I/A&B)" ;
+    iado:signedBy ex:UGC-US-Admn .
+
+ex:ugc-circ-2024-03-15 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "UGC Circular F.No.3-1/2004(Admn.I/A&B/69018), March 2024" ;
+    iado:issueDate "2024-03-15"^^xsd:date ;
+    rdfs:comment "No date is printed. The issue date is that of the date stamp, which is visible on the scan and noted by the transcriber but not transcribed; check it against the PDF." ;
+    iado:copiedTo ex:sections50 ;
+    a iado:Circular ;
+    iado:forwards ex:doe-om-2024-03-12 ;
+    iado:hasProvision ex:ugc-da7-50 ;
+    iado:issuedBy ex:UGC ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The undersigned is directed to circulate the following Office Memorandum received from the Government of India, Ministry of Finance, Department of Expenditure" ; iado:evidenceIn ex:src-ugc-6265488 ] ;
+    iado:documentNumber "F.No.3-1/2004(Admn.I/A&B/69018)" .
+
+ex:da-46 a iado:Provision ;
+    rdfs:comment "STUB: value from 'enhanced from 46%'." ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:knownOnlyByCitation true ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "shall be enhanced from 46% to 50% of the Basic Pay" ; iado:evidenceIn ex:src-ugc-6265488 ] ;
+    iado:regulates ex:DArate ;
+    iado:hasValue ex:da-46-v .
+
+ex:da-46-v a iado:Value ;
+    iado:amount 46 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:da-58 a iado:Provision ;
+    rdfs:comment "STUB: value from 'existing rate of 58%'." ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:knownOnlyByCitation true ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "enhanced from the existing rate of 58% to 65%" ; iado:evidenceIn ex:src-ugc-3896090 ] ;
+    iado:regulates ex:DA_pre2014 ;
+    iado:hasValue ex:da-58-v .
+
+ex:da-58-v a iado:Value ;
+    iado:amount 58 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:da-80 a iado:Provision ;
+    rdfs:comment "STUB: value from 'existing rate of 80%'." ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:knownOnlyByCitation true ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "enhanced from the existing rate of 80% to 90%" ; iado:evidenceIn ex:src-ugc-3799130 ] ;
+    iado:regulates ex:DA_pre2014 ;
+    iado:hasValue ex:da-80-v .
+
+ex:da-80-v a iado:Value ;
+    iado:amount 80 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:da-arrears-2022 a iado:Provision ;
+    iado:topicClass iado:DearnessAllowance ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The payment of arrears of Dearness Allowance shall not be made before the date of disbursement of salary of March, 2022." ; iado:evidenceIn ex:src-ugc-3064138 ] ;
+    iado:validity "one time" .
+
+ex:da-rounding-2022 a iado:Provision ;
+    iado:topicClass iado:DearnessAllowance ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The payment on account of Dearness Allowance involving fractions of 50 paise and above may be rounded to the next higher rupee and the fractions of less than 50 paise may be ignored." ; iado:evidenceIn ex:src-ugc-3064138 ] .
+
+ex:da6-2012-saving a iado:Provision ;
+    iado:topicClass iado:DearnessAllowance ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:keepsApplicable ex:doe-2008-paras-3-5 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The provisions contained in paras 3, 4 and 5 of this Ministry's O.M. No. 1(3)/2008-E-II(B) dated 29th August, 2008 shall continue to be applicable while regulating Dearness Allowance under these orders." ; iado:evidenceIn ex:src-ugc-6100406 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "shall continue to be applicable while regulating Dearness Allowance under these orders" ; iado:evidenceIn ex:src-ugc-6100406 ] .
+
+ex:da6-2012a-saving a iado:Provision ;
+    iado:topicClass iado:DearnessAllowance ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:keepsApplicable ex:doe-2008-paras-3-5 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The provisions contained in paras 3, 4 and 5 of this Ministry's O.M. No. 1 (3)/2008-E-II(B) dated 29th August, 2008 shall continue to be applicable while regulating Dearness Allowance under these orders." ; iado:evidenceIn ex:src-ugc-3896090 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "shall continue to be applicable while regulating Dearness Allowance under these orders" ; iado:evidenceIn ex:src-ugc-3896090 ] .
+
+ex:da6-2013-saving a iado:Provision ;
+    iado:topicClass iado:DearnessAllowance ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:keepsApplicable ex:doe-2008-paras-3-5 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The provisions contained in paras 3, 4 and 5 of this Ministry's O.M. No. 1(3)/2008-E-II(B) dated 29th August, 2008 shall continue to be applicable while regulating Dearness Allowance under these orders." ; iado:evidenceIn ex:src-ugc-3799130 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "shall continue to be applicable while regulating Dearness Allowance under these orders" ; iado:evidenceIn ex:src-ugc-3799130 ] .
+
+ex:da6-65 a iado:Provision ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:effectiveFrom "2012-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "enhanced from the existing rate of 58% to 65% with effect from 1st January, 2012" ; iado:evidenceIn ex:src-ugc-3896090 ] ;
+    iado:regulates ex:DA_pre2014 ;
+    iado:hasValue ex:da6-65-v .
+
+ex:da6-65-v a iado:Value ;
+    iado:amount 65 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:da6-72 a iado:Provision ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:effectiveFrom "2012-07-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "enhanced from the existing rate of 65% to 72% with effect from 1st July, 2012" ; iado:evidenceIn ex:src-ugc-6100406 ] ;
+    iado:regulates ex:DA_pre2014 ;
+    iado:hasValue ex:da6-72-v .
+
+ex:da6-72-v a iado:Value ;
+    iado:amount 72 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:da6-90 a iado:Provision ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:effectiveFrom "2013-07-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "enhanced from the existing rate of 80% to 90% with effect from 1st July, 2013" ; iado:evidenceIn ex:src-ugc-3799130 ] ;
+    iado:regulates ex:DA_pre2014 ;
+    iado:hasValue ex:da6-90-v .
+
+ex:da6-90-v a iado:Value ;
+    iado:amount 90 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:da7-28 a iado:Provision ;
+    rdfs:comment "28% is quoted in the October 2021 order. The preceding commencement date has not been verified." ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:knownOnlyByCitation true ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "enhanced from the existing rate of 28% to 31% of the Basic Pay" ; iado:evidenceIn ex:src-ugc-3868541 ] ;
+    iado:regulates ex:DArate ;
+    iado:hasValue ex:da7-28-v .
+
+ex:da7-28-v a iado:Value ;
+    iado:amount 28 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:da7-31-v a iado:Value ;
+    iado:amount 31 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:da7-34-v a iado:Value ;
+    iado:amount 34 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:da7-50-v a iado:Value ;
+    iado:amount 50 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:doe-om-2011-10-03 a iado:AdministrativeDocument ;
+    rdfs:label "DoE O.M. No. 1 (14)/2011-E-II(B), 3 October 2011 (stub)" ;
+    iado:issueDate "2011-10-03"^^xsd:date ;
+    rdfs:comment "STUB: referenced only." ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:da-58 ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "No. 1 (14)/2011-E-II(B)" .
+
+ex:doe-om-2012-04-03 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "DoE O.M. No. 1(1)/2012-E-II (B), 3 April 2012" ;
+    iado:issueDate "2012-04-03"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:da6-2012a-saving,
+        ex:da6-65 ;
+    iado:issuedBy ex:DoE ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "refer to this Ministry's Office Memorandum No. 1 (14)/2011-E-II(B) dated 3rd October, 2011" ; iado:evidenceIn ex:src-ugc-3896090 ] ;
+    iado:documentNumber "No. 1(1)/2012-E-II (B)" ;
+    iado:cites ex:doe-om-2011-10-03 .
+
+ex:doe-om-2013-04-25 a iado:AdministrativeDocument ;
+    rdfs:label "DoE O.M. No. 1(2)/2013-E-II(B), 25 April 2013 (stub)" ;
+    iado:issueDate "2013-04-25"^^xsd:date ;
+    rdfs:comment "STUB: referenced only; it set the 80% rate." ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:da-80 ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "No. 1(2)/2013-E-II(B)" .
+
+ex:doe-om-2021-07-20 a iado:AdministrativeDocument ;
+    rdfs:label "DoE O.M. No. 1/1/2020-E-II (B), 20 July 2021 (stub)" ;
+    iado:issueDate "2021-07-20"^^xsd:date ;
+    rdfs:comment "STUB: not in the corpus; known from the reference in O.M. No. 1/4/2021-E-II(B)." ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:da7-28 ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "No. 1/1/2020-E-II (B)" .
+
+ex:doe-om-2022-03-31 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "DoE O.M. No. 1/2/2022-E-II (B), 31 March 2022" ;
+    iado:issueDate "2022-03-31"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:da-arrears-2022,
+        ex:da-rounding-2022,
+        ex:da7-34 ;
+    iado:issuedBy ex:DoE ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "refer to this Ministry's Office Memorandum No. 1/4/2021-E-II (B) dated 25th October, 2021" ; iado:evidenceIn ex:src-ugc-3064138 ] ;
+    iado:documentNumber "No. 1/2/2022-E-II (B)" ;
+    iado:cites ex:doe-om-2021-10-25 ;
+    iado:signedBy ex:DoE-Director .
+
+ex:doe-om-2023-10-20 a iado:AdministrativeDocument ;
+    rdfs:label "DoE O.M. No. 1/4/2023-E-II (B), 20 October 2023 (stub)" ;
+    iado:issueDate "2023-10-20"^^xsd:date ;
+    rdfs:comment "STUB: referenced only; it set the 46% rate." ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:da-46 ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "No. 1/4/2023-E-II (B)" .
+
+ex:doe-om-2024-03-12 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "DoE O.M. No. 1/1/2024-E-II (B), 12 March 2024" ;
+    iado:issueDate "2024-03-12"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:da7-50 ;
+    iado:issuedBy ex:DoE ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "refer to this Department's Office Memorandum No. 1/4/2023-E-II (B) dated 20th October, 2023" ; iado:evidenceIn ex:src-ugc-6265488 ] ;
+    iado:documentNumber "No. 1/1/2024-E-II (B)" ;
+    iado:cites ex:doe-om-2023-10-20 .
+
+ex:ugc-da7-31 a iado:Provision ;
+    iado:actionAssignedTo ex:sections31 ;
+    iado:actionText "Take further action on the enclosed order." ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "2. US(FD-I A)/US-I/B/FD-III/SO(FD-I/A/SO(FD-I/B)/FD-III), with the request to take further action in the matter;" ; iado:evidenceIn ex:src-ugc-3868541 ] .
+
+ex:ugc-da7-34 a iado:Provision ;
+    iado:actionAssignedTo ex:sections34 ;
+    iado:actionText "Take further action on the enclosed order." ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "2. US(FD-I/A)/US(FD-I/B)/SO(FD-I/A/SO(FD-I/B), with the request to take further action in the matter;" ; iado:evidenceIn ex:src-ugc-3064138 ] .
+
+ex:ugc-da7-50 a iado:Provision ;
+    iado:actionAssignedTo ex:sections50 ;
+    iado:actionText "Take further action on the enclosed order." ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "1. US(FD-I/A&B)/SO(FD-I-A)/SO(FD-I/B)/CU/DC/DU-fully funded/IUC-Sections with the request to take further action in the matter." ; iado:evidenceIn ex:src-ugc-6265488 ] .
+
+ex:da7-31 a iado:Provision ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:effectiveFrom "2021-07-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "enhanced from the existing rate of 28% to 31% of the Basic Pay with effect from 1st July, 2021" ; iado:evidenceIn ex:src-ugc-3868541 ] ;
+    iado:regulates ex:DArate ;
+    iado:hasValue ex:da7-31-v .
+
+ex:da7-34 a iado:Provision ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:effectiveFrom "2022-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "enhanced from the existing rate of 31% to 34% of the Basic Pay with effect from 1st January, 2022" ; iado:evidenceIn ex:src-ugc-3064138 ] ;
+    iado:regulates ex:DArate ;
+    iado:hasValue ex:da7-34-v .
+
+ex:da7-50 a iado:Provision ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:effectiveFrom "2024-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "shall be enhanced from 46% to 50% of the Basic Pay with effect from 1st January, 2024" ; iado:evidenceIn ex:src-ugc-6265488 ] ;
+    iado:regulates ex:DArate ;
+    iado:hasValue ex:da7-50-v .
+
+ex:doe-om-2021-10-25 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "DoE O.M. No. 1/4/2021-E-II (B), 25 October 2021" ;
+    iado:issueDate "2021-10-25"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:da7-31, ex:da-rounding-2021 ;
+    iado:issuedBy ex:DoE ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "refer to this Ministry's Office Memorandum No. 1/1/2020-E-II (B) dated 20th July, 2021" ; iado:evidenceIn ex:src-ugc-3868541 ] ;
+    iado:documentNumber "No. 1/4/2021-E-II (B)" ;
+    iado:cites ex:doe-om-2021-07-20 .
+
+ex:doe-2008-paras-3-5 a iado:Provision ;
+    rdfs:comment "STUB: content of paras 3, 4 and 5 not in the corpus." ;
+    iado:topicClass iado:DearnessAllowance ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:knownOnlyByCitation true ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "paras 3, 4 and 5 of this Ministry's O.M. No. 1(3)/2008-E-II(B) dated 29th August, 2008" ; iado:evidenceIn ex:src-ugc-6100406 ] .
+
+
+# Kinds of provisions that their links do not show, set by hand.
+<https://w3id.org/iado/example/da-arrears-2022> iado:hasProvisionKind iado:InstructionKind .
+<https://w3id.org/iado/example/da-rounding-2022> iado:hasProvisionKind iado:InstructionKind .
+<https://w3id.org/iado/example/da6-2012-saving> iado:hasProvisionKind iado:ChangeKind .
+<https://w3id.org/iado/example/da6-2012a-saving> iado:hasProvisionKind iado:ChangeKind .
+<https://w3id.org/iado/example/da6-2013-saving> iado:hasProvisionKind iado:ChangeKind .
+<https://w3id.org/iado/example/ugc-da7-31> iado:hasProvisionKind iado:InstructionKind .
+<https://w3id.org/iado/example/ugc-da7-34> iado:hasProvisionKind iado:InstructionKind .
+<https://w3id.org/iado/example/ugc-da7-50> iado:hasProvisionKind iado:InstructionKind .
+
+# Each rate is a percentage of the base pay or pension, paid per month.
+ex:da-46-v iado:percentOf ex:BasicPay ; iado:paidPer "month" .
+ex:da-58-v iado:percentOf ex:BasicPay ; iado:paidPer "month" .
+ex:da-80-v iado:percentOf ex:BasicPay ; iado:paidPer "month" .
+ex:da6-65-v iado:percentOf ex:BasicPay ; iado:paidPer "month" .
+ex:da6-72-v iado:percentOf ex:BasicPay ; iado:paidPer "month" .
+ex:da6-90-v iado:percentOf ex:BasicPay ; iado:paidPer "month" .
+ex:da7-28-v iado:percentOf ex:BasicPay ; iado:paidPer "month" .
+ex:da7-31-v iado:percentOf ex:BasicPay ; iado:paidPer "month" .
+ex:da7-34-v iado:percentOf ex:BasicPay ; iado:paidPer "month" .
+ex:da7-50-v iado:percentOf ex:BasicPay ; iado:paidPer "month" .
+
+# Modality of each provision, read from its wording (must, may, must not, informs).
+ex:da-arrears-2022 iado:hasModality iado:Prohibitive .
+ex:da-rounding-2022 iado:hasModality iado:Permissive .
+ex:da6-2012-saving iado:hasModality iado:Informative .
+ex:da6-2012a-saving iado:hasModality iado:Informative .
+ex:da6-2013-saving iado:hasModality iado:Informative .
+ex:da6-65 iado:hasModality iado:Permissive .
+ex:da6-72 iado:hasModality iado:Permissive .
+ex:da6-90 iado:hasModality iado:Permissive .
+ex:da7-31 iado:hasModality iado:Permissive .
+ex:da7-34 iado:hasModality iado:Permissive .
+ex:da7-50 iado:hasModality iado:Permissive .
+ex:ugc-da7-31 iado:hasModality iado:Requested .
+ex:ugc-da7-34 iado:hasModality iado:Requested .
+ex:ugc-da7-50 iado:hasModality iado:Requested .
+
+# ---------- from the v19 review: the earlier pay series is a separate item, and the units the UGC circulars ask
+# to act (their copy lists)
+ex:DA_pre2014 a iado:DearnessAllowance ;
+    rdfs:label "DA in the earlier pay series represented by the 2012 and 2013 orders"@en .
+ex:sections31 a iado:TargetGroup ; rdfs:label "Units listed for further action in the 31% circular" .
+ex:sections34 a iado:TargetGroup ; rdfs:label "Units listed for further action in the 34% circular" .
+ex:sections50 a iado:TargetGroup ; rdfs:label "Units listed for further action in the 50% circular" .
+
+# From the v19 review (IADO_DA_v6): the rounding clause of the October 2021 order, which this example lacked
+ex:da-rounding-2021 a iado:Provision ;
+    iado:topicClass iado:DearnessAllowance ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:hasModality iado:Permissive ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The payment on account of Dearness Allowance involving fractions of 50 paise and above may be rounded to the next higher rupee and the fractions of less than 50 paise may be ignored." ; iado:evidenceIn ex:src-ugc-3868541 ] .
+
+# ---------- The DA orders of October 2022 (38%) and April 2023 (42%), dev split, which the chain lacked. Without
+# them R5 linked 34% directly to the 46% stub and the 2022 order looked in force.
+ex:doe-om-2022-10-03 a iado:AdministrativeDocument, iado:OfficeMemorandum ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "DoE O.M. No. 1/3/2022-E-II (B), 3 October 2022" ;
+    iado:issueDate "2022-10-03"^^xsd:date ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "No. 1/3/2022-E-II (B)" ;
+    iado:cites ex:doe-om-2022-03-31 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Dated the 3rd October, 2022." ; iado:evidenceIn ex:src-doe-1b18ea4baa ] ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-doe-1b18ea4baa ] ;
+    iado:hasProvision ex:da7-38 .
+ex:da7-38 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:regulates ex:DArate ;
+    iado:effectiveFrom "2022-07-01"^^xsd:date ;
+    iado:hasValue ex:da7-38-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "shall be enhanced from 34% to 38% of the Basic Pay with effect from 1st July, 2022." ; iado:evidenceIn ex:src-doe-1b18ea4baa ] .
+ex:da7-38-v a iado:Value ; iado:amount 38 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:paidPer "month" ;
+    iado:statedPreviousAmount 34 .
+
+ex:doe-om-2023-04-03 a iado:AdministrativeDocument, iado:OfficeMemorandum ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "DoE O.M. No. 1/1/2023-E-II (B), 3 April 2023" ;
+    iado:issueDate "2023-04-03"^^xsd:date ;
+    iado:issuedBy ex:DoE ;
+    iado:documentNumber "No. 1/1/2023-E-II (B)" ;
+    iado:cites ex:doe-om-2022-10-03 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Dated the 3rd April, 2023." ; iado:evidenceIn ex:src-doe-ab4af4f32b ] ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-doe-ab4af4f32b ] ;
+    iado:hasProvision ex:da7-42 .
+ex:da7-42 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo ex:CentralGovtEmployees ;
+    iado:regulates ex:DArate ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasValue ex:da7-42-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "shall be enhanced from the existing rate of 38% to 42% of the Basic Pay with effect from 1st January, 2023." ; iado:evidenceIn ex:src-doe-ab4af4f32b ] .
+ex:da7-42-v a iado:Value ; iado:amount 42 ; iado:hasUnit unit:PERCENT ; iado:percentOf ex:BasicPay ; iado:paidPer "month" ;
+    iado:statedPreviousAmount 38 .
+
+# The previous rate each order itself gives (S24 compares it with the predecessor R5 infers)
+ex:da7-31-v iado:statedPreviousAmount 28 .
+ex:da7-34-v iado:statedPreviousAmount 31 .
+ex:da7-50-v iado:statedPreviousAmount 46 .
+
+ex:src-doe-1b18ea4baa a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "aad78494898b3b376982bae9043f778acf10198101c12b70f5c6a308d316903f"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_distractors/doe/Scan_1_Eng_0.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/doe/doe-1b18ea4baa.txt" .
+ex:src-doe-ab4af4f32b a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "e936c622305e5a205d96db4ca7f7339170e8abb492070005d1ac809e41670a99"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_distractors/doe/DA_eng_1_12023_1.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/doe/doe-ab4af4f32b.txt" .
+
+# The previous rate each order itself gives ("enhanced from the existing rate of ...")
+ex:da6-65-v iado:statedPreviousAmount 58 .
+ex:da6-72-v iado:statedPreviousAmount 65 .
+ex:da6-90-v iado:statedPreviousAmount 80 .

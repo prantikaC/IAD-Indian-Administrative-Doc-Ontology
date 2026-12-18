@@ -1,0 +1,7 @@
+# expect: entailed
+# A provision that modifies an earlier one changes it.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+iado:modifies rdfs:subPropertyOf iado:changes .

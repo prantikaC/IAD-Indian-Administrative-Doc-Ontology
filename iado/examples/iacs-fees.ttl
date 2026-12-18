@@ -1,0 +1,84 @@
+# IACS O.M. 1.2/RA/1300 (13.12.2022): a blanket supersession clause ("supersedes the content of all the
+# other OMs issued in this regard earlier") plus a savings clause that keeps O.M. 1.2/1286 (2017)
+# applicable for students admitted between July and December 2017. Rule R4 resolves the blanket clause.
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:iacs-om-2017-10-11 a iado:AdministrativeDocument ;
+    rdfs:label "IACS O.M. No:1.2/1286, 11 October 2017 (stub)" ;
+    iado:issueDate "2017-10-11"^^xsd:date ;
+    rdfs:comment "STUB: known only from para 13 of O.M. 1.2/RA/1300." ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:iacs-1286-fees ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:IACS ;
+    iado:documentNumber "OM No:1.2/1286" .
+
+ex:iacs-om-2022-12-13 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EducationAndResearch , iado:FinanceAndProcurement ;
+    rdfs:label "IACS O.M. No: 1.2/RA/1300, 13 December 2022" ;
+    iado:issueDate "2022-12-13"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:iacs-1300-p1,
+        ex:iacs-1300-p13,
+        ex:iacs-1300-p14,
+        ex:iacs-1300-p2,
+        ex:iacs-1300-p8 ;
+    iado:issuedBy ex:IACS ;
+    iado:documentNumber "No: 1.2/RA/1300" ;
+    iado:signedBy ex:IACS-Registrar .
+
+ex:iacs-1300-p1 a iado:Provision ;
+    iado:topicClass iado:Fellowship ;
+    iado:applicableTo ex:IACSStudents ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Fellowship will be disbursed only after verifying the attendance record in each month." ; iado:evidenceIn ex:src-iacs-student ] .
+
+ex:iacs-1300-p13 a iado:Provision ;
+    iado:topicClass iado:Fee ;
+    iado:applicableTo ex:IACSStudentsAdmittedJulDec2017 ;
+    iado:keepsApplicable ex:iacs-1286-fees ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Students getting admission between 01st July 2017 to 31st December 2017 may be allowed to pay fees as per OM No:1.2/1286 dated 11th October 2017." ; iado:evidenceIn ex:src-iacs-student ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "may be allowed to pay fees as per OM No:1.2/1286 dated 11th October 2017" ; iado:evidenceIn ex:src-iacs-student ] .
+
+ex:iacs-1300-p14 a iado:Provision ;
+    iado:topicClass iado:Fee ;
+    iado:applicableTo ex:IACSStudents ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "This supersedes the content of all the other OMs issued in this regard earlier." ; iado:evidenceIn ex:src-iacs-student ] ;
+    iado:supersedesAllEarlierOn iado:Fee .
+
+ex:iacs-1300-p2 a iado:Provision ;
+    iado:topicClass iado:Fee ;
+    iado:applicableTo ex:IACSStudents ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Fees are to be paid annually in the month of December" ; iado:evidenceIn ex:src-iacs-student ] .
+
+ex:iacs-1300-p8 a iado:Provision ;
+    iado:topicClass iado:Fee ;
+    iado:applicableTo ex:IACSStudents ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Existing students/scholars having pending yearly fees are required to pay the same within 31st December 2022." ; iado:evidenceIn ex:src-iacs-student ] ;
+    iado:validity "one time" .
+
+ex:iacs-1286-fees a iado:Provision ;
+    rdfs:comment "STUB: the fee rules of O.M. 1.2/1286; content not in the corpus." ;
+    iado:topicClass iado:Fee ;
+    iado:applicableTo ex:IACSStudents ;
+    iado:knownOnlyByCitation true ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "pay fees as per OM No:1.2/1286 dated 11th October 2017" ; iado:evidenceIn ex:src-iacs-student ] .
+
+
+# Kinds of provisions that their links do not show, set by hand.
+<https://w3id.org/iado/example/iacs-1300-p1> iado:hasProvisionKind iado:InstructionKind .
+<https://w3id.org/iado/example/iacs-1300-p13> iado:hasProvisionKind iado:ChangeKind .
+<https://w3id.org/iado/example/iacs-1300-p14> iado:hasProvisionKind iado:InstructionKind .
+<https://w3id.org/iado/example/iacs-1300-p2> iado:hasProvisionKind iado:InstructionKind .
+<https://w3id.org/iado/example/iacs-1300-p8> iado:hasProvisionKind iado:InstructionKind .
+
+# Modality of each provision, read from its wording (must, may, must not, informs).
+ex:iacs-1300-p1 iado:hasModality iado:Mandatory .
+ex:iacs-1300-p13 iado:hasModality iado:Permissive .
+ex:iacs-1300-p14 iado:hasModality iado:Informative .
+ex:iacs-1300-p2 iado:hasModality iado:Mandatory .
+ex:iacs-1300-p8 iado:hasModality iado:Mandatory .

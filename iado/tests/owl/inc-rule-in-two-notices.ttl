@@ -1,0 +1,12 @@
+# expect: inconsistent
+# provisionOf is functional, so a rule cannot belong to two different notices.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix t: <https://w3id.org/iado/test/> .
+
+t:r iado:provisionOf t:n1,
+        t:n2 .
+
+t:n1 owl:differentFrom t:n2 .
+

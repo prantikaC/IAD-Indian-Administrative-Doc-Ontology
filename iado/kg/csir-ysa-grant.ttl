@@ -1,0 +1,92 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# CSIR HRDG letter No. HRD/SSB-08/VC/D/Awardee of 10 March 2008 (csir-5fc7be001a, dev split) to the Directors of
+# all CSIR laboratories: the Governing Body of CSIR (170th meeting, 28 January 2008) approved raising the research
+# grant of CSIR Young Scientist Awardees working in CSIR from Rs. 2 lakh to Rs. 5 lakh a year from 2008. The
+# raised grant is also paid to awardees whose five-year project is still running. The letter says the terms of
+# the award "stand modified to the above extent", so p1 modifies the earlier terms, known only from this letter
+# (stub). The old grant is kept as a value of the stub so that the change can be followed.
+
+kg:csir-letter-2008-03-10 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EducationAndResearch , iado:FinanceAndProcurement ;
+    a iado:Letter ;
+    rdfs:label "CSIR HRDG letter No. HRD/SSB-08/VC/D/Awardee, 10 March 2008 (Young Scientist Award research grant)" ;
+    iado:issueDate "2008-03-10"^^xsd:date ;
+    iado:issuedBy kg:CSIR-HRDG ;
+    iado:documentNumber "HRD/SSB-08/VC/D/Awardee" ;
+    iado:documentTitle "CSIR Young Scientist Awards – Enhancement of Research Grant." ;
+    iado:approvedBy kg:CSIR-GoverningBody ;
+    iado:addressedTo kg:CSIR-LabDirectors ;
+    iado:copiedTo kg:CSIR-YSA-Awardees ;
+    iado:signedBy kg:CSIR-SrDS-Cx ;
+    iado:signatory kg:RSAntil ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-csir-5fc7be001a ] ;
+    iado:hasProvision kg:ysa-p1 , kg:ysa-p2 .
+
+kg:CSIR-SrDS-Cx a org:Post ; rdfs:label "Senior Deputy Secretary (Cx), CSIR" ; org:postIn kg:CSIR .
+kg:RSAntil a prov:Person ; rdfs:label "R.S. Antil" ; iado:holdsPost kg:CSIR-SrDS-Cx .
+kg:CSIR-LabDirector a org:Post ; rdfs:label "Director of a CSIR laboratory or institute" ; org:postIn kg:CSIR .
+kg:CSIR-LabDirectors a iado:StaffGroup ; rdfs:label "Directors of all CSIR laboratories and institutes" ;
+    iado:membershipDefinedBy kg:CSIR .
+
+kg:CSIR-YSA a iado:GovernmentScheme ; rdfs:label "CSIR Young Scientist Awards" ; iado:administeredBy kg:CSIR .
+kg:CSIR-YSA-Awardees a iado:ScientistGroup ;
+    rdfs:label "Recipients of CSIR Young Scientist Awards working in CSIR" ; iado:membershipDefinedBy kg:CSIR-YSA .
+kg:YSA-ResearchGrant a iado:ResearchGrant ;
+    rdfs:label "Research grant of a CSIR Young Scientist Awardee" ; iado:underScheme kg:CSIR-YSA .
+kg:YSA-Project a iado:ResearchProject ; rdfs:label "Five-year research project of a CSIR Young Scientist Awardee" .
+
+kg:ysa-2008-or-ongoing a iado:Condition ; iado:hasConditionType iado:DateCondition ;
+    iado:conditionText "awardees of the year – 2008 onwards and also to the awardees whose five years of research project are not yet over" .
+
+kg:ysa-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo kg:CSIR-YSA-Awardees ;
+    iado:regulates kg:YSA-ResearchGrant ;
+    iado:hasCondition kg:ysa-2008-or-ongoing ;
+    iado:hasValue kg:ysa-p1-v ;
+    iado:modifies kg:ysa-old-terms ;
+    iado:effectiveFrom "2008-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "approved the enhancement of Research Grant given to the recipients of CSIR Young Scientist Awards and working in CSIR, from the existing Rs.2.00 lakhs to Rs.5.00 lakhs per annum from the year – 2008 onwards." ; iado:evidenceIn kg:src-csir-5fc7be001a ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "The enhanced research grant would be payable to the awardees of the year – 2008 onwards and also to the awardees whose five years of research project are not yet over." ; iado:evidenceIn kg:src-csir-5fc7be001a ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "The existing terms & conditions of the CSIR Young Scientist Award stand modified to the above extent." ; iado:evidenceIn kg:src-csir-5fc7be001a ] .
+kg:ysa-p1-v a iado:Value ; iado:amount 500000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "year" .
+
+kg:ysa-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:applicableTo kg:CSIR-YSA-Awardees ;
+    iado:regulates kg:YSA-ResearchGrant ;
+    iado:actionText "spend the research grant on consumables, equipment, spares, maintenance and travel for the research project" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The Research Grant would be towards consumables, equipments, spares, maintenance support, international/national travel in connection with the research project." ; iado:evidenceIn kg:src-csir-5fc7be001a ] .
+
+# ---------- the earlier terms of the award, known from this letter (stub)
+
+kg:csir-ysa-terms a iado:AdministrativeDocument ;
+    rdfs:label "Terms and conditions of the CSIR Young Scientist Award (before 2008)" ;
+    iado:issuedBy kg:CSIR ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision kg:ysa-old-terms .
+kg:ysa-old-terms a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo kg:CSIR-YSA-Awardees ;
+    iado:regulates kg:YSA-ResearchGrant ;
+    iado:hasValue kg:ysa-old-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The existing terms & conditions of the CSIR Young Scientist Award" ; iado:evidenceIn kg:src-csir-5fc7be001a ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "from the existing Rs.2.00 lakhs" ; iado:evidenceIn kg:src-csir-5fc7be001a ] .
+kg:ysa-old-v a iado:Value ; iado:amount 200000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "year" .
+
+kg:src-csir-5fc7be001a a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/csir/csir-5fc7be001a.pdf" ;
+    iado:sourceURL "https://csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/201909051043204172.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "5fc7be001ac0784f39a20182272aa63c716bcb23983ef20b55a517fb0187bf1d"^^xsd:hexBinary ] .

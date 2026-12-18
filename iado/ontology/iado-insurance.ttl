@@ -1,0 +1,55 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://w3id.org/iado/insurance> a owl:Ontology ;
+    owl:imports <https://w3id.org/iado/core> ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/insurance> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO insurance"@en ;
+    dct:description "Insurance products, insurers, intermediaries and policyholders, as in documents of the Insurance Regulatory and Development Authority of India."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-15" .
+
+iado:InsuranceProduct a owl:Class ; rdfs:subClassOf iado:RegulatedItem ;
+    rdfs:label "insurance product"@en ;
+    skos:definition "An insurance policy that an insurer offers on the market, whose terms a provision sets or approves. Cover that employees receive under a government scheme, such as CGEGIS, is iado:GroupInsurance."@en .
+
+iado:HealthInsurance a owl:Class ; rdfs:subClassOf iado:InsuranceProduct ;
+    rdfs:label "health insurance"@en ;
+    skos:definition "Insurance that pays for medical treatment."@en .
+
+iado:LifeInsurance a owl:Class ; rdfs:subClassOf iado:InsuranceProduct ;
+    rdfs:label "life insurance"@en ;
+    skos:definition "Insurance that pays on death or at the end of a term."@en .
+
+iado:GeneralInsurance a owl:Class ; rdfs:subClassOf iado:InsuranceProduct ;
+    rdfs:label "general insurance"@en ;
+    skos:definition "Insurance of property, vehicles, crops, travel or liability."@en .
+
+iado:PolicyholderGroup a owl:Class ; rdfs:subClassOf iado:TargetGroup ;
+    rdfs:label "policyholder group"@en ;
+    skos:definition "Holders of insurance policies, or people insured under them."@en .
+
+iado:IntermediaryGroup a owl:Class ; rdfs:subClassOf iado:TargetGroup ;
+    rdfs:label "intermediary group"@en ;
+    skos:definition "Agents, brokers, corporate agents, web aggregators or third-party administrators."@en .
+
+iado:underwrittenBy a owl:ObjectProperty ;
+    rdfs:label "underwritten by"@en ; skos:definition "The insurer that carries the risk of the product, not an intermediary (an agent, a bank or a point-of-sales person) that sells it."@en ;
+    rdfs:domain iado:InsuranceProduct ; rdfs:range org:Organization .
+
+# Term status (written by scripts/term_evidence.py from the use of each term; do not edit by hand)
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+iado:GeneralInsurance vs:term_status "unstable" .
+iado:HealthInsurance vs:term_status "unstable" .
+iado:InsuranceProduct vs:term_status "unstable" .
+iado:IntermediaryGroup vs:term_status "unstable" .
+iado:LifeInsurance vs:term_status "unstable" .
+iado:PolicyholderGroup vs:term_status "unstable" .
+iado:underwrittenBy vs:term_status "unstable" .

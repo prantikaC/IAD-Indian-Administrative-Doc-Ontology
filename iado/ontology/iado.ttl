@@ -1,0 +1,38 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+<https://w3id.org/iado> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO: Indian Administrative Documents Ontology"@en ;
+    dct:description "Administrative documents of Indian public bodies, their forms, subject domains, provisions, the values they set, how later provisions change earlier ones with or without saying so, and the source text behind each fact. The core imports nothing; each domain module, and the optional legal module, imports the core."@en ;
+    dct:creator "Prantika Chakraborty" , "Debarshi Kumar Sanyal" ;
+    dct:publisher "Indian Association for the Cultivation of Science, Kolkata" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-18" ;
+    vann:preferredNamespacePrefix "iado" ;
+    vann:preferredNamespaceUri "https://w3id.org/iado#" ;
+    rdfs:seeAlso <https://github.com/prantikaC/IADO-Indian-Administrative-Doc-Ontology> ;
+    owl:imports <https://w3id.org/iado/core> ,
+        <https://w3id.org/iado/service> ,
+        <https://w3id.org/iado/pay> ,
+        <https://w3id.org/iado/finance> ,
+        <https://w3id.org/iado/trade> ,
+        <https://w3id.org/iado/insurance> ,
+        <https://w3id.org/iado/education> ,
+        <https://w3id.org/iado/governance> ,
+        <https://w3id.org/iado/events> ,
+        <https://w3id.org/iado/legal> .
+
+# Metadata terms used in the header above, declared so that the ontology stays in OWL 2 DL.
+dct:creator a owl:AnnotationProperty .
+dct:publisher a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+# Axioms across modules. A career change (service) is not a scheduled event (events), though both are events.
+iado:CareerChange owl:disjointWith iado:Examination , iado:Interview , iado:Conference , iado:Workshop ,
+    iado:Training , iado:Campaign , iado:Observance , iado:Competition , iado:Exhibition , iado:Visit .

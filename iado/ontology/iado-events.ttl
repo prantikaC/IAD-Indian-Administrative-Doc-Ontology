@@ -1,0 +1,80 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://w3id.org/iado/events> a owl:Ontology ;
+    owl:imports <https://w3id.org/iado/core> ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/events> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO events"@en ;
+    dct:description "Kinds of event that provisions announce: examinations, interviews, meetings, training, campaigns, observances, competitions, exhibitions and visits."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-15" .
+
+iado:Examination a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "examination"@en ;
+    skos:definition "An examination or test."@en .
+
+iado:Interview a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "interview"@en ;
+    skos:definition "An interview or selection test for posts, fellowships or admissions."@en .
+
+iado:Conference a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "conference"@en ;
+    skos:definition "A conference, seminar or meeting, including an open house or a stakeholder consultation."@en .
+
+iado:Workshop a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "workshop"@en ;
+    skos:definition "A short training session or webinar on one subject."@en .
+
+iado:Training a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "training"@en ;
+    skos:definition "Training or capacity building."@en .
+
+iado:Campaign a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "campaign"@en ;
+    skos:definition "A campaign that bodies are asked to run, such as Swachhata Hi Seva."@en .
+
+iado:Observance a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "observance"@en ;
+    skos:definition "A day, week or fortnight that bodies are asked to observe, such as Vigilance Awareness Week."@en .
+
+iado:Competition a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "competition"@en ;
+    skos:definition "A competition, quiz, olympiad or championship."@en .
+
+iado:Exhibition a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "exhibition"@en ;
+    skos:definition "An exhibition, fair or expo."@en .
+
+iado:Visit a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "visit"@en ;
+    skos:definition "A visit by a group to a body, or a visit abroad on duty."@en .
+
+# Hindi labels
+iado:Campaign rdfs:label "अभियान"@hi .
+iado:Competition rdfs:label "प्रतियोगिता"@hi .
+iado:Conference rdfs:label "सम्मेलन"@hi .
+iado:Examination rdfs:label "परीक्षा"@hi .
+iado:Exhibition rdfs:label "प्रदर्शनी"@hi .
+iado:Interview rdfs:label "साक्षात्कार"@hi .
+iado:Training rdfs:label "प्रशिक्षण"@hi .
+iado:Workshop rdfs:label "कार्यशाला"@hi .
+
+# Term status (written by scripts/term_evidence.py from the use of each term; do not edit by hand)
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+iado:Campaign vs:term_status "stable" .
+iado:Competition vs:term_status "unstable" .
+iado:Conference vs:term_status "unstable" .
+iado:Examination vs:term_status "stable" .
+iado:Exhibition vs:term_status "unstable" .
+iado:Interview vs:term_status "stable" .
+iado:Observance vs:term_status "testing" .
+iado:Training vs:term_status "stable" .
+iado:Visit vs:term_status "testing" .
+iado:Workshop vs:term_status "unstable" .

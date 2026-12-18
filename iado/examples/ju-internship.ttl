@@ -1,0 +1,83 @@
+# A notice without an issue date, with a timed deadline (from the v19 review, cases/JU.ttl, rewritten for 1.0.0).
+# Jadavpur University notice inviting online applications for five student interns under a DVC-sponsored project
+# on retro-fitted electric mobility (idiom-ju-64f88ae204, IDiOM pool). The notice prints no date; the transcriber
+# notes "no date on the OM". No issue date is recorded, so R1 gives the provisions no start date and R8 gives the
+# notice the status Undetermined. The deadline (5 June 2025, 5 pm) does not tell when the notice took effect.
+
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:JU a iado:University ; rdfs:label "Jadavpur University" .
+
+ex:ju-intern-notice a iado:AdministrativeDocument, iado:Advertisement ;
+    iado:hasSubjectDomain iado:EducationAndResearch ;
+    rdfs:label "Jadavpur University notice: student interns, DVC project on retro-fitted electric mobility (undated)" ;
+    rdfs:comment "No date is printed on the notice, so no issue date is recorded." ;
+    iado:issuedBy ex:JU ;
+    iado:documentTitle "Student interns under DVC Sponsored Research Project on Retro-fitted Electric Mobility" ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ju-intern ] ;
+    iado:hasProvision ex:ju-offer-a, ex:ju-offer-b, ex:ju-offer-c, ex:ju-apply .
+
+ex:JU-InternApplicants a iado:TargetGroup ;
+    rdfs:label "Candidates for the student internships (Bachelor's degree completed or pursuing in the listed branches)" ;
+    iado:membershipDefinedBy ex:JU .
+
+ex:ju-apply a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo ex:JU-InternApplicants ;
+    iado:actionAssignedTo ex:JU-InternApplicants ;
+    iado:actionText "Apply by e-mail with resume and testimonials as one PDF file." ;
+    iado:deadline "2025-06-05"^^xsd:date ;
+    iado:deadlineAt "2025-06-05T17:00:00"^^xsd:dateTime ;
+    iado:respondVia "mailto:nbiswas.pe@jadavpuruniversity.in"^^xsd:anyURI , "mailto:bhimsen.tudu@jadavpuruniversity.in"^^xsd:anyURI ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "within 5th June , 2025 (within 5 pm)." ; iado:evidenceIn ex:src-ju-intern ] .
+
+ex:ju-intern-a a iado:Vacancy ; rdfs:label "Post A: student interns" ; iado:numberOfPosts 3 ; iado:vacantPost ex:JU-InternA .
+ex:ju-intern-b a iado:Vacancy ; rdfs:label "Post B: student intern" ; iado:numberOfPosts 1 ; iado:vacantPost ex:JU-InternB .
+ex:ju-intern-c a iado:Vacancy ; rdfs:label "Post C: student intern" ; iado:numberOfPosts 1 ; iado:vacantPost ex:JU-InternC .
+ex:JU-InternA a org:Post ; rdfs:label "Student intern (Post A), DVC project" ; org:postIn ex:JU .
+ex:JU-InternB a org:Post ; rdfs:label "Student intern (Post B), DVC project" ; org:postIn ex:JU .
+ex:JU-InternC a org:Post ; rdfs:label "Student intern (Post C), DVC project" ; org:postIn ex:JU .
+
+ex:ju-offer-a a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:applicableTo ex:JU-InternApplicants ;
+    iado:advertises ex:ju-intern-a ;
+    iado:regulates ex:ju-intern-a ;
+    iado:hasValue ex:ju-offer-a-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Number of Post : Students Interns – 2+1 (three) purely temporary." ; iado:evidenceIn ex:src-ju-intern ] .
+ex:ju-offer-a-v a iado:Value ; iado:amount 5000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" .
+
+ex:ju-offer-b a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:applicableTo ex:JU-InternApplicants ;
+    iado:advertises ex:ju-intern-b ;
+    iado:regulates ex:ju-intern-b ;
+    iado:hasValue ex:ju-offer-b-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Number of Post : Students Interns – 1 (one) purely temporary." ; iado:evidenceIn ex:src-ju-intern ] .
+ex:ju-offer-b-v a iado:Value ; iado:amount 5000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" .
+
+ex:ju-offer-c a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:applicableTo ex:JU-InternApplicants ;
+    iado:advertises ex:ju-intern-c ;
+    iado:regulates ex:ju-intern-c ;
+    iado:hasValue ex:ju-offer-c-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Fellowship : Rs. 10000/- per month." ; iado:evidenceIn ex:src-ju-intern ] .
+ex:ju-offer-c-v a iado:Value ; iado:amount 10000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" .
+
+ex:src-ju-intern a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "64f88ae204cf85a6c066fb1a1418f78d7750bfd905f1dda5e93b8111e8c9dca2"^^xsd:hexBinary ] ;
+    ex:localPath "data/benchmark/corpus/ju/ju_om_text_files/internship_notice.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/ju/idiom-ju-64f88ae204.txt" .

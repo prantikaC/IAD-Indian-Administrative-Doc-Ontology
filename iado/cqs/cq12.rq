@@ -1,0 +1,16 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ12 Whom should one contact about document N, and through which link or portal does one respond?
+# Test: N = CBSE notification of 13.03.2026 on exposure visits
+
+SELECT ?contact ?email ?link WHERE {
+  { ex:cbse-notif-2026-03-13 iado:hasContact ?c . ?c iado:contactFor ?contact ; iado:email ?email . }
+  UNION
+  { ex:cbse-notif-2026-03-13 iado:hasProvision/iado:respondVia ?link . }
+}

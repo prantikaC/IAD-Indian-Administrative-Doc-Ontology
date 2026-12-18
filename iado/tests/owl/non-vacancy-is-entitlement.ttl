@@ -1,0 +1,12 @@
+# expect: not-entailed
+# A vacancy is an item, but not something received: it is neither an entitlement nor a charge.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+iado:Vacancy rdfs:subClassOf iado:Entitlement .

@@ -1,0 +1,96 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ICMR Office Order No. FP-8(23)/96-Estt. of 13 February 2026 (icmr-e6faa0282c, dev split): an Administrative
+# Officer is transferred from ICMR-NICPR, Noida to ICMR Headquarters and keeps additional charge of NICPR. Two
+# career changes made by one decision; two duties of the officer; TA on transfer is not granted because the
+# transfer was on his own request (a condition of another kind).
+
+kg:icmr-oo-2026-02-13 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:ServiceAndCareers ;
+    a iado:OfficeOrder ;
+    rdfs:label "ICMR Office Order No. FP-8(23)/96-Estt., 13 February 2026" ;
+    iado:issueDate "2026-02-13"^^xsd:date ;
+    iado:issuedBy kg:ICMR ;
+    iado:documentNumber "FP-8(23)/96-Estt." ;
+    iado:documentTitle "Transfer of staff – reg." ;
+    iado:approvedBy kg:ICMR-CompetentAuthority ;
+    iado:signedBy kg:ICMR-ADG-Admin ;
+    iado:signatory kg:JaibirSingh ;
+    iado:copiedTo kg:ICMR-NICPR ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-icmr-e6faa0282c ] ;
+    iado:hasPart kg:icmr-oo-2026-02-13-table , kg:icmr-oo-2026-02-13-para2 , kg:icmr-oo-2026-02-13-para3 ,
+        kg:icmr-oo-2026-02-13-para4 ;
+    iado:hasProvision kg:icmr-tr-p1 , kg:icmr-tr-p2 , kg:icmr-tr-p3 , kg:icmr-tr-p4 .
+
+kg:icmr-oo-2026-02-13-table a iado:DocumentPart ; iado:hasPartKind iado:Table ; iado:partNumber "1" .
+kg:icmr-oo-2026-02-13-para2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2" .
+kg:icmr-oo-2026-02-13-para3 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "3" .
+kg:icmr-oo-2026-02-13-para4 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "4" .
+
+kg:ICMR-CompetentAuthority a org:Post ; rdfs:label "Competent Authority, ICMR" ; org:postIn kg:ICMR .
+kg:ICMR-ADG-Admin a org:Post ; rdfs:label "Assistant Director General (Admin), ICMR" ; org:postIn kg:ICMR .
+kg:JaibirSingh a prov:Person ; rdfs:label "Jaibir Singh" ; iado:holdsPost kg:ICMR-ADG-Admin .
+kg:ICMR-NICPR a iado:Laboratory ; rdfs:label "ICMR-National Institute of Cancer Prevention and Research, Noida" ;
+    org:subOrganizationOf kg:ICMR .
+
+kg:HemantKumar a prov:Person ; rdfs:label "Sh. Hemant Kumar, Administrative Officer" .
+kg:ICMR-Hqrs-AO a org:Post ; rdfs:label "Administrative Officer, ICMR Headquarters" ; org:postIn kg:ICMR .
+kg:ICMR-NICPR-AO a org:Post ; rdfs:label "Administrative Officer, ICMR-NICPR, Noida" ; org:postIn kg:ICMR-NICPR .
+kg:ICMR-TransferredOfficer-2026-02 a iado:StaffGroup ;
+    rdfs:label "The officer transferred by ICMR Office Order of 13 February 2026" ; iado:membershipDefinedBy kg:ICMR .
+
+kg:tr-hemant-2026 a iado:Transfer ; iado:concernsPerson kg:HemantKumar ; iado:concernsPost kg:ICMR-Hqrs-AO .
+kg:ac-hemant-2026 a iado:AdditionalCharge ; iado:concernsPerson kg:HemantKumar ; iado:concernsPost kg:ICMR-NICPR-AO .
+
+kg:icmr-tr-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:icmr-oo-2026-02-13-table ;
+    iado:applicableTo kg:ICMR-TransferredOfficer-2026-02 ;
+    iado:makes kg:tr-hemant-2026 , kg:ac-hemant-2026 ;
+    iado:effectiveFrom "2026-02-13"^^xsd:date ;
+    iado:validity "till further order" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "With the approval of the Competent Authority, the following officer is hereby transferred with immediate effect, till further order:" ; iado:evidenceIn kg:src-icmr-e6faa0282c ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "ICMR Hqrs. with additional charge of ICMR-NICPR, Noida" ; iado:evidenceIn kg:src-icmr-e6faa0282c ] .
+
+kg:icmr-tr-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:icmr-oo-2026-02-13-para2 ;
+    iado:applicableTo kg:ICMR-TransferredOfficer-2026-02 ;
+    iado:actionText "be present in both offices as required and attend to important matters of both through e-Office/VPN" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The officers shall be physically present in the institute/centre and devote adequate time as and when required." ; iado:evidenceIn kg:src-icmr-e6faa0282c ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "During the stay at either station, he shall continue to attend to important matters of both offices under his charge through the e-Office/VPN module." ; iado:evidenceIn kg:src-icmr-e6faa0282c ] .
+
+kg:icmr-tr-p3 a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:icmr-oo-2026-02-13-para3 ;
+    iado:applicableTo kg:ICMR-TransferredOfficer-2026-02 ;
+    iado:actionText "report to the Assistant Director General (Admin) after being relieved from ICMR-NICPR" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "After being relieved from ICMR-NICPR, Noida to ICMR Hqrs., he should report to the undersigned." ; iado:evidenceIn kg:src-icmr-e6faa0282c ] .
+
+kg:TransferTA-ICMR a iado:TravellingAllowance ; rdfs:label "TA on transfer, joining time pay and joining time (ICMR)" .
+kg:own-request a iado:Condition ; iado:hasConditionType iado:OtherCondition ;
+    iado:conditionText "his transfer is made on his own request" .
+kg:icmr-tr-p4 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Prohibitive ;
+    iado:inPart kg:icmr-oo-2026-02-13-para4 ;
+    iado:applicableTo kg:ICMR-TransferredOfficer-2026-02 ;
+    iado:regulates kg:TransferTA-ICMR ;
+    iado:hasCondition kg:own-request ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "TA on transfer, joining time pay and joining time will not be granted to him as his transfer is made on his own request." ; iado:evidenceIn kg:src-icmr-e6faa0282c ] .
+
+kg:src-icmr-e6faa0282c a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/icmr/icmr-e6faa0282c.pdf" ;
+    iado:sourceURL "https://www.icmr.gov.in/icmrobject/uploads/Circular/1770975779_transferofstaffinro.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "e6faa0282c11485154b865435eef5e6d4ec97df1e9f599954021219e1f5c212e"^^xsd:hexBinary ] .

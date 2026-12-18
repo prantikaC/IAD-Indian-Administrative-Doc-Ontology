@@ -1,0 +1,59 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://w3id.org/iado/governance> a owl:Ontology ;
+    owl:imports <https://w3id.org/iado/core> ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/governance> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO governance: committees, grievances and information"@en ;
+    dct:description "Committees and their seats, grievances and requests for information under the RTI Act, for any body."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-15" .
+
+iado:Committee a owl:Class ; rdfs:subClassOf org:Organization ;
+    rdfs:label "committee"@en ;
+    skos:definition "A committee that a body sets up, with members and often a fixed term. Its seats are posts in the committee (org:postIn). A person named for a seat is appointed to it (iado:Appointment), so the same person can be traced across terms."@en .
+
+iado:GrievanceCommittee a owl:Class ; rdfs:subClassOf iado:Committee ;
+    rdfs:label "grievance committee"@en ;
+    skos:definition "A committee that hears grievances."@en .
+
+iado:Chair a owl:Class ; rdfs:subClassOf org:Post ;
+    rdfs:label "chair"@en ;
+    skos:definition "The post that heads a committee, council or body, such as the Chairman of a committee."@en ;
+    skos:example "Chairman, Central Grievance Committee, CSIR"@en .
+
+iado:Grievance a owl:Class ; rdfs:subClassOf iado:Topic ;
+    rdfs:label "grievance"@en ;
+    skos:definition "A complaint by an employee, a trader, a policyholder or a citizen, and the way it is redressed."@en .
+
+iado:InformationRequest a owl:Class ; rdfs:subClassOf iado:Topic ;
+    rdfs:label "information request"@en ;
+    skos:definition "A request for information under the Right to Information Act, 2005."@en .
+
+iado:constitutes a owl:ObjectProperty ;
+    rdfs:label "constitutes"@en ; skos:definition "A committee that the provision sets up. Its term is the provision's effective period. A provision that re-constitutes a committee constitutes the same committee and replaces the provision that last constituted it."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:Committee .
+
+[] a owl:AllDisjointClasses ; owl:members ( iado:Committee iado:CentralAuthority iado:StatutoryBody iado:Institution ) .
+
+# Hindi labels
+iado:Chair rdfs:label "अध्यक्ष"@hi .
+iado:Committee rdfs:label "समिति"@hi .
+iado:Grievance rdfs:label "शिकायत"@hi .
+iado:InformationRequest rdfs:label "सूचना का अधिकार आवेदन"@hi .
+
+# Term status (written by scripts/term_evidence.py from the use of each term; do not edit by hand)
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+iado:Chair vs:term_status "stable" .
+iado:Committee vs:term_status "stable" .
+iado:Grievance vs:term_status "testing" .
+iado:GrievanceCommittee vs:term_status "testing" .
+iado:InformationRequest vs:term_status "stable" .
+iado:constitutes vs:term_status "stable" .

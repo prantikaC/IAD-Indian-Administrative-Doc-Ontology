@@ -1,0 +1,116 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# DoE O.M. F.No.7(1)/E.Coord./2008 of 4 December 2008 (doe-9717230cc4, dev split): clarifications of the LTC
+# guidelines of the O.M. of 10 November 2008 (a stub). Officers may fly on LTC by any airline if the fare does not
+# exceed the NACIL LTC 80 fare. The orders hold for tickets booked on or after the date of issue; claims for
+# tickets booked between 10 November 2008 and that date may be processed on two conditions. The booking dates are
+# date conditions: they bound the tickets, not the provisions' own effective period.
+
+kg:doe-om-2008-12-04 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:FinanceAndProcurement , iado:CompensationAndPension ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "DoE O.M. F.No.7(1)/E.Coord./2008, 4 December 2008 (LTC guidelines, clarifications)" ;
+    iado:issueDate "2008-12-04"^^xsd:date ;
+    iado:issuedBy kg:DoE ;
+    iado:documentNumber "F.No.7(1)/E.Coord./2008" ;
+    iado:documentTitle "Expenditure Management - Economy Measures and Rationalization of Expenditure - Guidelines related to LTC - Clarifications - reg." ;
+    iado:addressedTo kg:GoI-Secretaries ;
+    iado:signedBy kg:DoE-DS-ECoord ;
+    iado:signatory kg:BinaBahri ;
+    iado:cites kg:doe-om-2008-11-10 ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-doe-9717230cc4 ] ;
+    iado:hasPart kg:doe-om-2008-12-04-para1.1 , kg:doe-om-2008-12-04-para1.2 , kg:doe-om-2008-12-04-para2 ;
+    iado:hasProvision kg:ltc-p1 , kg:ltc-p2 , kg:ltc-p3 , kg:ltc-p4 .
+
+kg:doe-om-2008-12-04-para1.1 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "1.1" .
+kg:doe-om-2008-12-04-para1.2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "1.2" .
+kg:doe-om-2008-12-04-para2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2" .
+
+kg:DoE-DS-ECoord a org:Post ; rdfs:label "Deputy Secretary to the Government of India, E-Coord. Branch, DoE" ; org:postIn kg:DoE .
+kg:BinaBahri a prov:Person ; rdfs:label "Bina Bahri" ; iado:holdsPost kg:DoE-DS-ECoord .
+kg:GoI-Secretaries a iado:StaffGroup ; rdfs:label "All Secretaries to the Government of India" ; iado:membershipDefinedBy kg:GoI .
+kg:CentralGovtOfficersLTC a iado:StaffGroup ; rdfs:label "Central Government officers and their families travelling on LTC" ;
+    iado:membershipDefinedBy kg:GoI .
+
+kg:LTC-AirTravel a iado:LeaveTravelConcession ; rdfs:label "Air travel on Leave Travel Concession" .
+
+kg:booked-from-issue a iado:Condition ; iado:hasConditionType iado:DateCondition ; iado:conditionValue ">= 2008-12-04" ;
+    iado:conditionText "tickets booked on or after the date of issue" .
+kg:booked-before-issue a iado:Condition ; iado:hasConditionType iado:DateCondition ;
+    iado:conditionValue "2008-11-10 .. 2008-12-04" ;
+    iado:conditionText "tickets booked between 10 November 2008 and the date of issue of these orders" .
+kg:fare-within-ltc80 a iado:Condition ; iado:hasConditionType iado:AmountThreshold ;
+    iado:conditionText "the fare does not exceed the fares offered by NACIL (Air India) under their LTC 80 scheme" .
+kg:sector-in-ltc80 a iado:Condition ; iado:hasConditionType iado:OtherCondition ;
+    iado:conditionText "for sectors covered under the scheme" .
+kg:sector-not-in-ltc80 a iado:Condition ; iado:hasConditionType iado:OtherCondition ;
+    iado:conditionText "For sectors not covered by the LTC 80 scheme of NACIL" .
+kg:no-full-fare a iado:Condition ; iado:hasConditionType iado:OtherCondition ;
+    iado:conditionText "full fare economy tickets have not been purchased and no other benefits, except air travel, have been availed of" .
+
+kg:ltc-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:ClarificationKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:doe-om-2008-12-04-para1.1 ;
+    iado:applicableTo kg:CentralGovtOfficersLTC ;
+    iado:regulates kg:LTC-AirTravel ;
+    iado:clarifies kg:ltc08-guidelines ;
+    iado:hasCondition kg:fare-within-ltc80 , kg:sector-in-ltc80 , kg:booked-from-issue ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "it is clarified that officers and/or their families may choose to travel on LTC by any airline provided that the fare does not exceed the fares offered by NACIL (Air India) under their LTC 80 scheme effective from 1 December, 2008 for sectors covered under the scheme" ; iado:evidenceIn kg:src-doe-9717230cc4 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "These orders will be applicable in the case of tickets booked on or after the date of issue." ; iado:evidenceIn kg:src-doe-9717230cc4 ] .
+
+kg:ltc-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:doe-om-2008-12-04-para1.1 ;
+    iado:applicableTo kg:CentralGovtOfficersLTC ;
+    iado:hasCondition kg:sector-not-in-ltc80 , kg:booked-from-issue ;
+    iado:actionText "buy the cheapest economy ticket through the internet, the airline or an authorised travel agent" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "For sectors not covered by the LTC 80 scheme of NACIL, officers should ensure that cheapest economy tickets are purchased by either booking through internet/airlines directly/authorized travel agents." ; iado:evidenceIn kg:src-doe-9717230cc4 ] .
+
+kg:ltc-p3 a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:doe-om-2008-12-04-para1.2 ;
+    iado:applicableTo kg:CentralGovtOfficersLTC ;
+    iado:hasCondition kg:booked-from-issue ;
+    iado:actionText "certify with the LTC claim that no benefit other than air travel was availed of from an airline package" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "It may also be certified by each officer while submitting his/her LTC claim that no other benefit, other than air travel, has been availed of as a part of any package offered by any airline." ; iado:evidenceIn kg:src-doe-9717230cc4 ] .
+
+kg:ltc-p4 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:doe-om-2008-12-04-para2 ;
+    iado:applicableTo kg:CentralGovtOfficersLTC ;
+    iado:regulates kg:LTC-AirTravel ;
+    iado:hasCondition kg:booked-before-issue , kg:no-full-fare ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In respect of tickets booked between 10 November 2008 and the date of issue of these orders, LTC claims may be processed for clearance provided full fare economy tickets have not been purchased and no other benefits, except air travel, have been availed of." ; iado:evidenceIn kg:src-doe-9717230cc4 ] .
+
+# ---------- the O.M. of 10 November 2008, known from this one (stub)
+
+kg:doe-om-2008-11-10 a iado:AdministrativeDocument ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "DoE O.M. of even number, 10 November 2008 (expenditure management and guidelines for LTC)" ;
+    iado:issueDate "2008-11-10"^^xsd:date ;
+    iado:issuedBy kg:DoE ;
+    iado:documentNumber "F.No.7(1)/E.Coord./2008" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision kg:ltc08-guidelines .
+kg:ltc08-guidelines a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo kg:CentralGovtOfficersLTC ;
+    iado:regulates kg:LTC-AirTravel ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "OM of even number dated 10 November 2008 regarding expenditure management and guidelines for LTC" ; iado:evidenceIn kg:src-doe-9717230cc4 ] .
+
+kg:src-doe-9717230cc4 a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/doe/doe-9717230cc4.pdf" ;
+    iado:sourceURL "https://doe.gov.in/files/circulars_document/ExpMgmt_041208.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "9717230cc4b4df1ce4d7cfe1ac9f5b474ca8fcd04c1fb0abdd519f1cc6783143"^^xsd:hexBinary ] .

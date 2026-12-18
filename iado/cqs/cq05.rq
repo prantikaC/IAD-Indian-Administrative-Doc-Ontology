@@ -1,0 +1,16 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ5 Which documents revised or superseded document N, directly or through a chain?
+# Test: N = DoE O.M. 1/4/2021-E-II(B)
+
+SELECT ?by ?direct WHERE {
+  ?by (iado:revises|iado:supersedes)+ ex:doe-om-2021-10-25 .
+  FILTER (?by != ex:doe-om-2021-10-25)
+  BIND (EXISTS { ?by (iado:revises|iado:supersedes) ex:doe-om-2021-10-25 } AS ?direct)
+}

@@ -1,0 +1,12 @@
+# expect: inconsistent
+# A vacancy is an item and an appointment is an event; nothing is both.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+t:x a iado:Vacancy , iado:Appointment .

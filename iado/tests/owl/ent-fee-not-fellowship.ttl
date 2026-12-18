@@ -1,0 +1,8 @@
+# expect: entailed
+# inherited disjointness between charges and entitlements
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+iado:Fee owl:disjointWith iado:Fellowship .
+

@@ -1,0 +1,25 @@
+PREFIX iado: <https://w3id.org/iado#>
+PREFIX kg:   <https://w3id.org/iado/kg/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# U1 What does a holder of fellowship F receive on date D, under which order, from when, and with what caveat?
+#    Optionally count only documents issued on or before date K.
+# Test: CSIR JRF-NET on 1 March 2023. Run twice: K = none (what is known today) and K = 1 March 2023.
+
+SELECT ?order ?issued ?from ?retrospective ?amount ?per ?tenure ?caveat WHERE {
+  VALUES (?item ?day) { (kg:Fel-jrf-net "2023-03-01"^^xsd:date) }
+  ?order iado:hasProvision ?p ; iado:issueDate ?issued .
+  ?p iado:regulates ?item ; iado:effectiveFrom ?from ; iado:hasValue ?v .
+  ?v iado:amount ?amount .
+  OPTIONAL { ?v iado:paidPer ?per }
+  OPTIONAL { ?v iado:hasCondition/iado:conditionText ?tenure }
+  OPTIONAL { ?order iado:hasProvision/iado:validity ?caveat }
+  FILTER (?from <= ?day)
+  FILTER NOT EXISTS { ?p (iado:endedOn|iado:effectiveUntil) ?end . FILTER (?end <= ?day) }
+  FILTER NOT EXISTS { ?w iado:withdraws ?p ; iado:effectiveFrom ?wf . FILTER (?wf <= ?day) }
+  FILTER NOT EXISTS { ?later iado:revisesValue ?v ; ^iado:hasValue/iado:effectiveFrom ?lf . FILTER (?lf <= ?day) }
+  #CUTOFF FILTER (?issued <= "2023-03-01"^^xsd:date)
+  BIND (?issued > ?from AS ?retrospective)
+}
+ORDER BY ?amount

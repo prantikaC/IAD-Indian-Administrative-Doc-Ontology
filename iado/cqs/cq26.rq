@@ -1,0 +1,18 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ26 Which documents that set a value cite an earlier document on a different matter?
+# Test: all documents; a different matter = the cited document has recorded provisions and none is about the same class
+
+SELECT DISTINCT ?document ?follows ?followsDate WHERE {
+  ?document iado:cites ?follows ; iado:issueDate ?later ; iado:hasProvision ?p .
+  ?p iado:regulates ?item ; iado:hasValue ?v ; iado:topicClass ?knownTopic .
+  ?follows iado:issueDate ?followsDate ; iado:hasProvision ?anyProvision .
+  ?anyProvision iado:topicClass ?otherTopic . FILTER (?followsDate < ?later)
+  FILTER NOT EXISTS { ?document iado:hasProvision/iado:topicClass ?t . ?follows iado:hasProvision/iado:topicClass ?t . }
+}

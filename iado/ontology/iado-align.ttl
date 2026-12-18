@@ -1,0 +1,218 @@
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix frbr: <http://purl.org/vocab/frbr/core#> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix lkif: <http://www.estrellaproject.org/lkif-core/norm.owl#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+dct:description a owl:AnnotationProperty .
+
+iado:issueDate rdfs:subPropertyOf dct:issued ;
+    rdfs:seeAlso eli:date_document .
+
+dct:issued a owl:DatatypeProperty ; rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+dct:license a owl:AnnotationProperty .
+
+dct:modified a owl:AnnotationProperty .
+
+dct:spatial rdfs:seeAlso eli:relevant_for ;
+    skos:note "IADO gives the place on the provision, ELI on the legal resource."@en .
+
+dct:title a owl:AnnotationProperty .
+
+
+# Declarations of the external terms used in the logical axioms below, typed as in their own vocabulary,
+# so that this module is OWL 2 DL without importing ELI, PROV-O, ORG or DUL (MIREOT).
+eli:Format a owl:Class ; rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+eli:LegalResource a owl:Class ; rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+eli:based_on a owl:ObjectProperty ; rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+eli:changes a owl:ObjectProperty ; rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+eli:cites a owl:ObjectProperty ; rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+eli:id_local a owl:DatatypeProperty ; rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+eli:refers_to a owl:ObjectProperty ; rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+eli:repeals a owl:ObjectProperty ; rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+eli:is_part_of a owl:ObjectProperty ; rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+eli:has_part a owl:ObjectProperty ; rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+dul:Collection a owl:Class ; rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .
+dul:Event a owl:Class ; rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .
+dul:InformationObject a owl:Class ; rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .
+dul:Norm a owl:Class ; rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .
+dul:Plan a owl:Class ; rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .
+dul:Project a owl:Class ; rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .
+org:Organization a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/ns/org> .
+prov:wasDerivedFrom a owl:ObjectProperty ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+prov:wasRevisionOf a owl:ObjectProperty ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+prov:wasGeneratedBy a owl:ObjectProperty ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+prov:wasInfluencedBy a owl:ObjectProperty ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+prov:Entity a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .   # PROV-O also types it an annotation property
+
+skos:note a owl:AnnotationProperty .
+
+<https://w3id.org/iado/align> a owl:Ontology ;
+    dct:description "Aligns IADO to ELI 1.5, DOLCE+DnS Ultralite, PROV-O, W3C ORG and DCMI Terms by subclass and subproperty axioms, and records non-logical cross-references (rdfs:seeAlso) to QUDT, FRBR core, Web Annotation and schema.org. The external terms it uses are declared here and linked to their vocabulary with rdfs:isDefinedBy; the vocabularies themselves are not imported, so this module and its import closure stay OWL 2 DL (ELI, PROV-O, ORG and QUDT are not OWL 2 DL as published)."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-18" ;
+    dct:title "IADO alignment module"@en ;
+    owl:imports <https://w3id.org/iado> ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/align> ;
+    owl:versionInfo "1.0.0" .
+
+iado:CareerChange rdfs:seeAlso org:Membership ;
+    skos:note "Not a subclass: org:Membership relates an agent to an organisation, while a career change relates a person to a post."@en .
+
+iado:Committee rdfs:subClassOf org:Organization .
+
+iado:ContactPoint rdfs:seeAlso schema:ContactPoint .
+
+iado:Course rdfs:seeAlso schema:Course .
+
+iado:Degree rdfs:seeAlso schema:EducationalOccupationalCredential .
+
+iado:Event rdfs:subClassOf dul:Event ;
+    rdfs:seeAlso schema:Event .
+
+iado:SourceCopy rdfs:subClassOf eli:Format ;
+    rdfs:seeAlso frbr:Manifestation .
+
+iado:TargetGroup rdfs:subClassOf dul:Collection .
+
+iado:RegulatedItem rdfs:seeAlso dul:Parameter .
+
+iado:LegalInstrument rdfs:subClassOf eli:LegalResource .
+
+iado:Ministry rdfs:seeAlso schema:GovernmentOrganization .
+
+iado:AdministrativeDocument rdfs:subClassOf dul:InformationObject,
+        prov:Entity ;
+    rdfs:seeAlso eli:LegalResource,
+        frbr:Work,
+        schema:DigitalDocument ;
+    skos:note "Not a subclass of eli:LegalResource: most administrative documents (office memoranda, circulars, press releases) are not legislation; legal instruments are (iado:LegalInstrument)."@en .
+
+iado:SourceDocument rdfs:seeAlso frbr:Expression .
+
+iado:EvidenceSpan rdfs:seeAlso <http://www.w3.org/ns/oa#TextQuoteSelector> ;
+    skos:note "Not a subclass: an evidence span holds the quoted words and their source copy, a Web Annotation selector only locates text."@en .
+
+
+
+iado:ResearchProject rdfs:subClassOf dul:Project ;
+    rdfs:seeAlso schema:ResearchProject .
+
+iado:GovernmentScheme rdfs:subClassOf dul:Plan ;
+    rdfs:seeAlso schema:FundingScheme ;
+    skos:note "schema:FundingScheme covers funding schemes only; a government scheme may also give benefits that are not grants."@en .
+
+iado:School rdfs:seeAlso schema:School .
+
+iado:University rdfs:seeAlso schema:CollegeOrUniversity .
+
+iado:Vacancy rdfs:seeAlso schema:JobPosting .
+
+iado:topicClass rdfs:seeAlso dct:subject .
+
+iado:corrects rdfs:subPropertyOf prov:wasRevisionOf ;
+    rdfs:seeAlso eli:corrects ;
+    skos:note "Not a subproperty of eli:corrects: ELI defines it as a change with no legal effect, while corrigenda of administrative documents often change a figure."@en .
+
+iado:effectiveFrom rdfs:seeAlso eli:date_applicability,
+        eli:first_date_entry_in_force ;
+    skos:note "ELI's dates describe a whole legal resource; iado:effectiveFrom describes one provision."@en .
+
+iado:effectiveUntil rdfs:seeAlso eli:date_no_longer_in_force .
+
+iado:email rdfs:seeAlso schema:email .
+
+iado:endDate rdfs:seeAlso schema:endDate .
+
+iado:hasSourceCopy rdfs:seeAlso eli:is_embodied_by ;
+    skos:note "Not a subproperty: ELI links an expression to its format, while a source copy may be a scan or transcription made by a third party."@en .
+
+iado:forwards rdfs:subPropertyOf eli:refers_to ;
+    rdfs:seeAlso eli:transposes,
+        schema:legislationApplies .
+
+iado:issuedBy rdfs:seeAlso eli:passed_by,
+        schema:legislationPassedBy .
+
+iado:issuedUnder rdfs:subPropertyOf eli:based_on .
+
+iado:organisedBy rdfs:seeAlso schema:organizer .
+
+iado:evidenceIn rdfs:subPropertyOf prov:wasDerivedFrom .
+
+iado:documentNumber rdfs:seeAlso eli:id_local ;
+    skos:note "A close match, not a sub-property: the ELI property has domain eli:LegalResource or eli:LegalExpression, and most administrative documents are not legislation."@en .
+
+iado:cites rdfs:subPropertyOf eli:refers_to ;
+    rdfs:seeAlso eli:cites ;
+    skos:note "A close match, not a sub-property: the ELI property has domain eli:LegalResource or eli:LegalExpression, and most administrative documents are not legislation."@en .
+
+iado:replaces rdfs:subPropertyOf prov:wasRevisionOf .
+
+iado:revises rdfs:subPropertyOf eli:changes ;
+    rdfs:seeAlso schema:legislationChanges .
+
+iado:startDate rdfs:seeAlso schema:startDate .
+
+iado:supersedes rdfs:seeAlso eli:repeals ;
+    skos:note "A close match, not a sub-property: the ELI property has domain eli:LegalResource or eli:LegalExpression, and most administrative documents are not legislation."@en .
+
+iado:telephone rdfs:seeAlso schema:telephone .
+
+
+iado:Value rdfs:seeAlso qudt:QuantityValue , schema:PropertyValue ;
+    skos:note "Not a subclass: a value may be text, such as an import policy or a class of travel, and it carries its own group, conditions, place and dates."@en .
+
+iado:amount rdfs:seeAlso qudt:numericValue , schema:value .
+
+iado:hasUnit rdfs:seeAlso qudt:unit , schema:unitCode .
+
+iado:TradedGood rdfs:seeAlso schema:Product .
+
+iado:Mandatory rdfs:seeAlso odrl:Duty .
+iado:Permissive rdfs:seeAlso odrl:Permission .
+iado:Prohibitive rdfs:seeAlso odrl:Prohibition .
+
+iado:DocumentPart rdfs:subClassOf dul:InformationObject .
+
+iado:LegalInstrumentPart rdfs:subClassOf dul:InformationObject .
+
+# Second naming pass (2026-12-17)
+iado:partOfDocument rdfs:subPropertyOf eli:is_part_of ;
+    rdfs:seeAlso dct:isPartOf .
+
+iado:hasPart rdfs:subPropertyOf eli:has_part ;
+    rdfs:seeAlso dct:hasPart .
+
+iado:wasExtractedBy rdfs:subPropertyOf prov:wasGeneratedBy .
+
+iado:wasClassifiedBy rdfs:subPropertyOf prov:wasInfluencedBy .
+
+iado:wasReviewedBy rdfs:subPropertyOf prov:wasInfluencedBy .
+
+iado:wasValidatedBy rdfs:subPropertyOf prov:wasInfluencedBy .
+
+iado:underwrittenBy rdfs:seeAlso schema:provider .
+
+iado:offeredBy rdfs:seeAlso schema:provider .
+
+iado:concernsPerson rdfs:seeAlso org:member .
+
+iado:concernsPost rdfs:seeAlso org:holds , org:role .
+
+iado:entryIntoForceDate rdfs:seeAlso eli:first_date_entry_in_force ;
+    skos:note "A close match, not a sub-property: the ELI property has domain eli:LegalResource or eli:LegalExpression."@en .
+
+iado:expiryDate rdfs:seeAlso eli:date_no_longer_in_force , schema:expires .
+
+iado:hasAmendmentOperation skos:note "The operations Substitute, Insert, Omit and Renumber correspond to the textual modification types of Akoma Ntoso (substitution, insertion, repeal, renumbering)."@en .

@@ -1,0 +1,109 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# DoPPW O.M. No. 04/07/2020-P&PW(D) of 6 December 2023 (icmr-366813dc4e, dev split; the corpus took it from the
+# ICMR website, but the Department of Pension and Pensioners' Welfare issued it): Fixed Medical Allowance (FMA)
+# for employees who retire under the National Pension System. Retired NPS employees who meet the CGHS conditions
+# get FMA at the Old Pension Scheme rates if they live outside a CGHS area and do not use CGHS OPD; the O.M. lays
+# down the procedure of sanction and payment. The rate itself is not printed, so the provision sets the item
+# without a value. The MoHFW O.M. of 28 March 2017 on CGHS for NPS retirees is a stub.
+
+kg:doppw-om-2023-12-06 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "DoPPW O.M. No. 04/07/2020-P&PW(D), 6 December 2023 (FMA to NPS retirees)" ;
+    iado:issueDate "2023-12-06"^^xsd:date ;
+    iado:issuedBy kg:DoPPW ;
+    iado:documentNumber "04/07/2020-P&PW(D)" ;
+    iado:documentTitle "Grant of Fixed Medical Allowance (FMA) to Pensioners/Family Pensioners covered under National Pension System-reg" ;
+    iado:cites kg:mohfw-om-2017-03-28 ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-icmr-366813dc4e ] ;
+    iado:hasPart kg:doppw-om-2023-12-06-para2 , kg:doppw-om-2023-12-06-para4 , kg:doppw-om-2023-12-06-para5 ,
+        kg:doppw-om-2023-12-06-para6 ;
+    iado:hasProvision kg:fma-p1 , kg:fma-p2 , kg:fma-p3 , kg:fma-p4 .
+
+kg:doppw-om-2023-12-06-para2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2" .
+kg:doppw-om-2023-12-06-para4 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "4" .
+kg:doppw-om-2023-12-06-para5 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "5" .
+kg:doppw-om-2023-12-06-para6 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "6" .
+
+kg:CGHS a iado:GovernmentScheme ; rdfs:label "Central Government Health Scheme (CGHS)" ; iado:administeredBy kg:MoHFW .
+kg:FMA a iado:MedicalBenefit ; rdfs:label "Fixed Medical Allowance (FMA)" .
+kg:CGHS-Facility a iado:MedicalBenefit ; rdfs:label "CGHS facility after retirement" ; iado:underScheme kg:CGHS .
+
+kg:NPSRetirees a iado:PensionerGroup ; rdfs:label "Central Government employees who retire under the National Pension System" ;
+    iado:membershipDefinedBy kg:GoI .
+kg:NPSInvalidAndFamily a iado:PensionerGroup ;
+    rdfs:label "NPS retirees on invalid or disability pension under the Old Pension Scheme, and families of NPS employees who die in service" ;
+    iado:membershipDefinedBy kg:GoI .
+kg:FMAHeadsOfOffice a iado:StaffGroup ; rdfs:label "Heads of Office, Pay and Accounts Officers, CPAO and the banks' CPPCs" ;
+    iado:membershipDefinedBy kg:GoI .
+
+kg:nps-retiree a iado:Condition ; iado:hasConditionType iado:ServiceStatus ; iado:conditionValue "retired under NPS" ;
+    iado:conditionText "such retired NPS employees, who otherwise fulfil the conditions for availing CGHS facility" .
+kg:outside-cghs-area a iado:Condition ; iado:hasConditionType iado:PlaceClass ; iado:conditionValue "outside CGHS area" ;
+    iado:conditionText "if they are residing outside CGHS area" .
+kg:no-cghs-opd a iado:Condition ; iado:hasConditionType iado:OtherCondition ;
+    iado:conditionText "do not avail OPD facility under CGHS after retirement" .
+
+kg:fma-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:ClarificationKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:doppw-om-2023-12-06-para2 ;
+    iado:applicableTo kg:NPSInvalidAndFamily ;
+    iado:regulates kg:FMA ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "FMA is also admissible to retired National Pension System (NPS) employees who are granted pension under Old Pension Scheme on account of invalidation/disability and to the family members of deceased NPS employees, who are granted family pension as per the Old Pension Scheme on death of NPS employee during service." ; iado:evidenceIn kg:src-icmr-366813dc4e ] .
+
+kg:fma-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:doppw-om-2023-12-06-para4 ;
+    iado:applicableTo kg:NPSRetirees ;
+    iado:regulates kg:FMA ;
+    iado:hasCondition kg:nps-retiree , kg:outside-cghs-area , kg:no-cghs-opd ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "It has now been decided that such retired NPS employees, who otherwise fulfil the conditions for availing CGHS facility as mentioned in para 3 above, shall be eligible for grant of FMA on the same rates as in the case of pensioners drawing pension under Old Pension Scheme, if they are residing outside CGHS area and do not avail OPD facility under CGHS after retirement." ; iado:evidenceIn kg:src-icmr-366813dc4e ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "These orders will take effect from the date of issue of order." ; iado:evidenceIn kg:src-icmr-366813dc4e ] .
+
+kg:fma-p3 a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:doppw-om-2023-12-06-para5 ;
+    iado:applicableTo kg:NPSRetirees , kg:FMAHeadsOfOffice ;
+    iado:actionText "submit FMA Form N-1, Form-2, Format N-1 and FMA Form N-2 in triplicate to the Head of Office, who forwards the case to the PAO for an FMA payment authority" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the following procedure is laid down for sanction of FMA to the NPS retirees:" ; iado:evidenceIn kg:src-icmr-366813dc4e ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "The retiring Government servant shall submit the following forms/documents in triplicate to the Head of Office (HOO):" ; iado:evidenceIn kg:src-icmr-366813dc4e ] .
+
+kg:fma-p4 a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:doppw-om-2023-12-06-para5 ;
+    iado:applicableTo kg:NPSRetirees ;
+    iado:actionText "submit a life certificate to the bank every November" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The person drawing FMA shall submit life certificate (Digital or physical) every year in November in the concerned bank for continuing the FMA." ; iado:evidenceIn kg:src-icmr-366813dc4e ] .
+
+# ---------- the MoHFW O.M. on CGHS for NPS retirees, known from this one (stub)
+
+kg:mohfw-om-2017-03-28 a iado:AdministrativeDocument ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "MoHFW O.M. No S.11011/10/2012-CGHS(P)/EHS, 28 March 2017 (CGHS for NPS retirees)" ;
+    iado:issueDate "2017-03-28"^^xsd:date ;
+    iado:issuedBy kg:MoHFW ;
+    iado:documentNumber "S.11011/10/2012-CGHS(P)/EHS" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision kg:cghs-nps-2017 .
+kg:cghs-nps-2017 a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo kg:NPSRetirees ;
+    iado:regulates kg:CGHS-Facility ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Ministry of Health and Family Welfare issued orders vide O.M. No S.11011/10/2012-CGHS(P)/EHS dated 28th March, 2017 extending the CGHS facility to Government servants who retire under NPS, if they fulfil the following conditions:" ; iado:evidenceIn kg:src-icmr-366813dc4e ] .
+
+kg:src-icmr-366813dc4e a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/icmr/icmr-366813dc4e.pdf" ;
+    iado:sourceURL "https://www.icmr.gov.in/icmrobject/uploads/Circular/1782816444_fma_nps_06122023x72ed.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "366813dc4e8d8a499fd657cdb6584473c25a14daad5f5add7c7da6002a0bb49f"^^xsd:hexBinary ] .

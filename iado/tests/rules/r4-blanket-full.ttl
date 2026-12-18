@@ -1,0 +1,31 @@
+# R4 + R4b: the earlier notice has only fee rules, so the blanket clause supersedes the whole notice.
+# expect: ASK { t:n iado:supersedes t:m }
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:m a iado:AdministrativeDocument ;
+    iado:issueDate "2023-01-10"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:fee1,
+        t:fee2 ;
+    iado:issuedBy t:B .
+
+t:n a iado:AdministrativeDocument ;
+    iado:issueDate "2024-01-10"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:b ;
+    iado:issuedBy t:B .
+
+t:b a iado:Provision ;
+    iado:topicClass iado:Fee ;
+    iado:supersedesAllEarlierOn iado:Charge .
+
+t:fee1 a iado:Provision ;
+    iado:topicClass iado:Fee .
+
+t:fee2 a iado:Provision ;
+    iado:topicClass iado:Penalty .
+

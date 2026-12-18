@@ -1,0 +1,27 @@
+# R8: every rule of the notice ended by its own term, none replaced: the notice has lapsed.
+# expect: ASK { t:m iado:hasStatus iado:Lapsed }
+# expect: ASK { t:live iado:hasStatus iado:InForce }
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:live a iado:AdministrativeDocument ;
+    iado:issueDate "2020-01-01"^^xsd:date ;
+    a iado:Circular ;
+    iado:hasProvision t:r2 .
+
+t:m a iado:AdministrativeDocument ;
+    iado:issueDate "2020-01-01"^^xsd:date ;
+    a iado:Circular ;
+    iado:hasProvision t:r .
+
+t:r a iado:Provision ;
+    iado:effectiveUntil "2021-01-01"^^xsd:date .
+
+t:r2 a iado:Provision ;
+    iado:effectiveUntil "2099-01-01"^^xsd:date .
+
+# The curator states that every provision is entered, so R8 may conclude that nothing applies any more.
+t:m iado:allProvisionsRecorded true .

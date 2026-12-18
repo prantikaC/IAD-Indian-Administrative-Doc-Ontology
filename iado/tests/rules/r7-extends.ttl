@@ -1,0 +1,40 @@
+# R7: an extension moves the stated end date of a fixed-term rule. Extensions chain: ext2 extends ext, which
+# extends term, so term and ext both run to ext2's end, and the first notice is still in force in 2099.
+# expect: ASK { t:term iado:effectiveUntil "2099-12-31"^^xsd:date }
+# expect: ASK { t:ext iado:effectiveUntil "2099-12-31"^^xsd:date }
+# expect-not: ASK { t:term iado:effectiveUntil "2025-12-31"^^xsd:date }
+# expect-not: ASK { t:term iado:effectiveUntil ?u . FILTER (?u != "2099-12-31"^^xsd:date) }
+# expect: ASK { t:m iado:hasStatus iado:InForce }
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:m a iado:AdministrativeDocument ;
+    iado:issueDate "2024-01-01"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:term .
+
+t:n a iado:AdministrativeDocument ;
+    iado:issueDate "2025-11-01"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:ext .
+
+t:ext a iado:Provision ;
+    iado:effectiveUntil "2026-12-31"^^xsd:date ;
+    iado:extends t:term ;
+    iado:hasProvisionKind iado:ChangeKind .
+
+t:term a iado:Provision ;
+    iado:effectiveUntil "2025-12-31"^^xsd:date .
+
+t:o a iado:AdministrativeDocument ;
+    iado:issueDate "2026-11-01"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:ext2 .
+
+t:ext2 a iado:Provision ;
+    iado:effectiveUntil "2099-12-31"^^xsd:date ;
+    iado:extends t:ext ;
+    iado:hasProvisionKind iado:ChangeKind .

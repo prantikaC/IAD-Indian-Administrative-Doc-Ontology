@@ -1,0 +1,141 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix ex:   <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Changes to the words of an earlier notice: IRDAI circular IRDALIFE/CIR/MISC/060/03/2020 of 6 March 2020
+# (irdai-6acf0e413c, dev split, question sample) changes the Master Circular on Point of Sales Products and
+# Persons - Life Insurance of 2 December 2019 (a stub with the parts that are changed). Clauses 26 and 16
+# are substituted as wholes (iado:Substitute with the new words only), a signature in Annexure V is
+# substituted word for word (old and new words), and a benefit named in Annexure II (b) is "to be read as"
+# new words, which is a substitution as well. The circular also states obligations of life insurers
+# (modality must): the monthly review, and the clause 16.2 duties on IT systems and certification. R9 derives iado:amends for each changed part. The circular is signed by the post of
+# Member (Life); the signatory is named (iado:signatory).
+
+ex:LifeInsurers a iado:InstitutionGroup ;
+    rdfs:label "Life insurers" ;
+    iado:membershipDefinedBy ex:IRDAI .
+ex:IRDAI-MemberLife a org:Post ;
+    rdfs:label "Member (Life), IRDAI" ;
+    org:postIn ex:IRDAI .
+ex:KGanesh a prov:Person ;
+    rdfs:label "K. Ganesh" ;
+    iado:holdsPost ex:IRDAI-MemberLife .
+
+# ---------- the Master Circular of 2019 (stub) and its changed parts
+
+ex:irdai-mc-pos-life-2019-12-02 a iado:AdministrativeDocument ;
+    a iado:Circular ;
+    rdfs:label "IRDAI Master Circular on Point of Sales Products and Persons - Life Insurance, 2 December 2019" ;
+    iado:issueDate "2019-12-02"^^xsd:date ;
+    iado:issuedBy ex:IRDAI ;
+    iado:documentNumber "IRDAI/LIFE/CIR/MISC/215/12/2019" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasPart ex:irdai-mc-cl16 , ex:irdai-mc-cl26 , ex:irdai-mc-cl27 , ex:irdai-mc-ann2b , ex:irdai-mc-ann5 .
+ex:irdai-mc-cl16 a iado:DocumentPart ; iado:hasPartKind iado:Clause ; iado:partNumber "16" .
+ex:irdai-mc-cl26 a iado:DocumentPart ; iado:hasPartKind iado:Clause ; iado:partNumber "26" .
+ex:irdai-mc-cl27 a iado:DocumentPart ; iado:hasPartKind iado:Clause ; iado:partNumber "27" .
+ex:irdai-mc-ann2b a iado:DocumentPart ; iado:hasPartKind iado:Annexure ; iado:partNumber "II (b)" .
+ex:irdai-mc-ann5 a iado:DocumentPart ; iado:hasPartKind iado:Annexure ; iado:partNumber "V" .
+
+# ---------- the circular of 2020
+
+ex:irdai-cir-2020-03-06 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:Insurance ;
+    a iado:Circular ;
+    rdfs:label "IRDAI circular IRDALIFE/CIR/MISC/060/03/2020, 6 March 2020" ;
+    iado:issueDate "2020-03-06"^^xsd:date ;
+    iado:issuedBy ex:IRDAI ;
+    iado:documentNumber "IRDALIFE/CIR/MISC/060/03/2020" ;
+    iado:documentTitle "Clarifications/Modifications to the Master Circular on Point of Sales Products and Persons – Life Insurance dated 2nd December, 2019" ;
+    iado:signedBy ex:IRDAI-MemberLife ;
+    iado:signatory ex:KGanesh ;
+    iado:cites ex:irdai-mc-pos-life-2019-12-02 ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-irdai-6acf0e413c ] ;
+    iado:hasProvision ex:irdai060-cl26 , ex:irdai060-cl16 , ex:irdai060-ann2b , ex:irdai060-ann5 , ex:irdai060-review .
+
+ex:irdai060-cl26 a iado:Provision ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:applicableTo ex:LifeInsurers ;
+    iado:hasTextAmendment ex:irdai060-cl26-amend ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Clause 26 of the Master Circular is substituted by the following:" ; iado:evidenceIn ex:src-irdai-6acf0e413c ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "the following clarifications/modifications are issued by exercising the powers vested under Clause 27 of the Master Circular with immediate effect." ; iado:evidenceIn ex:src-irdai-6acf0e413c ] .
+ex:irdai060-cl26-amend a iado:TextAmendment ;
+    iado:hasAmendmentOperation iado:Substitute ;
+    iado:amendsTextOf ex:irdai-mc-cl26 ;
+    iado:newText "In cases of other than Single Premium mode, where premium paying term (PPT) is different from the policy term (PT) – (i) PPT shall not be less than five years. (ii) The PPT being different from policy term shall be clearly communicated to the prospect at the Point of Sale and in KFD." .
+
+ex:irdai060-cl16 a iado:Provision ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:applicableTo ex:LifeInsurers ;
+    iado:hasTextAmendment ex:irdai060-cl16-amend ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Clause 16 of the Master Circular is substituted by the following:" ; iado:evidenceIn ex:src-irdai-6acf0e413c ] .
+ex:irdai060-cl16-amend a iado:TextAmendment ;
+    iado:hasAmendmentOperation iado:Substitute ;
+    iado:amendsTextOf ex:irdai-mc-cl16 ;
+    iado:newText "16.1 The existing Non-POS products which meet the parameters of the allowed categories of POS Life Insurance products may be filed, subject to the boundary conditions as applicable to POS Life products, under existing provisions of \"minor modification\", enclosing KFD. (16.2 to 16.4 follow.)" .
+
+ex:irdai060-ann2b a iado:Provision ;
+    rdfs:comment "'to be read as' changes the wording, so it is a substitution (a text amendment), not a clarification." ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:applicableTo ex:LifeInsurers ;
+    iado:hasTextAmendment ex:irdai060-ann2b-amend ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The Maturity Benefit mentioned in Annexure II (b) of the Master Circular (under Non-Liked, Non-Participating Endowment Product) to be read as \"Guaranteed Maturity Benefit in absolute amount\"." ; iado:evidenceIn ex:src-irdai-6acf0e413c ] .
+
+ex:irdai060-ann5 a iado:Provision ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:applicableTo ex:LifeInsurers ;
+    iado:hasTextAmendment ex:irdai060-ann5-amend ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In Annexure-V of the Master Circular, signature of Chief Compliance Officer is substituted for that of AA and CEO." ; iado:evidenceIn ex:src-irdai-6acf0e413c ] .
+ex:irdai060-ann5-amend a iado:TextAmendment ;
+    iado:hasAmendmentOperation iado:Substitute ;
+    iado:amendsTextOf ex:irdai-mc-ann5 ;
+    iado:oldText "AA and CEO" ;
+    iado:newText "Chief Compliance Officer" .
+
+ex:irdai060-review a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:applicableTo ex:LifeInsurers ;
+    iado:actionText "review every month the complaints of unfair business practices and mis-selling for business done through point-of-sales persons, and start corrective action" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Monthly review of complaints of Unfair Business Practices and mis-selling for business completed through this Channel must be done and corrective action initiated." ; iado:evidenceIn ex:src-irdai-6acf0e413c ] .
+
+ex:src-irdai-6acf0e413c a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/irdai/irdai-6acf0e413c.pdf" ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "6acf0e413c848d17d6440bcdc86138d784298e64cd9c2b284c7e2467cc34a187"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/irdai/irdai-6acf0e413c.txt" .
+
+# From the v19 review: who must act
+ex:irdai060-review iado:actionAssignedTo ex:LifeInsurers .
+
+# Clause 16.2 as substituted by this circular: three duties of the insurers (v20, CQ11b)
+ex:irdai-cir-2020-03-06 iado:hasProvision ex:irdai060-it-controls , ex:irdai060-it-capture , ex:irdai060-certificate .
+ex:irdai060-it-controls a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ; iado:hasModality iado:Mandatory ;
+    iado:applicableTo ex:LifeInsurers ; iado:actionAssignedTo ex:LifeInsurers ;
+    iado:actionText "ensure adequate IT systems and internal controls so that point-of-sales persons sell only within the allowed POS Life product parameters" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The Insurers shall ensure adequate IT systems and internal controls so that POSP-LI sell policies only upto the allowed POS Life product parameters." ; iado:evidenceIn ex:src-irdai-6acf0e413c ] .
+ex:irdai060-it-capture a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ; iado:hasModality iado:Mandatory ;
+    iado:applicableTo ex:LifeInsurers ; iado:actionAssignedTo ex:LifeInsurers ;
+    iado:actionText "make the IT systems also capture POS Life policies sold through regular non-POS channels" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "IT systems shall also capture the POS Life policies sold through regular non-POS channels." ; iado:evidenceIn ex:src-irdai-6acf0e413c ] .
+ex:irdai060-certificate a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ; iado:hasModality iado:Mandatory ;
+    iado:applicableTo ex:LifeInsurers ; iado:actionAssignedTo ex:LifeInsurers ;
+    iado:actionText "submit a certificate, signed by the CEO and the Appointed Actuary, that the IT systems and internal controls comply with the guidelines" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Insurers shall submit a certificate stating that their existing IT systems and internal controls are in compliance to these Guidelines, signed by CEO and Appointed Actuary both in the case of minor modifications and File and Use application in case of new products where POSP-LI is also part of distribution channel." ; iado:evidenceIn ex:src-irdai-6acf0e413c ] .
+ex:irdai060-ann2b-amend a iado:TextAmendment ;
+    iado:hasAmendmentOperation iado:Substitute ;
+    iado:amendsTextOf ex:irdai-mc-ann2b ;
+    iado:oldText "Maturity Benefit" ;
+    iado:newText "Guaranteed Maturity Benefit in absolute amount" .

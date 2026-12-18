@@ -1,0 +1,22 @@
+# R9: a provision that changes the words of an instrument part amends it; one that changes the words of a
+# provision modifies that provision and does not end it (R7).
+# expect: ASK { t:p1 iado:amends t:app-entry }
+# expect: ASK { t:p2 iado:modifies t:old }
+# expect-not: ASK { t:old iado:effectiveUntil ?u }
+# expect-not: ASK { t:old iado:endedOn ?u }
+# expect-not: ASK { t:p1 iado:modifies ?x }
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:instr a iado:Policy .
+t:app-entry a iado:LegalInstrumentPart ; iado:partOfInstrument t:instr ; iado:hasPartKind iado:Entry ; iado:partNumber "13" .
+t:n0 a iado:AdministrativeDocument ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:old .
+t:old a iado:Provision ; iado:actionText "file returns within six months" .
+t:n1 a iado:AdministrativeDocument ; iado:issueDate "2025-03-27"^^xsd:date ; iado:hasProvision t:p1 , t:p2 .
+t:p1 a iado:Provision ; iado:hasTextAmendment t:a1 .
+t:a1 a iado:TextAmendment ; iado:hasAmendmentOperation iado:Omit ; iado:amendsTextOf t:app-entry ; iado:oldText "Walnut in any form" .
+t:p2 a iado:Provision ; iado:hasTextAmendment t:a2 .
+t:a2 a iado:TextAmendment ; iado:hasAmendmentOperation iado:Substitute ; iado:amendsTextOf t:old ; iado:oldText "six months" ; iado:newText "twelve months" .

@@ -1,0 +1,16 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ17 How did item I for group G change over time, with the date each value took effect and the date it was notified?
+# Test: I = DA rate, G = Central Government employees; ordered by valid time, then knowledge time; stubs included and flagged
+
+SELECT ?document ?value ?from ?known ?stub WHERE {
+  ?r iado:applicableTo ex:CentralGovtEmployees ; iado:regulates ex:DArate ; iado:hasValue/iado:amount ?value ; iado:provisionOf ?document .
+  OPTIONAL { ?r iado:effectiveFrom ?from } OPTIONAL { ?document iado:issueDate ?known }
+  BIND(EXISTS { ?document iado:knownOnlyByCitation true } || EXISTS { ?r iado:knownOnlyByCitation true } AS ?stub)
+} ORDER BY ?from ?known

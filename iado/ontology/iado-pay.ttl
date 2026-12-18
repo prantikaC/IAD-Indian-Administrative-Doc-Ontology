@@ -1,0 +1,117 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://w3id.org/iado/pay> a owl:Ontology ;
+    owl:imports <https://w3id.org/iado/core> ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/pay> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO pay, allowances and pension"@en ;
+    dct:description "Pay, allowances, pension, leave and other benefits of employees and pensioners."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-15" .
+
+iado:Pay a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "pay"@en ;
+    skos:definition "The salary of a post or pay level, as fixed by a pay commission."@en .
+
+iado:Allowance a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "allowance"@en ;
+    skos:definition "A sum paid in addition to pay for a stated purpose."@en .
+
+iado:DearnessAllowance a owl:Class ; rdfs:subClassOf iado:Allowance ;
+    rdfs:label "dearness allowance"@en ;
+    skos:definition "An allowance that offsets inflation, set as a percentage of basic pay."@en .
+
+iado:HouseRentAllowance a owl:Class ; rdfs:subClassOf iado:Allowance ;
+    rdfs:label "house rent allowance"@en ;
+    skos:definition "An allowance towards rent, set as a percentage of basic pay by class of city."@en .
+
+iado:TransportAllowance a owl:Class ; rdfs:subClassOf iado:Allowance ;
+    rdfs:label "transport allowance"@en ;
+    skos:definition "An allowance for daily travel between home and office."@en .
+
+iado:TravellingAllowance a owl:Class ; rdfs:subClassOf iado:Allowance ;
+    rdfs:label "travelling allowance"@en ;
+    skos:definition "Fare and related costs of a journey on duty (TA), including the class of travel."@en .
+
+iado:DailyAllowance a owl:Class ; rdfs:subClassOf iado:Allowance ;
+    rdfs:label "daily allowance"@en ;
+    skos:definition "A daily sum for food and stay during a journey on duty (the DA of TA/DA)."@en .
+
+iado:ChildrenEducationAllowance a owl:Class ; rdfs:subClassOf iado:Allowance ;
+    rdfs:label "children education allowance"@en ;
+    skos:definition "An allowance towards the school fees of an employee's children."@en .
+
+iado:LeaveTravelConcession a owl:Class ; rdfs:subClassOf iado:Allowance ;
+    rdfs:label "leave travel concession"@en ;
+    skos:definition "Travel paid for an employee and family once in a block of years (LTC)."@en .
+
+iado:Pension a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "pension"@en ;
+    skos:definition "A monthly sum paid to a retired employee or to the family."@en .
+
+iado:DearnessRelief a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "dearness relief"@en ;
+    skos:definition "Relief paid to pensioners to offset inflation, set as a percentage of basic pension."@en .
+
+iado:Gratuity a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "gratuity"@en ;
+    skos:definition "A lump sum paid on retirement or death."@en .
+
+iado:Leave a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "leave"@en ;
+    skos:definition "Days of absence allowed with or without pay, such as earned leave or child care leave."@en .
+
+iado:MedicalBenefit a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "medical benefit"@en ;
+    skos:definition "Medical treatment or its reimbursement, such as under CGHS."@en .
+
+iado:GroupInsurance a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "group insurance"@en ;
+    skos:definition "Insurance cover that employees receive as a benefit of service under a government scheme (iado:underScheme), such as CGEGIS. An insurance product sold on the market is iado:InsuranceProduct."@en .
+
+iado:Honorarium a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "honorarium"@en ;
+    skos:definition "A one-time payment for work outside regular duties, such as examining or setting papers."@en .
+
+# Hindi labels
+iado:Allowance rdfs:label "भत्ता"@hi .
+iado:ChildrenEducationAllowance rdfs:label "बाल शिक्षा भत्ता"@hi .
+iado:DailyAllowance rdfs:label "दैनिक भत्ता"@hi .
+iado:DearnessAllowance rdfs:label "महंगाई भत्ता"@hi .
+iado:DearnessRelief rdfs:label "महंगाई राहत"@hi .
+iado:Gratuity rdfs:label "उपदान"@hi .
+iado:GroupInsurance rdfs:label "समूह बीमा"@hi .
+iado:Honorarium rdfs:label "मानदेय"@hi .
+iado:HouseRentAllowance rdfs:label "मकान किराया भत्ता"@hi .
+iado:Leave rdfs:label "छुट्टी"@hi .
+iado:LeaveTravelConcession rdfs:label "छुट्टी यात्रा रियायत"@hi .
+iado:Pay rdfs:label "वेतन"@hi .
+iado:Pension rdfs:label "पेंशन"@hi .
+iado:TransportAllowance rdfs:label "परिवहन भत्ता"@hi .
+iado:TravellingAllowance rdfs:label "यात्रा भत्ता"@hi .
+
+# Term status (written by scripts/term_evidence.py from the use of each term; do not edit by hand)
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+iado:Allowance vs:term_status "stable" .
+iado:ChildrenEducationAllowance vs:term_status "unstable" .
+iado:DailyAllowance vs:term_status "testing" .
+iado:DearnessAllowance vs:term_status "stable" .
+iado:DearnessRelief vs:term_status "stable" .
+iado:Gratuity vs:term_status "unstable" .
+iado:GroupInsurance vs:term_status "unstable" .
+iado:Honorarium vs:term_status "unstable" .
+iado:HouseRentAllowance vs:term_status "testing" .
+iado:Leave vs:term_status "testing" .
+iado:LeaveTravelConcession vs:term_status "unstable" .
+iado:MedicalBenefit vs:term_status "unstable" .
+iado:Pay vs:term_status "stable" .
+iado:Pension vs:term_status "testing" .
+iado:TransportAllowance vs:term_status "unstable" .
+iado:TravellingAllowance vs:term_status "testing" .

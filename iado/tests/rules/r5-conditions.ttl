@@ -1,0 +1,106 @@
+# R5: HRA by city class. The 2024 X-city rate replaces the 2017 X-city rate, not the Y-city one.
+# expect: ASK { t:x27 iado:implicitlyReplaces t:x24 }
+# expect: ASK { t:y18 iado:implicitlyReplaces t:y16 }
+# expect-not: ASK { t:x27 iado:implicitlyReplaces t:y16 }
+# expect-not: ASK { t:y18 iado:implicitlyReplaces t:x24 }
+# expect-not: ASK { t:fixed iado:implicitlyReplaces ?any }
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:m17 a iado:AdministrativeDocument ;
+    iado:issueDate "2017-07-07"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:x24,
+        t:y16 .
+
+t:m24 a iado:AdministrativeDocument ;
+    iado:issueDate "2024-07-07"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:fixed,
+        t:x27,
+        t:y18 .
+
+t:fixed a iado:Provision ;
+    iado:applicableTo t:G ;
+    iado:hasCondition t:fixed-c ;
+    iado:effectiveFrom "2024-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:regulates t:HRA ;
+    iado:hasValue t:fixed-v .
+
+t:fixed-c a iado:Condition ;
+    iado:conditionText "X-class city" .
+
+t:fixed-v a iado:Value ;
+    iado:amount 5400 ;
+    iado:hasUnit unit:INR .
+
+t:x24 a iado:Provision ;
+    iado:applicableTo t:G ;
+    iado:hasCondition t:x24-c ;
+    iado:effectiveFrom "2017-07-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:regulates t:HRA ;
+    iado:hasValue t:x24-v .
+
+t:x24-c a iado:Condition ;
+    iado:conditionText "X-class city" .
+
+t:x24-v a iado:Value ;
+    iado:amount 24 ;
+    iado:hasUnit unit:PERCENT .
+
+t:x27 a iado:Provision ;
+    iado:applicableTo t:G ;
+    iado:hasCondition t:x27-c ;
+    iado:effectiveFrom "2024-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:regulates t:HRA ;
+    iado:hasValue t:x27-v .
+
+t:x27-c a iado:Condition ;
+    iado:conditionText "X-class city" .
+
+t:x27-v a iado:Value ;
+    iado:amount 27 ;
+    iado:hasUnit unit:PERCENT .
+
+t:y16 a iado:Provision ;
+    iado:applicableTo t:G ;
+    iado:hasCondition t:y16-c ;
+    iado:effectiveFrom "2017-07-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:regulates t:HRA ;
+    iado:hasValue t:y16-v .
+
+t:y16-c a iado:Condition ;
+    iado:conditionText "Y-class city" .
+
+t:y16-v a iado:Value ;
+    iado:amount 16 ;
+    iado:hasUnit unit:PERCENT .
+
+t:y18 a iado:Provision ;
+    iado:applicableTo t:G ;
+    iado:hasCondition t:y18-c ;
+    iado:effectiveFrom "2024-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:regulates t:HRA ;
+    iado:hasValue t:y18-v .
+
+t:y18-c a iado:Condition ;
+    iado:conditionText "Y-class city" .
+
+t:y18-v a iado:Value ;
+    iado:amount 18 ;
+    iado:hasUnit unit:PERCENT .
+
+
+<https://w3id.org/iado/test/m17> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/m24> iado:issuedBy <urn:audit:issuer> .
+

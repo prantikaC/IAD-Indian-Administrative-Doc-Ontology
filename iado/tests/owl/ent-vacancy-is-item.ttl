@@ -1,0 +1,8 @@
+# expect: entailed
+# premise: ontology+examples
+# The post AIIMS advertises is a vacancy, and so an item whose terms later notices may change.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix ex: <https://w3id.org/iado/example/> .
+
+ex:aiims-plio-vacancy a iado:RegulatedItem .

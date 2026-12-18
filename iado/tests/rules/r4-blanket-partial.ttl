@@ -1,0 +1,34 @@
+# R4: a blanket clause on fees replaces the earlier fee rule, but the earlier notice also has a leave rule,
+# so it is revised, not superseded.
+# expect: ASK { t:b iado:replaces t:fee }
+# expect-not: ASK { t:n iado:supersedes t:m }
+# expect-not: ASK { t:b iado:replaces t:leave }
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:m a iado:AdministrativeDocument ;
+    iado:issueDate "2023-01-10"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:fee,
+        t:leave ;
+    iado:issuedBy t:B .
+
+t:n a iado:AdministrativeDocument ;
+    iado:issueDate "2024-01-10"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision t:b ;
+    iado:issuedBy t:B .
+
+t:b a iado:Provision ;
+    iado:topicClass iado:Fee ;
+    iado:supersedesAllEarlierOn iado:Fee .
+
+t:fee a iado:Provision ;
+    iado:topicClass iado:Fee .
+
+t:leave a iado:Provision ;
+    iado:topicClass iado:Leave .
+

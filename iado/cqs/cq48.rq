@@ -1,0 +1,12 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+
+# CQ48 Which courses or degrees does document N specify, and for which institutions?
+# Test: N = UGC notification of 17.02.1969 specifying degrees under Section 22 of the UGC Act
+
+SELECT ?item ?institution WHERE {
+  VALUES ?document { ex:ugc-notif-1969-02-17 }
+  ?document iado:hasProvision ?p .
+  ?p iado:regulates ?item ; iado:applicableTo ?institution .
+  { ?item a iado:Degree } UNION { ?item a iado:Course }
+}

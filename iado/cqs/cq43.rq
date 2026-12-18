@@ -1,0 +1,13 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+
+# CQ43 How many committees were dissolved or re-constituted before their term ended?
+# Test: all committees; a later provision withdraws or replaces the constituting provision and starts before the end date it printed
+
+SELECT (COUNT(DISTINCT ?committee) AS ?early) WHERE {
+  ?r iado:constitutes ?committee ; iado:effectiveUntil ?until .
+  ?x iado:withdraws|iado:replaces ?r ; iado:effectiveFrom ?ended .
+  FILTER (?ended < ?until)
+}

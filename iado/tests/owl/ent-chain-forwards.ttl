@@ -1,0 +1,9 @@
+# expect: entailed
+# premise: ontology+examples
+# hasProvision o adopts o provisionOf -> forwards: the UGC circular adopts the DoE rate.
+
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+
+ex:ugc-circ-2021-11-01 iado:forwards ex:doe-om-2021-10-25 .
+

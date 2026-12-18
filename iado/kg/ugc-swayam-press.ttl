@@ -1,0 +1,75 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# UGC Press Release of 28 June 2022 (ugc-68be09aa3d, dev split): SWAYAM courses for the July 2022 semester. It
+# restates that the UGC SWAYAM Regulations, 2021 let institutions offer up to 40 per cent of the courses of a
+# programme in a semester through SWAYAM, says where the course list is published, and asks universities and
+# colleges to adopt SWAYAM courses for credit transfer.
+
+kg:ugc-pr-2022-06-28 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EducationAndResearch ;
+    a iado:PressRelease ;
+    rdfs:label "UGC Press Release, 28 June 2022 (SWAYAM courses for July 2022 semester)" ;
+    iado:issueDate "2022-06-28"^^xsd:date ;
+    iado:issuedBy kg:UGC ;
+    iado:documentTitle "SWAYAM Courses for July 2022 Semester" ;
+    iado:signedBy kg:UGC-Secretary ;
+    iado:signatory kg:RajnishJain ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-ugc-68be09aa3d ] ;
+    iado:hasProvision kg:swayam-p1 , kg:swayam-p2 , kg:swayam-p3 .
+
+kg:UGC-Secretary a org:Post ; rdfs:label "Secretary, UGC" ; org:postIn kg:UGC .
+kg:RajnishJain a prov:Person ; rdfs:label "Prof. Rajnish Jain" ; iado:holdsPost kg:UGC-Secretary .
+
+kg:SWAYAMReg2021 a iado:Regulation ;
+    rdfs:label "University Grants Commission (Credit Framework for Online Learning Courses through SWAYAM) Regulations, 2021" .
+kg:SWAYAM a iado:GovernmentScheme ; rdfs:label "SWAYAM platform of Massive Open Online Courses" ; iado:administeredBy kg:MoE .
+kg:SWAYAM-Courses-Jul2022 a iado:OnlineCourse ; rdfs:label "SWAYAM courses offered for the July 2022 semester" ;
+    iado:offeredBy kg:UGC ; iado:underScheme kg:SWAYAM .
+kg:Semester-Jul2022 a iado:Semester ; rdfs:label "July 2022 semester of SWAYAM courses" ; iado:organisedBy kg:UGC ;
+    iado:openTo kg:SWAYAM-Learners .
+kg:SWAYAM-Learners a iado:StudentGroup ;
+    rdfs:label "Students and other learners on SWAYAM (working professionals, lifelong learners, senior citizens, homemakers)" ;
+    iado:membershipDefinedBy kg:SWAYAM .
+kg:HEIs a iado:InstitutionGroup ; rdfs:label "Universities, colleges and other higher education institutions" ;
+    iado:membershipDefinedBy kg:UGC .
+kg:per-semester-programme a iado:Condition ; iado:hasConditionType iado:OtherCondition ;
+    iado:conditionText "of the total courses being offered in a particular programme in a semester" .
+
+kg:swayam-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:ClarificationKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo kg:HEIs ;
+    iado:regulates kg:SWAYAM-Courses-Jul2022 ;
+    iado:clarifies kg:SWAYAMReg2021 ;
+    iado:hasValue kg:swayam-p1-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Regulations, 2021, facilitates Higher Education Institutions to allow upto 40% (forty per cent.) of the total courses being offered in a particular programme in a semester through the online learning courses offered through SWAYAM Platform." ; iado:evidenceIn kg:src-ugc-68be09aa3d ] .
+kg:swayam-p1-v a iado:Value ; iado:amount 40 ; iado:hasUnit unit:PERCENT ; iado:hasCondition kg:per-semester-programme .
+
+kg:swayam-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:applicableTo kg:SWAYAM-Learners ;
+    iado:announces kg:Semester-Jul2022 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The list of courses to be offered for July 2022 Semester is available at www.ugc.ac.in and the SWAYAM Portal" ; iado:evidenceIn kg:src-ugc-68be09aa3d ] .
+
+kg:swayam-p3 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Requested ;
+    iado:applicableTo kg:HEIs ;
+    iado:regulates kg:SWAYAM-Courses-Jul2022 ;
+    iado:actionText "adopt SWAYAM courses for credit transfer and encourage students to enrol" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "UGC is requesting Universities & Colleges to come forward in large numbers to adopt the SWAYAM courses for credit transfer, and encourage more and more students to enroll in these courses." ; iado:evidenceIn kg:src-ugc-68be09aa3d ] .
+
+kg:src-ugc-68be09aa3d a iado:SourceCopy ;
+    iado:language "en" , "hi" ;
+    spdx:fileName "pdf/ugc/ugc-68be09aa3d.pdf" ;
+    iado:sourceURL "https://www.ugc.gov.in/pdfnews/0663433_Press-SWAYAM.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "68be09aa3d3ce73e8d51730373a28b8bf49f17ac4f8cf959eb0f560043c4a2c8"^^xsd:hexBinary ] .

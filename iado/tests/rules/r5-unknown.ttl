@@ -1,0 +1,54 @@
+# R5 and conditions. A value under a condition the data does not give (UnknownCondition) takes no part in R5,
+# either way. A condition of type NoRestriction differs from an omitted condition. Several conditions are compared as a
+# set, whatever their order and whether they sit on the value or its provision.
+# expect-not: ASK { t:unk-v iado:revisesValue ?any }
+# expect-not: ASK { ?any iado:revisesValue t:unk-v }
+# expect: ASK { t:after-v iado:revisesValue t:old-v }
+# expect-not: ASK { t:plain-v iado:revisesValue t:all-cities-v }
+# expect: ASK { t:two-new-v iado:revisesValue t:two-old-v }
+# expect-not: ASK { t:two-new-v iado:revisesValue t:one-old-v }
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:cunk a iado:Condition ; iado:hasConditionType iado:UnknownCondition ; iado:conditionText "subject to conditions in Annex II (not in the data)" .
+t:call a iado:Condition ; iado:hasConditionType iado:NoRestriction ; iado:conditionText "all cities irrespective of class" .
+t:cx a iado:Condition ; iado:hasConditionType iado:PlaceClass ; iado:conditionValue "X" .
+t:cda a iado:Condition ; iado:hasConditionType iado:AmountThreshold ; iado:conditionValue "DA > 50 %" .
+t:cda2 a iado:Condition ; iado:hasConditionType iado:AmountThreshold ; iado:conditionValue "da > 50 %" .
+
+t:n1 a iado:AdministrativeDocument ; iado:issueDate "2010-01-01"^^xsd:date ; iado:hasProvision t:old-p , t:all-cities-p , t:two-old-p , t:one-old-p .
+t:n2 a iado:AdministrativeDocument ; iado:issueDate "2015-01-01"^^xsd:date ; iado:hasProvision t:unk-p , t:plain-p , t:two-new-p .
+t:n3 a iado:AdministrativeDocument ; iado:issueDate "2018-01-01"^^xsd:date ; iado:hasProvision t:after-p .
+
+# unknown condition, between two plain rates
+t:old-p a iado:Provision ; iado:regulates t:cea ; iado:applicableTo t:staff ; iado:hasValue t:old-v .
+t:old-v a iado:Value ; iado:amount 2250 ; iado:hasUnit unit:INR .
+t:unk-p a iado:Provision ; iado:regulates t:cea ; iado:applicableTo t:staff ; iado:hasCondition t:cunk ; iado:hasValue t:unk-v .
+t:unk-v a iado:Value ; iado:amount 2500 ; iado:hasUnit unit:INR .
+t:after-p a iado:Provision ; iado:regulates t:cea ; iado:applicableTo t:staff ; iado:hasValue t:after-v .
+t:after-v a iado:Value ; iado:amount 2812 ; iado:hasUnit unit:INR .
+
+# no restriction against no condition
+t:all-cities-p a iado:Provision ; iado:regulates t:tpt ; iado:applicableTo t:staff ; iado:hasValue t:all-cities-v .
+t:all-cities-v a iado:Value ; iado:amount 900 ; iado:hasUnit unit:INR ; iado:hasCondition t:call .
+t:plain-p a iado:Provision ; iado:regulates t:tpt ; iado:applicableTo t:staff ; iado:hasValue t:plain-v .
+t:plain-v a iado:Value ; iado:amount 1350 ; iado:hasUnit unit:INR .
+
+# two conditions, split differently between value and provision, words in another case
+t:two-old-p a iado:Provision ; iado:regulates t:hra ; iado:applicableTo t:staff ; iado:hasCondition t:cda ; iado:hasValue t:two-old-v .
+t:two-old-v a iado:Value ; iado:amount 27 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+t:one-old-p a iado:Provision ; iado:regulates t:hra ; iado:applicableTo t:staff ; iado:hasValue t:one-old-v .
+t:one-old-v a iado:Value ; iado:amount 24 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+t:two-new-p a iado:Provision ; iado:regulates t:hra ; iado:applicableTo t:staff ; iado:hasValue t:two-new-v .
+t:two-new-v a iado:Value ; iado:amount 30 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cda2 , t:cx .
+
+<https://w3id.org/iado/test/n1> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/n2> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/n3> iado:issuedBy <urn:audit:issuer> .
+

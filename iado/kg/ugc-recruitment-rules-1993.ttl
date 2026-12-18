@@ -1,0 +1,107 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Notification of 26 November 1993 of the Department of Education, Ministry of Human Resource Development
+# (ugc-73f75d3c65, dev split): the University Grants Commission (Recruitment) (Amendment) Rules, 1993, made by the
+# Central Government under section 25 of the UGC Act, 1956. Rule 2 substitutes the entries of the schedule of the
+# UGC (Recruitment) Rules, 1983 for eleven posts. The new entries are a long table; only the age limits and modes
+# of recruitment for two posts are recorded here (Education Officer and Lower Division Clerk), as age and mode
+# conditions. The rules come into force on publication in the Official Gazette, whose date the scan does not show,
+# so the effective date falls back to the date of the notification.
+
+kg:moe-ntf-1993-11-26 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:ServiceAndCareers , iado:LegalAndRegulatory ;
+    a iado:Notification ;
+    rdfs:label "MHRD (Department of Education) Notification, 26 November 1993 (UGC (Recruitment) (Amendment) Rules, 1993)" ;
+    iado:issueDate "1993-11-26"^^xsd:date ;
+    iado:issuedBy kg:DoEdu-1993 ;
+    iado:documentNumber "F.No. 4-12/II/914" ;
+    iado:documentTitle "University Grants Commission (Recruitment) (Amendment) Rules, 1993" ;
+    iado:issuedUnder kg:UGCAct-s25 ;
+    iado:signedBy kg:DoEdu-AddlSecy ;
+    iado:signatory kg:YNChaturvedi ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-ugc-73f75d3c65 ] ;
+    iado:hasPart kg:moe-ntf-1993-11-26-r1 , kg:moe-ntf-1993-11-26-r2 , kg:moe-ntf-1993-11-26-sched ;
+    iado:hasProvision kg:ugcrr93-p1 , kg:ugcrr93-p2 , kg:ugcrr93-p3 , kg:ugcrr93-p4 .
+
+kg:moe-ntf-1993-11-26-r1 a iado:DocumentPart ; iado:hasPartKind iado:Section ; iado:partNumber "1" .
+kg:moe-ntf-1993-11-26-r2 a iado:DocumentPart ; iado:hasPartKind iado:Section ; iado:partNumber "2" .
+kg:moe-ntf-1993-11-26-sched a iado:DocumentPart ; iado:hasPartKind iado:Schedule ;
+    rdfs:label "Substituted entries of the schedule" .
+
+kg:DoEdu-AddlSecy a org:Post ; rdfs:label "Additional Secretary, Department of Education, MHRD" ; org:postIn kg:DoEdu-1993 .
+kg:YNChaturvedi a prov:Person ; rdfs:label "Y.N. Chaturvedi" ; iado:holdsPost kg:DoEdu-AddlSecy .
+
+kg:UGCAct a iado:Act ; rdfs:label "University Grants Commission Act, 1956 (3 of 1956)" .
+kg:UGCAct-s25 a iado:LegalInstrumentPart ; iado:partOfInstrument kg:UGCAct ; iado:hasPartKind iado:Section ;
+    iado:partNumber "25" .
+kg:UGCRR1983 a iado:StatutoryRules ; rdfs:label "University Grants Commission (Recruitment) Rules, 1983" .
+kg:UGCRR1983-schedule a iado:LegalInstrumentPart ; iado:partOfInstrument kg:UGCRR1983 ; iado:hasPartKind iado:Schedule ;
+    rdfs:label "Schedule to the UGC (Recruitment) Rules, 1983" .
+
+kg:UGC-DirectRecruits a iado:TargetGroup ; rdfs:label "Candidates for direct recruitment to posts in the UGC office" ;
+    iado:membershipDefinedBy kg:UGC .
+kg:UGC-Staff a iado:StaffGroup ; rdfs:label "Employees of the UGC office" ; iado:membershipDefinedBy kg:UGC .
+
+kg:ugcrr93-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:moe-ntf-1993-11-26-r1 ;
+    iado:applicableTo kg:UGC-Staff ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "(2) They shall come into force from the date of their publication in the Official Gazette." ; iado:evidenceIn kg:src-ugc-73f75d3c65 ] .
+
+kg:ugcrr93-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:moe-ntf-1993-11-26-r2 ;
+    iado:applicableTo kg:UGC-Staff ;
+    iado:hasTextAmendment kg:ugcrr93-ta ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the Central Government hereby makes the following rules further to amend the University Grants Commission (Recruitment) Rules, 1983" ; iado:evidenceIn kg:src-ugc-73f75d3c65 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "2. In the schedule to the University Grants Commission (Recruitment) Rules, 1983, for serial numbers 3,4,6,7,13,14,21,23,28, and 33" ; iado:evidenceIn kg:src-ugc-73f75d3c65 ] .
+kg:ugcrr93-ta a iado:TextAmendment ;
+    iado:hasAmendmentOperation iado:Substitute ;
+    iado:amendsTextOf kg:UGCRR1983-schedule ;
+    iado:oldText "serial numbers 3,4,6,7,13,14,21,23,28, and 33 and entries relating thereto" ;
+    iado:newText "the entries for the posts of Additional Secretary to Lower Division Clerk set out in the notification" .
+
+kg:ugcrr93-direct a iado:Condition ; iado:hasConditionType iado:ModeCondition ; iado:conditionValue "direct recruitment" ;
+    iado:conditionText "Age limit for Direct Recruitment" .
+kg:ugcrr93-eo-age a iado:Condition ; iado:hasConditionType iado:AgeCondition ; iado:conditionValue "40" ;
+    iado:conditionText "40 yrs. (Relaxible by 5 years employees of Central & State Govt, Univ. and autonomous bodies)" .
+kg:ugcrr93-ldc-age a iado:Condition ; iado:hasConditionType iado:AgeCondition ; iado:conditionValue "25" ;
+    iado:conditionText "25 years on the Ist of Jan. of the year in which the applications are invited/ nomination are invited from the employment Exchange (Relaxable for employees of Central & State Govt. Univs. & other autonomous bodies upto 35 years)" .
+
+kg:ugcrr93-p3 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:moe-ntf-1993-11-26-sched ;
+    iado:applicableTo kg:UGC-DirectRecruits ;
+    iado:hasCondition kg:ugcrr93-direct , kg:ugcrr93-eo-age ;
+    iado:actionText "fill the post of Education Officer by direct recruitment, with an upper age limit of 40 years" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "6. Education Officer Gr. A" ; iado:evidenceIn kg:src-ugc-73f75d3c65 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "40 yrs. (Relaxible by 5 years employees of Central & State Govt, Univ. and autonomous bodies)" ; iado:evidenceIn kg:src-ugc-73f75d3c65 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "2 years Direct recruit" ; iado:evidenceIn kg:src-ugc-73f75d3c65 ] .
+
+kg:ugcrr93-p4 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:moe-ntf-1993-11-26-sched ;
+    iado:applicableTo kg:UGC-DirectRecruits ;
+    iado:hasCondition kg:ugcrr93-direct , kg:ugcrr93-ldc-age ;
+    iado:actionText "fill 90 per cent of the posts of Lower Division Clerk by direct recruitment, with an upper age limit of 25 years" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "12. Lower Division Clerk" ; iado:evidenceIn kg:src-ugc-73f75d3c65 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "25 years on the Ist of Jan. of the year in which the applications are invited/ nomination are invited from the employment Exchange (Relaxable for employees of Central & State Govt. Univs. & other autonomous bodies upto 35 years)" ; iado:evidenceIn kg:src-ugc-73f75d3c65 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "i) By direct recruitment: 90%" ; iado:evidenceIn kg:src-ugc-73f75d3c65 ] .
+
+kg:src-ugc-73f75d3c65 a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/ugc/ugc-73f75d3c65.pdf" ;
+    iado:sourceURL "https://www.ugc.gov.in/pdfnews/2153142_UGC-Recruitment-Amendment-Rules-1993.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "73f75d3c651e47f95c8e89b2366a5843e5d1b01185cd1d5b8543efde1aef682b"^^xsd:hexBinary ] .

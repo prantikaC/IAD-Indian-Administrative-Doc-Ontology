@@ -1,0 +1,11 @@
+# expect: inconsistent
+# hasProvision has range Provision, and a document cannot be a provision (a circular stated as a provision of
+# another document). applicableTo has no range in IADO, so it cannot clash.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+
+t:m iado:hasProvision t:n .
+
+t:n a iado:AdministrativeDocument ;
+    a iado:Circular .

@@ -1,0 +1,10 @@
+# expect: inconsistent
+# amount is functional, so a rule sets one amount.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:r iado:amount 5.0,
+        6.0 .
+

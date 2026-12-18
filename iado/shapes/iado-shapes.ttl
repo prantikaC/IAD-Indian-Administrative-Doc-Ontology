@@ -1,0 +1,452 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix iado:  <https://w3id.org/iado#> .
+@prefix iadsh: <https://w3id.org/iado/shapes#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+# IADO data check S1-S21. Run on the data AFTER rules/iado-rules.ru and rules/iado-status.ru, together with
+# the ontology modules (for rdfs:subClassOf), WITHOUT RDFS or OWL inference: with inference, the range of a
+# property types its values, so a check of the class of a value (sh:class) could never fail.
+# This is a check on data quality for evaluation, not part of the ontology, and never fed back to a model.
+# Stubs (iado:knownOnlyByCitation true) are exempt from the completeness constraints of S1 and S2, and their start dates
+# are upper bounds (R1), so S3 skips them. Placeholder provisions of stubs that state nothing need no quote.
+# 2026-12-16: administrative documents, evidence spans and source documents, document forms as classes,
+# subject domains and document characteristics, open ranges of the part and amendment properties (S16).
+
+<https://w3id.org/iado/shapes> a owl:Ontology ;
+    rdfs:label "IADO data check (SHACL)" ;
+    sh:declare [ sh:prefix "iado" ; sh:namespace "https://w3id.org/iado#"^^xsd:anyURI ] ,
+               [ sh:prefix "dct" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
+               [ sh:prefix "org" ; sh:namespace "http://www.w3.org/ns/org#"^^xsd:anyURI ] ,
+               [ sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,
+               [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+               [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .
+
+# ---------- S1 documents
+iadsh:DocumentShape a sh:NodeShape ;
+    rdfs:label "S1 document completeness" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT ?this WHERE { ?this a/rdfs:subClassOf* iado:AdministrativeDocument . FILTER NOT EXISTS { ?this iado:knownOnlyByCitation true } }""" ] ;
+    sh:property [ sh:path iado:issueDate ; sh:maxCount 1 ; sh:datatype xsd:date ;
+                  sh:message "S1: at most one issue date, of type xsd:date." ] ;
+    sh:property [ sh:path iado:issueDate ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "S1: issue date absent. Verify the source without inventing a date." ] ;
+    sh:property [ sh:path iado:issuedBy ; sh:minCount 1 ;
+                  sh:message "S1: a document needs an issuing authority." ] ;
+    sh:property [ sh:path iado:hasProvision ; sh:minCount 1 ;
+                  sh:message "S1: a document needs at least one provision." ] ;
+    sh:property [ sh:path iado:documentNumber ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "S1: no document number printed or recorded." ] .
+
+# ---------- S2 provisions: one document, one start date, a group, evidence
+iadsh:RuleShape a sh:NodeShape ;
+    rdfs:label "S2 provision completeness" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT ?this WHERE { ?this a iado:Provision . FILTER NOT EXISTS { ?this iado:knownOnlyByCitation true }
+                     FILTER NOT EXISTS { ?this iado:provisionOf/iado:knownOnlyByCitation true } }""" ] ;
+    sh:property [ sh:path iado:provisionOf ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "S2: a provision belongs to exactly one document." ] ;
+    sh:property [ sh:path iado:effectiveFrom ; sh:maxCount 1 ;
+                  sh:message "S2: at most one effectiveFrom." ] ;
+    sh:property [ sh:path iado:effectiveUntil ; sh:maxCount 1 ;
+                  sh:message "S2: at most one effectiveUntil." ] .
+
+# A provision gets its start date from its document (R1). A provision of an undated document is left to S1, so one
+# missing date is reported once, not once per rule.
+iadsh:RuleStartShape a sh:NodeShape ;
+    rdfs:label "S2 provision start date" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT ?this WHERE { ?this a iado:Provision ; iado:provisionOf ?n . ?n iado:issueDate ?d .
+                     FILTER NOT EXISTS { ?this iado:knownOnlyByCitation true } FILTER NOT EXISTS { ?n iado:knownOnlyByCitation true } }""" ] ;
+    sh:property [ sh:path iado:effectiveFrom ; sh:minCount 1 ;
+                  sh:message "S2: after the rules a provision of a dated document has an effectiveFrom." ] .
+
+# Only provisions that set an amount or ask for an action need a group; entry into force, supersession
+# clauses and announcements rightly have none.
+iadsh:RuleGroupShape a sh:NodeShape ;
+    rdfs:label "S2 provision group" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT DISTINCT ?this WHERE { ?this a iado:Provision .
+                     { ?this iado:regulates ?x } UNION { ?this iado:hasValue ?x } UNION { ?this iado:actionText ?x }
+                     FILTER NOT EXISTS { ?this iado:provisionOf/iado:knownOnlyByCitation true } }""" ] ;
+    sh:property [ sh:path [ sh:alternativePath ( iado:applicableTo iado:hasTargetGroup iado:actionAssignedTo ) ] ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "S2: provision that sets an amount or asks for an action, without a group it applies to." ] .
+
+iadsh:EvidenceShape a sh:NodeShape ;
+    rdfs:label "S2 every provision has evidence" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT ?this WHERE { ?this a iado:Provision .
+                     FILTER NOT EXISTS { ?this iado:provisionOf/iado:knownOnlyByCitation true .
+                        FILTER NOT EXISTS { ?this iado:regulates|iado:hasValue|iado:actionText ?x } } }""" ] ;
+    sh:property [ sh:path iado:hasEvidence ; sh:minCount 1 ; sh:class iado:EvidenceSpan ;
+                  sh:message "S2: every provision needs an evidence span with the verbatim words of its source." ] .
+
+# Every evidence span holds the words and the copy they come from.
+iadsh:EvidenceSpanShape a sh:NodeShape ;
+    rdfs:label "S2 evidence span complete" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT DISTINCT ?this WHERE { { ?this a iado:EvidenceSpan } UNION { ?x iado:hasEvidence ?this } }""" ] ;
+    sh:class iado:EvidenceSpan ;
+    sh:property [ sh:path iado:quotedText ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "S2: an evidence span needs exactly one quoted text." ] ;
+    sh:property [ sh:path iado:evidenceIn ; sh:minCount 1 ; sh:maxCount 1 ; sh:class iado:SourceCopy ;
+                  sh:message "S2: an evidence span needs the one source copy it was taken from." ] ;
+    sh:message "S2: the object of iado:hasEvidence must be an iado:EvidenceSpan." .
+
+# ---------- S3 dates in order
+iadsh:IntervalShape a sh:NodeShape ;
+    rdfs:label "S3 dates in order" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT ?this WHERE { { ?this a iado:Provision FILTER NOT EXISTS { ?this iado:provisionOf/iado:knownOnlyByCitation true } }
+                     UNION { ?this a/rdfs:subClassOf* iado:Event } }""" ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S3: end date {?u} is before start date {?e}." ;
+        sh:select """SELECT $this ?e ?u WHERE {
+            { $this iado:effectiveFrom ?e ; iado:effectiveUntil ?u } UNION { $this iado:effectiveFrom ?e ; iado:endedOn ?u }
+            UNION { $this iado:startDate ?e ; iado:endDate ?u }
+            FILTER (?u < ?e) }""" ] .
+
+iadsh:RetroShape a sh:NodeShape ;
+    rdfs:label "S3 (info) retrospective provision" ;
+    sh:targetClass iado:Provision ;
+    sh:severity sh:Info ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S3 (info): retrospective; effective {?e}, notified {?k}." ;
+        sh:select """SELECT $this ?e ?k WHERE { $this iado:effectiveFrom ?e ; iado:provisionOf/iado:issueDate ?k . FILTER (?e < ?k) }""" ] .
+
+# ---------- S4 values: well formed and attached
+iadsh:ValueShape a sh:NodeShape ;
+    rdfs:label "S4 value well formed" ;
+    sh:targetClass iado:Value ;
+    sh:property [ sh:path iado:amount ; sh:minInclusive 0 ; sh:message "S4: an amount cannot be negative." ] ;
+    sh:property [ sh:path [ sh:inversePath iado:hasValue ] ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "S4: a value belongs to exactly one provision." ] ;
+    sh:or ( [ sh:path iado:amount ; sh:minCount 1 ] [ sh:path iado:textValue ; sh:minCount 1 ] ) ;
+    sh:message "S4: a value needs an amount or a text value." .
+iadsh:AmountShape a sh:NodeShape ;
+    rdfs:label "S4 amount has one unit and an item" ;
+    sh:targetSubjectsOf iado:amount ;
+    sh:property [ sh:path iado:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "S4: an amount needs exactly one unit." ] ;
+    sh:property [ sh:path ( [ sh:inversePath iado:hasValue ] iado:regulates ) ; sh:minCount 1 ;
+                  sh:message "S4: an amount needs the item its provision sets." ] .
+# A percentage is written one way only, so that values compare (rule R5) and sum: 30 with unit:PERCENT, never
+# 0.30 with unit:UNITLESS or unit:FRACTION.
+iadsh:PercentShape a sh:NodeShape ;
+    rdfs:label "S4 a percentage of something is in per cent" ;
+    sh:targetSubjectsOf iado:percentOf ;
+    sh:property [ sh:path iado:hasUnit ; sh:hasValue unit:PERCENT ;
+                  sh:message "S4: a value that is a percentage of something needs unit:PERCENT (write 30, not 0.30)." ] .
+iadsh:PercentFractionShape a sh:NodeShape ;
+    rdfs:label "S4 per cent written as a fraction" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT ?this WHERE { ?this iado:hasUnit <http://qudt.org/vocab/unit/PERCENT> ; iado:amount ?a . FILTER (?a > 0 && ?a < 1) }""" ] ;
+    sh:severity sh:Warning ;
+    sh:message "S4: an amount below 1 per cent; check that a fraction (0.30) was not written for a percentage (30)." ;
+    sh:property [ sh:path iado:amount ; sh:minInclusive 1 ] .
+
+# ---------- S5 a document that supersedes another replaces all of its provisions
+iadsh:SupersessionShape a sh:NodeShape ;
+    rdfs:label "S5 supersession agrees with the provisions" ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf iado:supersedes ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S5: the document supersedes a document that keeps a provision no provision of this document replaces." ;
+        sh:select """SELECT $this ?j WHERE {
+            $this iado:supersedes ?j . ?j iado:hasProvision ?p .
+            FILTER NOT EXISTS { $this iado:hasProvision ?n . ?n iado:replaces|iado:implicitlyReplaces ?p } }""" ] .
+
+# ---------- S6 groups, contacts, source documents and copies
+iadsh:GroupShape a sh:NodeShape ;
+    rdfs:label "S6 group defined by a body or scheme" ;
+    sh:targetClass iado:TargetGroup ;
+    sh:property [ sh:path iado:membershipDefinedBy ; sh:minCount 1 ; sh:severity sh:Info ;
+                  sh:message "S6 (info): group not tied to the body or scheme that defines it (iado:membershipDefinedBy)." ] .
+
+iadsh:ContactShape a sh:NodeShape ;
+    rdfs:label "S6 contact reachable" ;
+    sh:targetClass iado:ContactPoint ;
+    sh:or ( [ sh:path iado:email ; sh:minCount 1 ] [ sh:path iado:telephone ; sh:minCount 1 ] [ sh:path iado:address ; sh:minCount 1 ] ) ;
+    sh:message "S6: a contact needs an e-mail address, a telephone number or an address." .
+
+iadsh:SourceCopyShape a sh:NodeShape ;
+    rdfs:label "S6 source copy belongs to a source document or holds evidence" ;
+    sh:targetClass iado:SourceCopy ;
+    sh:or ( [ sh:path [ sh:inversePath iado:hasSourceCopy ] ; sh:minCount 1 ] [ sh:path [ sh:inversePath iado:evidenceIn ] ; sh:minCount 1 ] ) ;
+    sh:message "S6: source copy that no source document has and that holds no evidence." .
+
+iadsh:SourceDocumentShape a sh:NodeShape ;
+    rdfs:label "S6 source document has a copy" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT DISTINCT ?this WHERE { { ?this a iado:SourceDocument } UNION { ?x iado:hasSourceDocument ?this } }""" ] ;
+    sh:class iado:SourceDocument ;
+    sh:property [ sh:path iado:hasSourceCopy ; sh:minCount 1 ; sh:class iado:SourceCopy ;
+                  sh:message "S6: a source document needs at least one source copy." ] ;
+    sh:message "S6: the object of iado:hasSourceDocument must be an iado:SourceDocument." .
+
+# ---------- S7 events and actions
+iadsh:EventShape a sh:NodeShape ;
+    rdfs:label "S7 event dates and the provision behind it" ;
+    sh:targetClass iado:Event ;
+    sh:property [ sh:path iado:startDate ; sh:maxCount 1 ; sh:message "S7: an event has at most one start date." ] ;
+    sh:property [ sh:path [ sh:alternativePath ( [ sh:inversePath iado:announces ] [ sh:inversePath iado:makes ] ) ] ; sh:minCount 1 ;
+                  sh:message "S7: event that no provision announces or makes." ] .
+
+iadsh:ActionShape a sh:NodeShape ;
+    rdfs:label "S7 one deadline per provision" ;
+    sh:targetSubjectsOf iado:actionText ;
+    sh:property [ sh:path iado:deadline ; sh:maxCount 1 ;
+                  sh:message "S7: a provision with an action has at most one deadline (split it into several provisions)." ] .
+
+# ---------- S8 careers, vacancies, committees
+iadsh:CareerChangeShape a sh:NodeShape ;
+    rdfs:label "S8 career change complete" ;
+    sh:targetClass iado:CareerChange ;
+    sh:property [ sh:path iado:concernsPerson ; sh:minCount 1 ; sh:maxCount 1 ; sh:class prov:Person ;
+                  sh:message "S8: a career change needs one person, typed prov:Person." ] ;
+    sh:property [ sh:path iado:concernsPost ; sh:minCount 1 ; sh:maxCount 1 ; sh:class org:Post ;
+                  sh:message "S8: a career change needs one post, typed org:Post." ] ;
+    sh:property [ sh:path [ sh:inversePath iado:makes ] ; sh:minCount 1 ;
+                  sh:message "S8: career change that no provision makes." ] .
+
+iadsh:VacancyShape a sh:NodeShape ;
+    rdfs:label "S8 vacancy names its post" ;
+    sh:targetClass iado:Vacancy ;
+    sh:property [ sh:path iado:vacantPost ; sh:minCount 1 ; sh:message "S8: a vacancy needs the post it is for." ] .
+
+# A document often only mentions a committee (a Departmental Promotion Committee, a Pay Commission), so a
+# committee that no provision sets up is a warning.
+iadsh:CommitteeShape a sh:NodeShape ;
+    rdfs:label "S8 committee set up by a provision" ;
+    sh:targetClass iado:Committee ;
+    sh:property [ sh:path [ sh:inversePath iado:constitutes ] ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "S8: committee that no provision constitutes (it may only be mentioned)." ] .
+
+# ---------- S9 changes in organisations
+iadsh:OrgChangeShape a sh:NodeShape ;
+    rdfs:label "S9 organisational change complete" ;
+    sh:targetClass org:ChangeEvent ;
+    sh:property [ sh:path iado:hasEvidence ; sh:minCount 1 ; sh:message "S9: every change in an organisation needs evidence." ] ;
+    sh:property [ sh:path org:originalOrganization ; sh:minCount 1 ; sh:message "S9: change without the original organisation." ] ;
+    sh:property [ sh:path org:resultingOrganization ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "S9: change without a resulting organisation." ] .
+
+# ---------- S10 addressees, copies and signers have a stated class within the range
+# The ranges are unions, or are inferred, so only the stated class shows a venue or a contact put here.
+iadsh:RecipientShape a sh:NodeShape ;
+    rdfs:label "S10 addressees, copies and signers" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT DISTINCT ?this WHERE { ?this iado:addressedTo|iado:copiedTo|iado:signedBy ?x }""" ] ;
+    sh:property [ sh:path iado:addressedTo ;
+                  sh:or ( [ sh:class org:Organization ] [ sh:class prov:Agent ] [ sh:class prov:Person ] [ sh:class org:Post ] [ sh:class iado:TargetGroup ] ) ;
+                  sh:message "S10: an addressee must be an agent (a body or a person), a post or a group." ] ;
+    sh:property [ sh:path iado:copiedTo ;
+                  sh:or ( [ sh:class org:Organization ] [ sh:class prov:Agent ] [ sh:class prov:Person ] [ sh:class org:Post ] [ sh:class iado:TargetGroup ] ) ;
+                  sh:message "S10: a copy must go to an agent (a body or a person), a post or a group." ] ;
+    sh:property [ sh:path iado:signedBy ; sh:class org:Post ;
+                  sh:message "S10: a document is signed by a post (the person goes in iado:signatory)." ] .
+
+# ---------- S11 the same provision twice in one document
+iadsh:DuplicateRuleShape a sh:NodeShape ;
+    rdfs:label "S11 provision given twice" ;
+    sh:targetClass iado:Provision ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S11: the same provision appears twice in one document (same quotation and same item or amount)." ;
+        sh:select """SELECT $this ?other WHERE {
+            $this iado:provisionOf ?n ; iado:hasEvidence/iado:quotedText ?q . ?other iado:provisionOf ?n ; iado:hasEvidence/iado:quotedText ?q2 .
+            FILTER (STR($this) < STR(?other))
+            FILTER (REPLACE(LCASE(STR(?q)), "[\\\\s.,;:'\\"()-]+", "") = REPLACE(LCASE(STR(?q2)), "[\\\\s.,;:'\\"()-]+", ""))
+            { $this iado:regulates ?x . ?other iado:regulates ?x } UNION { $this iado:hasValue/iado:amount ?a . ?other iado:hasValue/iado:amount ?a } }""" ] .
+
+# ---------- S12 a provision that states nothing: a leftover fragment with no group and no content. A provision with
+# only a group and a quotation ("fellowship will be disbursed only after verifying attendance") is fine.
+iadsh:EmptyRuleShape a sh:NodeShape ;
+    rdfs:label "S12 provision states nothing" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT ?this WHERE { ?this a iado:Provision . FILTER NOT EXISTS { ?this iado:provisionOf/iado:knownOnlyByCitation true } }""" ] ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S12: provision with no group and no content (a leftover fragment)." ;
+        sh:select """SELECT $this WHERE {
+            FILTER NOT EXISTS { $this iado:regulates|iado:hasValue|iado:hasTextAmendment|iado:clarifies|iado:amends|iado:announces|iado:makes|iado:constitutes
+                |iado:advertises|iado:publishes|iado:actionText|iado:deadline|iado:hasCondition|iado:exceptFor|iado:adopts
+                |iado:keepsApplicable|iado:supersedesAllEarlierOn|iado:applicableTo|iado:hasContact|iado:validity ?x }
+            FILTER NOT EXISTS { $this ?p ?y . ?p rdfs:subPropertyOf+ iado:changes } }""" ] .
+
+# ---------- S13 an entity nothing links to and that links to nothing
+iadsh:DanglingShape a sh:NodeShape ;
+    rdfs:label "S13 dangling entity" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT DISTINCT ?this WHERE { ?this a/rdfs:subClassOf* ?c .
+                     VALUES ?c { iado:TargetGroup iado:RegulatedItem iado:Event iado:CareerChange iado:Vacancy iado:Committee
+                                 iado:GovernmentScheme iado:LegalInstrument iado:ContactPoint prov:Person org:Post } }""" ] ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S13: entity that nothing links to and that links to nothing." ;
+        sh:select """SELECT $this WHERE {
+            FILTER NOT EXISTS { ?s ?p $this . FILTER (?p != rdf:type) }
+            FILTER NOT EXISTS { $this ?p ?o . FILTER (isIRI(?o) && ?p != rdf:type) } }""" ] .
+
+# ---------- S14 dates out of bounds
+iadsh:DateBoundsShape a sh:NodeShape ;
+    rdfs:label "S14 dates within bounds" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT DISTINCT ?this WHERE { ?this iado:issueDate|iado:effectiveFrom|iado:deadline ?d }""" ] ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S14: date {?d} is in the future, before 1947, or more than 25 years from the issue date." ;
+        sh:select """SELECT $this ?d WHERE {
+            { $this iado:issueDate ?d . FILTER (STR(?d) > SUBSTR(STR(NOW()), 1, 10) || STR(?d) < "1947-01-01") }
+            UNION
+            { $this iado:effectiveFrom|iado:deadline ?d ; iado:provisionOf/iado:issueDate ?k .
+              FILTER NOT EXISTS { $this iado:provisionOf/iado:knownOnlyByCitation true }
+              FILTER (ABS(YEAR(?d) - YEAR(?k)) > 25) } }""" ] .
+
+# ---------- S15 a blanket clause without supersession wording (the gate in scripts/build_kg_llm.py)
+iadsh:BlanketShape a sh:NodeShape ;
+    rdfs:label "S15 blanket clause has supersession wording" ;
+    sh:targetSubjectsOf iado:supersedesAllEarlierOn ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S15: blanket clause whose quotation has no supersession wording." ;
+        sh:select """SELECT $this WHERE {
+            FILTER NOT EXISTS { $this iado:hasEvidence/iado:quotedText ?q .
+                FILTER (REGEX(STR(?q), "supersed\\\\w*\\\\b[^.]{0,60}\\\\ball\\\\b|supersession of all|\\\\ball\\\\b[^.]{0,40}\\\\b(earlier|previous|existing|prior)\\\\b|stands? (modified|amended|withdrawn|cancelled|canceled|rescinded|revoked)", "i")) } }""" ] .
+
+# ---------- S16 text amendments: what is changed, how, and the words
+iadsh:TextAmendmentShape a sh:NodeShape ;
+    rdfs:label "S16 text amendment complete" ;
+    sh:targetClass iado:TextAmendment ;
+    sh:property [ sh:path iado:hasAmendmentOperation ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "S16: a text amendment needs one operation." ] ;
+    sh:property [ sh:path iado:amendsTextOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "S16: a text amendment needs one target." ] ;
+    sh:property [ sh:path [ sh:inversePath iado:hasTextAmendment ] ; sh:minCount 1 ; sh:message "S16: text amendment that no provision makes." ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S16: a substitution or an insertion needs the new words; an omission needs the old words or a whole part as target." ;
+        sh:select """SELECT $this WHERE { $this iado:hasAmendmentOperation ?op .
+            FILTER ((?op = iado:Substitute && NOT EXISTS { $this iado:newText ?n })
+                 || (?op = iado:Insert && NOT EXISTS { $this iado:newText ?n })
+                 || (?op = iado:Omit && NOT EXISTS { $this iado:oldText ?o } && NOT EXISTS { $this iado:amendsTextOf/a iado:LegalInstrumentPart }
+                     && NOT EXISTS { $this iado:amendsTextOf/a iado:DocumentPart })) }""" ] .
+
+# The core leaves the ranges of the amendment properties and the domain of the part properties open, so that it
+# does not depend on the optional module iado-legal; these shapes check them instead.
+iadsh:AmendmentTargetShape a sh:NodeShape ;
+    rdfs:label "S16 what can be amended or clarified" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT DISTINCT ?this WHERE { ?x iado:amendsTextOf|iado:amends|iado:clarifies ?this }""" ] ;
+    sh:or ( [ sh:class iado:Provision ] [ sh:class iado:DocumentPart ] [ sh:class iado:LegalInstrument ] [ sh:class iado:LegalInstrumentPart ] ) ;
+    sh:message "S16: what a provision amends or clarifies must be a provision, a document part, a legal instrument or a legal instrument part." .
+iadsh:PartShape a sh:NodeShape ;
+    rdfs:label "S16 parts" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT DISTINCT ?this WHERE { { ?this iado:hasPartKind|iado:partNumber|iado:withinPart ?x } UNION { ?y iado:withinPart ?this } }""" ] ;
+    sh:or ( [ sh:class iado:DocumentPart ] [ sh:class iado:LegalInstrumentPart ] ) ;
+    sh:message "S16: only a document part or a legal instrument part has a part kind, a part number or a containing part." .
+
+# ---------- S17 conditions: printed words always; a value only with its type
+iadsh:ConditionShape a sh:NodeShape ;
+    rdfs:label "S17 condition well formed" ;
+    sh:targetClass iado:Condition ;
+    sh:property [ sh:path iado:conditionText ; sh:minCount 1 ; sh:message "S17: a condition needs its printed words." ] ;
+    sh:property [ sh:path iado:conditionValue ; sh:maxCount 1 ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S17: a condition value needs a condition type." ;
+        sh:select """SELECT $this WHERE { $this iado:conditionValue ?v . FILTER NOT EXISTS { $this iado:hasConditionType ?t } }""" ] .
+
+# ---------- S18 a provision says what it does (warning: older or stub data may lack it)
+iadsh:ProvisionKindShape a sh:NodeShape ;
+    rdfs:label "S18 provision kind and modality" ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:select """SELECT ?this WHERE { ?this a iado:Provision . FILTER NOT EXISTS { ?this iado:provisionOf/iado:knownOnlyByCitation true } }""" ] ;
+    sh:property [ sh:path iado:hasProvisionKind ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "S18: provision without a kind." ] ;
+    sh:property [ sh:path iado:hasModality ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "S18: provision without a modality." ] ;
+    sh:property [ sh:path iado:hasModality ; sh:maxCount 1 ; sh:message "S18: a provision has at most one modality." ] .
+
+# ---------- S19 forms, characteristics and subject domains of a document. Forms are not disjoint, so a document
+# with two forms is reported for information only.
+iadsh:DocumentClassificationShape a sh:NodeShape ;
+    rdfs:label "S19 document classification" ;
+    sh:targetClass iado:AdministrativeDocument ;
+    sh:property [ sh:path iado:hasDocumentCharacteristic ; sh:class iado:DocumentCharacteristic ;
+                  sh:message "S19: a document characteristic must come from iado:DocumentCharacteristics (corrigendum, addendum)." ] ;
+    sh:property [ sh:path iado:hasSubjectDomain ; sh:class iado:SubjectDomain ;
+                  sh:message "S19: a subject domain must come from iado:SubjectDomainScheme." ] .
+iadsh:DocumentFormInfoShape a sh:NodeShape ;
+    rdfs:label "S19 (info) document with two forms" ;
+    sh:targetClass iado:AdministrativeDocument ;
+    sh:severity sh:Info ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S19 (info): the document has two forms, {?f1} and {?f2}; check the heading." ;
+        sh:select """SELECT $this ?f1 ?f2 WHERE { $this a ?f1 , ?f2 . ?f1 rdfs:subClassOf iado:AdministrativeDocument .
+            ?f2 rdfs:subClassOf iado:AdministrativeDocument . FILTER (STR(?f1) < STR(?f2)) }""" ] .
+
+# ---------- S20 values that conflict (derived by R5)
+iadsh:ConflictShape a sh:NodeShape ;
+    rdfs:label "S20 conflicting values" ;
+    sh:targetSubjectsOf iado:conflictsWith ;
+    sh:severity sh:Warning ;
+    sh:property [ sh:path iado:conflictsWith ; sh:maxCount 0 ;
+                  sh:message "S20: another value has the same scope and the same dates but a different amount or wording; check the extraction, or look for a corrigendum." ] .
+
+# ---------- S21 a property with a general name used on the wrong kind of thing (added 2026-12-16)
+# amount, startDate or email read as general, but each belongs on one class. Used elsewhere, a reasoner would
+# type the subject by the property's domain and the disjointness axioms would make the data inconsistent; these
+# shapes say what went wrong instead.
+iadsh:MisplacedValuePropertyShape a sh:NodeShape ;
+    rdfs:label "S21 amount or text value on something that is not a value" ;
+    sh:targetSubjectsOf iado:amount , iado:textValue , iado:hasUnit , iado:paidPer ;
+    sh:class iado:Value ;
+    sh:message "S21: amount, textValue, hasUnit and paidPer belong on a Value of a provision (iado:hasValue), not on the item, the provision or another thing." .
+iadsh:MisplacedEventPropertyShape a sh:NodeShape ;
+    rdfs:label "S21 event date or venue on something that is not an event" ;
+    sh:targetSubjectsOf iado:startDate , iado:endDate , iado:venue ;
+    sh:class iado:Event ;
+    sh:message "S21: startDate, endDate and venue belong on an Event. A provision has effectiveFrom and effectiveUntil; a document has issueDate, entryIntoForceDate and expiryDate." .
+iadsh:MisplacedContactPropertyShape a sh:NodeShape ;
+    rdfs:label "S21 contact detail on something that is not a contact point" ;
+    sh:targetSubjectsOf iado:email , iado:telephone , iado:address ;
+    sh:class iado:ContactPoint ;
+    sh:message "S21: email, telephone and address belong on a ContactPoint (iado:hasContact), which says whom it reaches (iado:contactFor)." .
+
+# ---------- S22 timed deadlines and assigned actors (from the v19 review)
+iadsh:TimedDeadline a sh:NodeShape ;
+    rdfs:label "S22 timed deadline" ;
+    sh:targetSubjectsOf iado:deadlineAt ;
+    sh:class iado:Provision ;
+    sh:property [ sh:path iado:deadlineAt ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S22: deadline and deadlineAt disagree on the local day." ;
+        sh:select """SELECT $this WHERE { $this iado:deadline ?d ; iado:deadlineAt ?t . FILTER (SUBSTR(STR(?d),1,10) != SUBSTR(STR(?t),1,10)) }""" ] .
+iadsh:ActionActor a sh:NodeShape ;
+    rdfs:label "S22 assigned actor" ;
+    sh:targetSubjectsOf iado:actionAssignedTo ; sh:class iado:Provision ;
+    sh:property [ sh:path iado:actionAssignedTo ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+# ---------- S23 reading instructions and exceptions do not point to themselves
+iadsh:ReferenceCheck a sh:NodeShape ;
+    rdfs:label "S23 reading direction or exception to itself" ;
+    sh:targetSubjectsOf iado:readWith, iado:exceptionTo ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S23: a reading direction or exception cannot target itself." ;
+        sh:select """SELECT $this WHERE { $this iado:readWith|iado:exceptionTo $this }""" ] .
+
+# ---------- S24 the previous rate an order quotes, against the predecessor R5 inferred
+iadsh:StatedPreviousShape a sh:NodeShape ;
+    rdfs:label "S24 stated previous amount differs from the inferred predecessor" ;
+    sh:targetSubjectsOf iado:statedPreviousAmount ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S24: the order gives {?p} as the previous amount, but the predecessor R5 inferred has {?a}; an order in between may be missing." ;
+        sh:select """SELECT $this ?p ?a WHERE { $this iado:statedPreviousAmount ?p ; iado:revisesValue ?old . ?old iado:amount ?a . FILTER (?a != ?p) }""" ] .
+iadsh:StatedPreviousNoPredecessorShape a sh:NodeShape ;
+    rdfs:label "S24 stated previous amount without an inferred predecessor" ;
+    sh:targetSubjectsOf iado:statedPreviousAmount ;
+    sh:severity sh:Info ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes <https://w3id.org/iado/shapes> ;
+        sh:message "S24 (info): the order gives {?p} as the previous amount, but R5 inferred no predecessor; the earlier order may be missing." ;
+        sh:select """SELECT $this ?p WHERE { $this iado:statedPreviousAmount ?p . FILTER NOT EXISTS { $this iado:revisesValue ?old } FILTER NOT EXISTS { ?r iado:hasValue $this ; iado:replaces|iado:corrects ?x } }""" ] .

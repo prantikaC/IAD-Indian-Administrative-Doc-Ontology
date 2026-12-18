@@ -1,0 +1,297 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# CSIR HRDG O.M. No. 6/Fellowship (ENH)/2023/EMR-I of 27 September 2023 (csir-684e512d7a, dev split, bilingual):
+# revised monthly rates of CSIR fellowships and associateships from 1 January 2023 (retrospective). Each row of
+# the table is one provision setting one fellowship, with one value for the first two years and one after two
+# years (conditions of another kind). Rows 9 to 11 are fellowships in projects funded by the Extra Mural Research
+# division. The JRF-GATE and Nehru fellowships are tenable in CSIR and its laboratories (a place condition).
+# The revision is subject to ratification by the Governing Body; the existing rates come from earlier orders
+# that this O.M. does not name. Prior amounts are kept in quotations only.
+
+kg:csir-om-2023-09-27 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EducationAndResearch , iado:CompensationAndPension ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "CSIR HRDG O.M. No. 6/Fellowship (ENH)/2023/EMR-I, 27 September 2023 (revised fellowship rates)" ;
+    iado:issueDate "2023-09-27"^^xsd:date ;
+    iado:issuedBy kg:CSIR-HRDG ;
+    iado:documentNumber "6/Fellowship (ENH)/2023/EMR-I" ;
+    iado:documentTitle "Enhancement of fellowships/associateships" ;
+    iado:approvedBy kg:CSIR-CompetentAuthority ;
+    iado:signedBy kg:CSIR-US-EMR-I ;
+    iado:signatory kg:YagneshRTrivedi ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-csir-684e512d7a ] ;
+    iado:hasPart kg:csir-om-2023-09-27-table ;
+    iado:hasProvision kg:fel-ratify , kg:fel-jrf-net , kg:fel-jrf-gate , kg:fel-spmf , kg:fel-srf-direct , kg:fel-ra1 , kg:fel-ra2 , kg:fel-ra3 , kg:fel-nehru-pdf , kg:fel-emr-jrf , kg:fel-emr-srf , kg:fel-emr-ra .
+
+kg:csir-om-2023-09-27-table a iado:DocumentPart ; iado:hasPartKind iado:Table ; iado:partNumber "1" ;
+    rdfs:label "Revised rates of fellowships/associateships effective from 01-01-2023" .
+
+kg:CSIR-CompetentAuthority a org:Post ; rdfs:label "Competent Authority, CSIR" ; org:postIn kg:CSIR .
+kg:CSIR-US-EMR-I a org:Post ; rdfs:label "Under Secretary, EMR-I, CSIR HRDG" ; org:postIn kg:CSIR-HRDG .
+kg:YagneshRTrivedi a prov:Person ; rdfs:label "Yagnesh R Trivedi" ; iado:holdsPost kg:CSIR-US-EMR-I .
+kg:CSIR-GoverningBody a iado:Committee ; rdfs:label "Governing Body of CSIR" ; org:subOrganizationOf kg:CSIR .
+kg:CSIR-Labs a iado:InstitutionGroup ; rdfs:label "National laboratories and institutes of CSIR" ; iado:membershipDefinedBy kg:CSIR .
+kg:CSIRResearchFellows a iado:ResearchScholarGroup ; rdfs:label "CSIR research fellows and research associates" ;
+    iado:membershipDefinedBy kg:CSIR .
+kg:EMRProjectFellows a iado:ResearchScholarGroup ;
+    rdfs:label "Research fellows and associates in projects funded by CSIR Extra Mural Research" ; iado:membershipDefinedBy kg:CSIR .
+
+kg:first-two-years a iado:Condition ; iado:hasConditionType iado:OtherCondition ; iado:conditionText "First two years" .
+kg:after-two-years a iado:Condition ; iado:hasConditionType iado:OtherCondition ; iado:conditionText "After 2 years" .
+kg:in-csir-labs a iado:Condition ; iado:hasConditionType iado:PlaceClass ; iado:conditionValue "CSIR and its laboratories" ;
+    iado:conditionText "tenable in CSIR and its laboratories" .
+
+kg:fel-ratify a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:topicClass iado:Fellowship ;
+    iado:applicableTo kg:CSIRResearchFellows , kg:EMRProjectFellows ;
+    iado:requiresRatificationBy kg:CSIR-GoverningBody ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The above revision of rates is subject to ratification by the Governing Body, CSIR." ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+
+kg:Fel-jrf-net a iado:Fellowship ; rdfs:label "Junior Research Fellowship (JRF-NET)" .
+kg:fel-jrf-net a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:CSIRResearchFellows ;
+    iado:regulates kg:Fel-jrf-net ;
+    iado:hasValue kg:fel-jrf-net-v1 , kg:fel-jrf-net-v2 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "JRF-NET | 31000 | 35000 | 37000 | 42000" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-jrf-net-v1 a iado:Value ; iado:amount 37000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+kg:fel-jrf-net-v2 a iado:Value ; iado:amount 42000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:after-two-years .
+
+kg:Fel-jrf-gate a iado:Fellowship ; rdfs:label "Junior Research Fellowship (JRF-GATE), tenable in CSIR and its laboratories" .
+kg:fel-jrf-gate a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:CSIRResearchFellows ;
+    iado:regulates kg:Fel-jrf-gate ;
+    iado:hasCondition kg:in-csir-labs ;
+    iado:hasValue kg:fel-jrf-gate-v1 , kg:fel-jrf-gate-v2 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "JRF-GATE (tenable in CSIR and its laboratories) | 31000 | 35000 | 37000 | 42000" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-jrf-gate-v1 a iado:Value ; iado:amount 37000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+kg:fel-jrf-gate-v2 a iado:Value ; iado:amount 42000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:after-two-years .
+
+kg:Fel-spmf a iado:Fellowship ; rdfs:label "Shyama Prasad Mukherjee Fellowship (SPMF)" .
+kg:fel-spmf a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:CSIRResearchFellows ;
+    iado:regulates kg:Fel-spmf ;
+    iado:hasValue kg:fel-spmf-v1 , kg:fel-spmf-v2 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Shyama Prasad Mukherjee fellowship (SPMF) | 36000 | 42000 | 43000 | 50000" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-spmf-v1 a iado:Value ; iado:amount 43000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+kg:fel-spmf-v2 a iado:Value ; iado:amount 50000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:after-two-years .
+
+kg:Fel-srf-direct a iado:Fellowship ; rdfs:label "Senior Research Fellowship (SRF-Direct)" .
+kg:fel-srf-direct a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:CSIRResearchFellows ;
+    iado:regulates kg:Fel-srf-direct ;
+    iado:hasValue kg:fel-srf-direct-v1 , kg:fel-srf-direct-v2 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "SRF-Direct | 35000 | 35000 | 42000 | 42000" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-srf-direct-v1 a iado:Value ; iado:amount 42000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+kg:fel-srf-direct-v2 a iado:Value ; iado:amount 42000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:after-two-years .
+
+kg:Fel-ra1 a iado:ResearchAssociateship ; rdfs:label "Research Associateship I" .
+kg:fel-ra1 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:CSIRResearchFellows ;
+    iado:regulates kg:Fel-ra1 ;
+    iado:hasValue kg:fel-ra1-v1 , kg:fel-ra1-v2 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Research Associate-I | 47000 | 47000 | 58000 | 58000" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-ra1-v1 a iado:Value ; iado:amount 58000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+kg:fel-ra1-v2 a iado:Value ; iado:amount 58000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:after-two-years .
+
+kg:Fel-ra2 a iado:ResearchAssociateship ; rdfs:label "Research Associateship II" .
+kg:fel-ra2 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:CSIRResearchFellows ;
+    iado:regulates kg:Fel-ra2 ;
+    iado:hasValue kg:fel-ra2-v1 , kg:fel-ra2-v2 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Research Associate - II | 49000 | 49000 | 61000 | 61000" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-ra2-v1 a iado:Value ; iado:amount 61000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+kg:fel-ra2-v2 a iado:Value ; iado:amount 61000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:after-two-years .
+
+kg:Fel-ra3 a iado:ResearchAssociateship ; rdfs:label "Research Associateship III" .
+kg:fel-ra3 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:CSIRResearchFellows ;
+    iado:regulates kg:Fel-ra3 ;
+    iado:hasValue kg:fel-ra3-v1 , kg:fel-ra3-v2 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Research Associate - III | 54000 | 54000 | 67000 | 67000" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-ra3-v1 a iado:Value ; iado:amount 67000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+kg:fel-ra3-v2 a iado:Value ; iado:amount 67000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:after-two-years .
+
+kg:Fel-nehru-pdf a iado:Fellowship ; rdfs:label "CSIR-Nehru Postdoctoral Research Fellowship, tenable in CSIR and its laboratories" .
+kg:fel-nehru-pdf a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:CSIRResearchFellows ;
+    iado:regulates kg:Fel-nehru-pdf ;
+    iado:hasCondition kg:in-csir-labs ;
+    iado:hasValue kg:fel-nehru-pdf-v1 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "CSIR-Nehru Postdoctoral research Fellowship (tenable in CSIR and its laboratories) | 65000 | ------- | 80000 | -------" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-nehru-pdf-v1 a iado:Value ; iado:amount 80000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+
+kg:Fel-emr-jrf a iado:Fellowship ; rdfs:label "Junior Research Fellowship in EMR-funded projects" .
+kg:fel-emr-jrf a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:EMRProjectFellows ;
+    iado:regulates kg:Fel-emr-jrf ;
+    iado:hasValue kg:fel-emr-jrf-v1 , kg:fel-emr-jrf-v2 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| 9. | JRF | 31000 | 35000 | 37000 | 42000" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-emr-jrf-v1 a iado:Value ; iado:amount 37000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+kg:fel-emr-jrf-v2 a iado:Value ; iado:amount 42000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:after-two-years .
+
+kg:Fel-emr-srf a iado:Fellowship ; rdfs:label "Senior Research Fellowship in EMR-funded projects" .
+kg:fel-emr-srf a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:EMRProjectFellows ;
+    iado:regulates kg:Fel-emr-srf ;
+    iado:hasValue kg:fel-emr-srf-v1 , kg:fel-emr-srf-v2 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| 10. | SRF | 35000 | 35000 | 42000 | 42000" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-emr-srf-v1 a iado:Value ; iado:amount 42000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+kg:fel-emr-srf-v2 a iado:Value ; iado:amount 42000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:after-two-years .
+
+kg:Fel-emr-ra a iado:ResearchAssociateship ; rdfs:label "Research Associateship in EMR-funded projects" .
+kg:fel-emr-ra a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:csir-om-2023-09-27-table ;
+    iado:applicableTo kg:EMRProjectFellows ;
+    iado:regulates kg:Fel-emr-ra ;
+    iado:hasValue kg:fel-emr-ra-v1 , kg:fel-emr-ra-v2 ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| 11. | RA | 47000 | 47000 | 58000 | 58000" ; iado:evidenceIn kg:src-csir-684e512d7a ] .
+kg:fel-emr-ra-v1 a iado:Value ; iado:amount 58000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:first-two-years .
+kg:fel-emr-ra-v2 a iado:Value ; iado:amount 58000 ; iado:hasUnit unit:CCY_INR ; iado:paidPer "month" ; iado:hasCondition kg:after-two-years .
+
+kg:src-csir-684e512d7a a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/csir/csir-684e512d7a.pdf" ;
+    iado:sourceURL "https://csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20230927174119137OM_Fellowship_Revision_27Sep2023.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "684e512d7ac6b8c41583964a0b7e164cf3eb2e7e210c8667c9d4eee221afe677"^^xsd:hexBinary ] .
+
+# Distribution list, English page 1. One part per printed entry.
+kg:csir-om-2023-09-27 iado:hasPart kg:dist1 .
+kg:dist1 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "1" ; iado:hasEvidence kg:span1 .
+kg:span1 a iado:EvidenceSpan ; iado:quotedText "1. The Registrars of all Universities/Directors of all National Labs/Institutes of CSIR" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient1_0 .
+kg:recipient1_0 a iado:TargetGroup ; rdfs:label "The Registrars of all Universities" ; iado:hasEvidence kg:span1 .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient1_1 .
+kg:recipient1_1 a iado:TargetGroup ; rdfs:label "Directors of all National Labs/Institutes of CSIR" ; iado:hasEvidence kg:span1 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist2 .
+kg:dist2 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "2" ; iado:hasEvidence kg:span2 .
+kg:span2 a iado:EvidenceSpan ; iado:quotedText "2. All concerned Universities/Institutes/Colleges" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient2_0 .
+kg:recipient2_0 a iado:TargetGroup ; rdfs:label "All concerned Universities/Institutes/Colleges" ; iado:hasEvidence kg:span2 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist3 .
+kg:dist3 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "3" ; iado:hasEvidence kg:span3 .
+kg:span3 a iado:EvidenceSpan ; iado:quotedText "3. All concerned Finance Officers of Universities/Institutes/Colleges" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient3_0 .
+kg:recipient3_0 a iado:TargetGroup ; rdfs:label "All concerned Finance Officers of Universities/Institutes/Colleges" ; iado:hasEvidence kg:span3 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist4 .
+kg:dist4 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "4" ; iado:hasEvidence kg:span4 .
+kg:span4 a iado:EvidenceSpan ; iado:quotedText "4. PS to the Secretary, DSIR" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient4_0 .
+kg:recipient4_0 a org:Post ; rdfs:label "PS to the Secretary, DSIR" ; iado:hasEvidence kg:span4 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist5 .
+kg:dist5 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "5" ; iado:hasEvidence kg:span5 .
+kg:span5 a iado:EvidenceSpan ; iado:quotedText "5. PS to the Secretary, DST" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient5_0 .
+kg:recipient5_0 a org:Post ; rdfs:label "PS to the Secretary, DST" ; iado:hasEvidence kg:span5 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist6 .
+kg:dist6 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "6" ; iado:hasEvidence kg:span6 .
+kg:span6 a iado:EvidenceSpan ; iado:quotedText "6. PS to the Secretary, DBT" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient6_0 .
+kg:recipient6_0 a org:Post ; rdfs:label "PS to the Secretary, DBT" ; iado:hasEvidence kg:span6 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist7 .
+kg:dist7 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "7" ; iado:hasEvidence kg:span7 .
+kg:span7 a iado:EvidenceSpan ; iado:quotedText "7. Sr. PPS/US to the DG, CSIR" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient7_0 .
+kg:recipient7_0 a iado:TargetGroup ; rdfs:label "Sr. PPS/US to the DG, CSIR" ; iado:hasEvidence kg:span7 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist8 .
+kg:dist8 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "8" ; iado:hasEvidence kg:span8 .
+kg:span8 a iado:EvidenceSpan ; iado:quotedText "8. PS to JS & FA, CSIR" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient8_0 .
+kg:recipient8_0 a org:Post ; rdfs:label "PS to JS & FA, CSIR" ; iado:hasEvidence kg:span8 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist9 .
+kg:dist9 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "9" ; iado:hasEvidence kg:span9 .
+kg:span9 a iado:EvidenceSpan ; iado:quotedText "9. PS to JS (Admn.), CSIR" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient9_0 .
+kg:recipient9_0 a org:Post ; rdfs:label "PS to JS (Admn.), CSIR" ; iado:hasEvidence kg:span9 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist10 .
+kg:dist10 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "10" ; iado:hasEvidence kg:span10 .
+kg:span10 a iado:EvidenceSpan ; iado:quotedText "10. Sr. COAs/COAs/Aos/Sr. COFAs/COFAs/FAOs of all CSIR Labs/Institutes" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient10_0 .
+kg:recipient10_0 a iado:TargetGroup ; rdfs:label "Sr. COAs/COAs/Aos/Sr. COFAs/COFAs/FAOs of all CSIR Labs/Institutes" ; iado:hasEvidence kg:span10 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist11 .
+kg:dist11 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "11" ; iado:hasEvidence kg:span11 .
+kg:span11 a iado:EvidenceSpan ; iado:quotedText "11. PS to Head, CSIR HRDG" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient11_0 .
+kg:recipient11_0 a org:Post ; rdfs:label "PS to Head, CSIR HRDG" ; iado:hasEvidence kg:span11 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist12 .
+kg:dist12 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "12" ; iado:hasEvidence kg:span12 .
+kg:span12 a iado:EvidenceSpan ; iado:quotedText "12. Sr. DFA, CSIR Complex & EMR, Finance" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient12_0 .
+kg:recipient12_0 a org:Post ; rdfs:label "Sr. DFA, CSIR Complex & EMR, Finance" ; iado:hasEvidence kg:span12 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist13 .
+kg:dist13 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "13" ; iado:hasEvidence kg:span13 .
+kg:span13 a iado:EvidenceSpan ; iado:quotedText "13. Dy. FA/FAO, EMR, Finance" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient13_0 .
+kg:recipient13_0 a iado:TargetGroup ; rdfs:label "Dy. FA/FAO, EMR, Finance" ; iado:hasEvidence kg:span13 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist14 .
+kg:dist14 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "14" ; iado:hasEvidence kg:span14 .
+kg:span14 a iado:EvidenceSpan ; iado:quotedText "14. All Divisional/Sectional Heads of CSIR HRDG" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient14_0 .
+kg:recipient14_0 a iado:TargetGroup ; rdfs:label "All Divisional/Sectional Heads of CSIR HRDG" ; iado:hasEvidence kg:span14 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist15 .
+kg:dist15 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "15" ; iado:hasEvidence kg:span15 .
+kg:span15 a iado:EvidenceSpan ; iado:quotedText "15. Head, IT Division - With a request to upload the OM on the CSIR HRDG website" ; iado:evidenceIn kg:src-csir-684e512d7a .
+kg:csir-om-2023-09-27 iado:copiedTo kg:recipient15_0 .
+kg:recipient15_0 a org:Post ; rdfs:label "Head, IT Division" ; iado:hasEvidence kg:span15 .
+kg:csir-om-2023-09-27 iado:hasPart kg:dist16 .
+kg:dist16 a iado:DocumentPart ; iado:hasPartKind iado:Entry ; iado:partNumber "16" ; iado:hasEvidence kg:span16 .
+kg:span16 a iado:EvidenceSpan ; iado:quotedText "16. All Notice Board" ; iado:evidenceIn kg:src-csir-684e512d7a .
+
+kg:csir-om-2023-09-27 iado:hasProvision kg:csir-upload .
+kg:csir-upload a iado:Provision ; iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Requested ; iado:actionAssignedTo kg:recipient15_0 ;
+    iado:actionText "Upload the OM on the CSIR HRDG website." ;
+    iado:inPart kg:dist15 ; iado:hasEvidence kg:span15 .

@@ -1,0 +1,1663 @@
+{
+ "CQ1": {
+  "expected": [
+   [
+    "ex:KVS",
+    "ex:KVS-JC-Trg",
+    "ex:ChandanaMandal"
+   ]
+  ],
+  "file": "cq01.rq",
+  "note": "envelope"
+ },
+ "CQ10": {
+  "expected": [
+   [
+    "ex:hra17-rates",
+    "P6D"
+   ],
+   [
+    "ex:hra17-floor",
+    "P6D"
+   ],
+   [
+    "ex:da7-34",
+    "P89D"
+   ],
+   [
+    "ex:da7-31",
+    "P116D"
+   ],
+   [
+    "ex:wise-37000",
+    "P290D"
+   ],
+   [
+    "ex:wash-increase",
+    "P10D"
+   ],
+   [
+    "ex:wash-rate",
+    "P10D"
+   ],
+   [
+    "ex:da7-38",
+    "P94D"
+   ],
+   [
+    "ex:da6-72",
+    "P89D"
+   ],
+   [
+    "ex:da7-42",
+    "P92D"
+   ],
+   [
+    "ex:da7-50",
+    "P71D"
+   ],
+   [
+    "ex:da6-65",
+    "P93D"
+   ],
+   [
+    "ex:ugc-chair-p1",
+    "P1D"
+   ],
+   [
+    "ex:da6-90",
+    "P86D"
+   ],
+   [
+    "ex:dr-53",
+    "P121D"
+   ]
+  ],
+  "file": "cq10.rq",
+  "note": "Adds the 38% order (94 days after its start), the 42% order (92 days) and the washing allowance order (10 days); day cou"
+ },
+ "CQ11": {
+  "expected": [
+   [
+    "upload the activities undertaken during SHS-2026 every day",
+    null,
+    null
+   ]
+  ],
+  "file": "cq11.rq",
+  "note": "Paragraph 8 of the SHS-2026 letter now entered in full"
+ },
+ "CQ11b": {
+  "expected": [
+   [
+    "review every month the complaints of unfair business practices and mis-selling for business done through point-of-sales persons, and start corrective action",
+    null,
+    null
+   ],
+   [
+    "submit a certificate, signed by the CEO and the Appointed Actuary, that the IT systems and internal controls comply with the guidelines",
+    null,
+    null
+   ],
+   [
+    "ensure adequate IT systems and internal controls so that point-of-sales persons sell only within the allowed POS Life product parameters",
+    null,
+    null
+   ],
+   [
+    "make the IT systems also capture POS Life policies sold through regular non-POS channels",
+    null,
+    null
+   ]
+  ],
+  "file": "cq11b.rq",
+  "note": "Adds the three duties of clause 16"
+ },
+ "CQ12": {
+  "expected": [
+   [
+    "ex:CBSE-DD-SE",
+    "skedu-77@cbse.shiksha.in",
+    null
+   ],
+   [
+    null,
+    null,
+    "https://forms.gle/fwk9GjvK2b2iQMUr6"
+   ]
+  ],
+  "file": "cq12.rq",
+  "note": "your own questions on cbse-c1-3"
+ },
+ "CQ13": {
+  "expected": [
+   [
+    "ex:doe-om-2012-09-28",
+    "iado:PartlySuperseded",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2021-07-20",
+    "iado:Undetermined",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2021-10-25",
+    "iado:PartlySuperseded",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2022-03-31",
+    "iado:PartlySuperseded",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2023-04-03",
+    "iado:Undetermined",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2015-07-21-hra",
+    "iado:Undetermined",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "iado:InForce",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2024-03-12",
+    "iado:InForce",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2008-08-29",
+    "iado:Undetermined",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2017-02-03-hra",
+    "iado:Undetermined",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2023-10-20",
+    "iado:Undetermined",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2008-08-29-hra",
+    "iado:Undetermined",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2022-10-03",
+    "iado:Undetermined",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2005-11-17",
+    "iado:InForce",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2013-04-25",
+    "iado:Undetermined",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2011-10-03",
+    "iado:Undetermined",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2013-09-25",
+    "iado:InForce",
+    "2026-12-18"
+   ],
+   [
+    "ex:doe-om-2012-04-03",
+    "iado:PartlySuperseded",
+    "2026-12-18"
+   ]
+  ],
+  "file": "cq13.rq",
+  "note": "Adds the DoE O"
+ },
+ "CQ14": {
+  "expected": [
+   [
+    "ex:doe-om-2013-09-25",
+    "ex:doe-om-2008-08-29"
+   ],
+   [
+    "ex:iacs-om-2022-12-13",
+    "ex:iacs-om-2017-10-11"
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:doe-om-2017-02-03-hra"
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:doe-om-2015-07-21-hra"
+   ],
+   [
+    "ex:doe-om-2012-04-03",
+    "ex:doe-om-2008-08-29"
+   ],
+   [
+    "ex:doe-om-2012-09-28",
+    "ex:doe-om-2008-08-29"
+   ]
+  ],
+  "file": "cq14.rq",
+  "note": "Adds the second order whose special HRA arrangements para 6 continues: \"O"
+ },
+ "CQ15": {
+  "expected": [
+   [
+    "ex:iacs-om-2022-12-13",
+    "iado:Fee",
+    "ex:iacs-om-2017-10-11",
+    "ex:IACSStudentsAdmittedJulDec2017"
+   ]
+  ],
+  "file": "cq15.rq",
+  "note": "Also returns the group a savings clause of the same document keeps the covered document for: students admitted between J"
+ },
+ "CQ16": {
+  "expected": [
+   [
+    "ex:iacs-corr-2023-12-21",
+    "iado:Interview",
+    "2024-01-04",
+    "2024-01-11"
+   ]
+  ],
+  "file": "cq16.rq",
+  "note": "the corrigendum moves the interview from 4 to 11 January 2024"
+ },
+ "CQ17": {
+  "expected": [
+   [
+    "ex:doe-om-2021-10-25",
+    "31",
+    "2021-07-01",
+    "2021-10-25",
+    "false"
+   ],
+   [
+    "ex:doe-om-2021-07-20",
+    "28",
+    "2021-07-20",
+    "2021-07-20",
+    "true"
+   ],
+   [
+    "ex:doe-om-2022-03-31",
+    "34",
+    "2022-01-01",
+    "2022-03-31",
+    "false"
+   ],
+   [
+    "ex:doe-om-2022-10-03",
+    "38",
+    "2022-07-01",
+    "2022-10-03",
+    "false"
+   ],
+   [
+    "ex:doe-om-2023-04-03",
+    "42",
+    "2023-01-01",
+    "2023-04-03",
+    "false"
+   ],
+   [
+    "ex:doe-om-2023-10-20",
+    "46",
+    "2023-10-20",
+    "2023-10-20",
+    "true"
+   ],
+   [
+    "ex:doe-om-2024-03-12",
+    "50",
+    "2024-01-01",
+    "2024-03-12",
+    "false"
+   ]
+  ],
+  "file": "cq17.rq",
+  "note": "7th pay commission series only (the 2012-13 rates are now the separate item DA_pre2014); adds 38% and 42%; stubs flagged",
+  "ordered": true
+ },
+ "CQ18": {
+  "expected": [
+   [
+    "ex:da6-72",
+    "ex:da6-65"
+   ],
+   [
+    "ex:da7-50",
+    "ex:da7-42"
+   ],
+   [
+    "ex:da7-42",
+    "ex:da7-38"
+   ],
+   [
+    "ex:da7-38",
+    "ex:da7-34"
+   ],
+   [
+    "ex:da6-90",
+    "ex:da6-72"
+   ],
+   [
+    "ex:da7-34",
+    "ex:da7-31"
+   ]
+  ],
+  "file": "cq18.rq",
+  "note": "R5 runs on all data without stubs: the chain 31->34->38->42->50 and 65->72->90"
+ },
+ "CQ19": {
+  "expected": [
+   [
+    "ex:da-arrears-2022",
+    "started, no end recorded",
+    null
+   ],
+   [
+    "ex:da7-34",
+    "ended",
+    "ex:da7-38"
+   ],
+   [
+    "ex:da-rounding-2022",
+    "started, no end recorded",
+    null
+   ]
+  ],
+  "file": "cq19.rq",
+  "note": "v19 state logic on 2026-12-18: 34% ended by the 38% order (now entered); arrears and rounding clauses still apply"
+ },
+ "CQ1b": {
+  "expected": [
+   [
+    "ex:dgft-pn-2025-03-27",
+    "ex:DGFT",
+    "ex:DGFT-DG",
+    "ex:DGFT-DG-SantoshSarangi"
+   ],
+   [
+    "ex:dgft-pn-2025-05-30",
+    "ex:DGFT",
+    "ex:DGFT-DG",
+    "ex:DGFT-DG-AjayBhadoo"
+   ],
+   [
+    "ex:dgft-pn-2026-01-09",
+    "ex:DGFT",
+    "ex:DGFT-DG",
+    "ex:DGFT-DG-LavAgarwal"
+   ]
+  ],
+  "file": "cq01b.rq",
+  "note": "the signer named on each notice (iado:signatory), not found through the post (examples/dgft-instrument-amendments.ttl)"
+ },
+ "CQ2": {
+  "expected": [
+   [
+    "2025-03-28",
+    "11-ACTR0Ltr/50/2025-AC(TRG)/2590-622"
+   ]
+  ],
+  "file": "cq02.rq",
+  "note": "envelope"
+ },
+ "CQ20": {
+  "expected": [
+   [
+    "ex:onion10-policy",
+    null
+   ],
+   [
+    "ex:hra17-special",
+    null
+   ]
+  ],
+  "file": "cq20.rq",
+  "note": "Only the labels found in the sources remain (HRA special orders, onion export policy); eight unsupported labels removed "
+ },
+ "CQ21": {
+  "expected": [
+   [
+    "ex:csir-cgc-p1",
+    "2027-05-13"
+   ],
+   [
+    "ex:rodtep35-scheme",
+    "2026-04-01"
+   ],
+   [
+    "ex:csir-cgc-p3",
+    "2027-05-13"
+   ]
+  ],
+  "file": "cq21.rq",
+  "note": "CSIR committee constituted for two years and its members appointed for that term (examples/committee.ttl); end exclusive (was CQ18); plus the RoDTEP scheme under 35/2025, up to 31.03.2026 (its later extensions are in the test split)"
+ },
+ "CQ22": {
+  "expected": [
+   [
+    "enhanced from the existing rate of 28% to 31% of the Basic Pay with effect from 1st July, 2021",
+    "ex:src-ugc-3868541"
+   ]
+  ],
+  "file": "cq22.rq",
+  "note": "as in overview (was CQ17)"
+ },
+ "CQ23": {
+  "expected": [
+   [
+    "ex:dopt-om-2008-09-11",
+    "2008-09-11",
+    "ex:ugc-wash-letter",
+    "2012-06-04",
+    "P1362D",
+    "false"
+   ],
+   [
+    "ex:doe-om-2021-10-25",
+    "2021-10-25",
+    "ex:ugc-circ-2021-11-01",
+    "2021-11-01",
+    "P7D",
+    "false"
+   ],
+   [
+    "ex:doe-om-2022-03-31",
+    "2022-03-31",
+    "ex:ugc-circ-2022-04-07",
+    "2022-04-07",
+    "P7D",
+    "false"
+   ],
+   [
+    "ex:doe-om-2024-03-12",
+    "2024-03-12",
+    "ex:ugc-circ-2024-03-15",
+    "2024-03-15",
+    "P3D",
+    "false"
+   ],
+   [
+    "ex:doppw-om-2024-10-30",
+    "2024-10-30",
+    "ex:ugc-circ-2024-11-19",
+    "2024-11-19",
+    "P20D",
+    "false"
+   ]
+  ],
+  "file": "cq23.rq",
+  "note": "Adds the UGC washing allowance letter (1,362 days after the DoPT order)",
+  "ordered": true
+ },
+ "CQ24": {
+  "expected": [
+   [
+    "ex:doe-om-2023-04-03"
+   ],
+   [
+    "ex:doe-om-2021-10-25"
+   ],
+   [
+    "ex:doe-om-2013-09-25"
+   ],
+   [
+    "ex:doe-om-2024-03-12"
+   ],
+   [
+    "ex:doe-om-2012-04-03"
+   ],
+   [
+    "ex:doe-om-2017-07-07"
+   ],
+   [
+    "ex:doe-om-2022-10-03"
+   ],
+   [
+    "ex:doe-om-2022-03-31"
+   ],
+   [
+    "ex:doe-om-2012-09-28"
+   ],
+   [
+    "ex:doppw-om-2024-10-30"
+   ]
+  ],
+  "file": "cq24.rq",
+  "note": "No UGC adoption is recorded (see CQ23), so every DoE/DoPPW order in the examples that sets a value is listed"
+ },
+ "CQ25": {
+  "expected": [],
+  "file": "cq25.rq",
+  "note": "Correct abstention: no recorded provision of UGC governs DA for UGC employees once the unsupported adoptions are removed"
+ },
+ "CQ26": {
+  "expected": [],
+  "file": "cq26.rq",
+  "note": "none on the examples: the WISE-PhD O.M. cites the JRF O.M., also about a fellowship, so the matter is the same; onion notification 67/2023 cites 49/2023, which is known only by its number, so its matter is unknown"
+ },
+ "CQ27": {
+  "expected": [
+   [
+    "ex:CSIR-CGC",
+    "2025-05-13",
+    "2027-05-13",
+    "ex:CSIR-CGC-1",
+    "ex:RamAVishwakarma"
+   ],
+   [
+    "ex:CSIR-CGC",
+    "2025-05-13",
+    "2027-05-13",
+    "ex:CSIR-CGC-5",
+    null
+   ],
+   [
+    "ex:CSIR-CGC",
+    "2025-05-13",
+    "2027-05-13",
+    "ex:CSIR-CGC-7",
+    "ex:PrasadBhukya"
+   ],
+   [
+    "ex:CSIR-CGC",
+    "2025-05-13",
+    "2027-05-13",
+    "ex:CSIR-CGC-6",
+    "ex:AnuradhaMadhukar"
+   ],
+   [
+    "ex:CSIR-CGC",
+    "2025-05-13",
+    "2027-05-13",
+    "ex:CSIR-CGC-8",
+    null
+   ],
+   [
+    "ex:CSIR-CGC",
+    "2025-05-13",
+    "2027-05-13",
+    "ex:CSIR-CGC-4",
+    null
+   ],
+   [
+    "ex:CSIR-CGC",
+    "2025-05-13",
+    "2027-05-13",
+    "ex:CSIR-CGC-2",
+    "ex:ZabeerAhmed"
+   ],
+   [
+    "ex:CSIR-CGC",
+    "2025-05-13",
+    "2027-05-13",
+    "ex:CSIR-CGC-3",
+    "ex:NareshChandraMurmu"
+   ]
+  ],
+  "file": "cq27.rq",
+  "note": "Seats and named members (agreed wording change): 8 seats, 5 named, from the CSIR order of 13 May 2025"
+ },
+ "CQ28": {
+  "expected": [
+   [
+    "ex:DoE"
+   ]
+  ],
+  "file": "cq28.rq",
+  "note": "as in overview (was CQ25)"
+ },
+ "CQ29": {
+  "expected": [
+   [
+    "ex:NVS",
+    "ex:MoE",
+    null
+   ],
+   [
+    "ex:KVS",
+    "ex:MoE",
+    "An Autonomous Body under Ministry of Education, Govt. of India"
+   ],
+   [
+    "ex:CBSE",
+    "ex:MoE",
+    "(An Autonomous Organisation Under the Ministry of Education, Govt. of India)"
+   ],
+   [
+    "ex:UGC",
+    "ex:MoE",
+    "(Ministry of Education, Govt. of India)"
+   ],
+   [
+    "ex:NTA",
+    "ex:MoE",
+    null
+   ]
+  ],
+  "file": "cq29.rq",
+  "note": "Returns the passage that states each body's ministry instead of a count: the letterheads of UGC, CBSE and KVS"
+ },
+ "CQ3": {
+  "expected": [
+   [
+    "to",
+    "ex:KVS-DC-RO"
+   ],
+   [
+    "copy",
+    "ex:KVS-JC-Acad"
+   ],
+   [
+    "copy",
+    "ex:KVS-DC-Acad"
+   ],
+   [
+    "copy",
+    "ex:ZIET-Directors"
+   ],
+   [
+    "copy",
+    "ex:KVS-AC-IT"
+   ]
+  ],
+  "file": "cq03.rq",
+  "note": "envelope"
+ },
+ "CQ30": {
+  "expected": [
+   [
+    "ex:VedPrakash",
+    "ex:UGC-Chairman",
+    "iado:Appointment",
+    "2013-01-18"
+   ]
+  ],
+  "file": "cq30.rq",
+  "note": "post assignment"
+ },
+ "CQ31": {
+  "expected": [
+   [
+    "ex:AIIMS-PLIO",
+    "1",
+    "promotion/deputation basis (composite method)",
+    null,
+    "7 years' experience in a supervisory capacity in a library of standing",
+    "2026-06-30"
+   ],
+   [
+    "ex:AIIMS-PLIO",
+    "1",
+    "promotion/deputation basis (composite method)",
+    "ex:AnalogousLibraryOfficers",
+    null,
+    "2026-06-30"
+   ],
+   [
+    "ex:AIIMS-PLIO",
+    "1",
+    "promotion/deputation basis (composite method)",
+    null,
+    "maximum age 56 years on the closing date of receipt of application",
+    "2026-06-30"
+   ],
+   [
+    "ex:AIIMS-PLIO",
+    "1",
+    "promotion/deputation basis (composite method)",
+    null,
+    "at least a second class Master's degree in Science (preferably biological sciences)",
+    "2026-06-30"
+   ],
+   [
+    "ex:AIIMS-PLIO",
+    "1",
+    "promotion/deputation basis (composite method)",
+    null,
+    "a degree or equivalent diploma in library science",
+    "2026-06-30"
+   ],
+   [
+    "ex:AIIMS-PLIO",
+    "1",
+    "promotion/deputation basis (composite method)",
+    "ex:Level12or11LibraryOfficers",
+    null,
+    "2026-06-30"
+   ]
+  ],
+  "file": "cq31.rq",
+  "note": "Adds the service route (\"at least 5/8 years of regular service "
+ },
+ "CQ32": {
+  "expected": [
+   [
+    "ex:WISEPhDFellows",
+    "31000",
+    "37000",
+    "2023-01-01"
+   ]
+  ],
+  "file": "cq32.rq",
+  "note": "as in overview; the scheme is reached through the chain groupDefinedBy o categoryUnder (was CQ26)"
+ },
+ "CQ33": {
+  "expected": [
+   [
+    "ex:cbse-visit-icai-2026",
+    "2026-03-30",
+    "Institute of Chartered Accountants of India (ICAI), Dhantoli, Nagpur",
+    "ex:CBSE",
+    "ex:CBSESchoolPrincipals"
+   ],
+   [
+    "ex:cbse-visit-iiser-2026",
+    "2026-03-30",
+    "Indian Institute of Science Education and Research (IISER), Berhampur, Odisha",
+    "ex:CBSE",
+    "ex:CBSESchoolPrincipals"
+   ]
+  ],
+  "file": "cq33.rq",
+  "note": "two exposure visits"
+ },
+ "CQ34": {
+  "expected": [
+   [
+    "iado:DearnessAllowance",
+    "19"
+   ],
+   [
+    "iado:DailyAllowance",
+    "1"
+   ],
+   [
+    "iado:HouseRentAllowance",
+    "7"
+   ],
+   [
+    "iado:Allowance",
+    "3"
+   ],
+   [
+    "iado:TravellingAllowance",
+    "1"
+   ]
+  ],
+  "file": "cq34.rq",
+  "note": "HRA count 6 -> 7 with the stub provision of the 3 Feb 2017 order"
+ },
+ "CQ35": {
+  "expected": [
+   [
+    "ex:CSIR-UGC-NET-Dec-2023",
+    "ex:NTA",
+    "https://csirnet.nta.ac.in",
+    "csirnet@nta.ac.in"
+   ]
+  ],
+  "file": "cq35.rq",
+  "note": "topical: examinations"
+ },
+ "CQ36": {
+  "expected": [
+   [
+    "ex:SHS-2026",
+    "ex:CentralMinistries",
+    "upload the activities undertaken during SHS-2026 every day",
+    "2026-09-17",
+    "2026-10-02",
+    "https://swachhatahiseva.gov.in/"
+   ]
+  ],
+  "file": "cq36.rq",
+  "note": "v19 query returns the actor and action: Central Ministries must upload the activities daily on the SHS portal"
+ },
+ "CQ37": {
+  "expected": [
+   [
+    "RTI applications, Department of Expenditure",
+    "R&I Br., Room No.28, North Block"
+   ],
+   [
+    "Inspection of records under RTI, Department of Expenditure",
+    "Room No.167-A, North Block"
+   ]
+  ],
+  "file": "cq37.rq",
+  "note": "topical: RTI"
+ },
+ "CQ38": {
+  "expected": [
+   [
+    "ex:irdai-cir-2020-06-08",
+    "ex:irdai141-survey",
+    null,
+    null,
+    null,
+    null,
+    "survey all claims immediately and pay them within the stipulated time",
+    "2020-06-08",
+    null,
+    "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states",
+    null,
+    null
+   ],
+   [
+    "ex:irdai-cir-2020-06-08",
+    "ex:irdai141-camps",
+    null,
+    null,
+    null,
+    null,
+    "publicise the offices and special camps set up for claims",
+    "2020-06-08",
+    null,
+    "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states",
+    null,
+    null
+   ],
+   [
+    "ex:irdai-cir-2020-06-08",
+    "ex:irdai141-contact",
+    null,
+    null,
+    null,
+    null,
+    "convey the nodal officer's contact details to IRDAI, publicise them, and start 24/7 help lines",
+    "2020-06-08",
+    null,
+    "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states",
+    null,
+    null
+   ],
+   [
+    "ex:irdai-cir-2020-06-08",
+    "ex:irdai141-nodal",
+    null,
+    null,
+    null,
+    null,
+    "nominate a senior officer at the company level as Nodal Officer for the affected states, to coordinate the receipt, processing and settlement of all eligible claims",
+    "2020-06-08",
+    null,
+    "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states",
+    null,
+    null
+   ],
+   [
+    "ex:irdai-cir-2020-06-08",
+    "ex:irdai141-gic",
+    null,
+    null,
+    null,
+    null,
+    "submit information on Cyclone Nisarga claims to the General Insurance Council",
+    "2020-06-08",
+    null,
+    "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states",
+    null,
+    null
+   ],
+   [
+    "ex:irdai-cir-2020-06-08",
+    "ex:irdai141-surveyors",
+    null,
+    null,
+    null,
+    null,
+    "engage an adequate number of surveyors",
+    "2020-06-08",
+    null,
+    "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states",
+    null,
+    null
+   ],
+   [
+    "ex:irdai-cir-2020-06-08",
+    "ex:irdai141-district",
+    null,
+    null,
+    null,
+    null,
+    "appoint a district-level nodal officer in each affected district to liaise with the district administration",
+    "2020-06-08",
+    null,
+    "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states",
+    null,
+    null
+   ],
+   [
+    "ex:irdai-cir-2020-06-08",
+    "ex:irdai141-death",
+    null,
+    null,
+    null,
+    null,
+    "for death claims without a death certificate, consider the process followed for the Jammu & Kashmir floods",
+    "2020-06-08",
+    null,
+    "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states",
+    null,
+    null
+   ],
+   [
+    "ex:irdai-cir-2020-06-08",
+    "ex:irdai141-electronic",
+    null,
+    null,
+    null,
+    null,
+    "encourage policyholders to use electronic communication for claims",
+    "2020-06-08",
+    null,
+    "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states",
+    null,
+    null
+   ],
+   [
+    "ex:irdai-cir-2020-06-08",
+    "ex:irdai141-awareness",
+    null,
+    null,
+    null,
+    null,
+    "launch an awareness campaign in the affected states",
+    "2020-06-08",
+    null,
+    "in the areas affected by Cyclone Nisarga, in Maharashtra, Gujarat and other neighbouring states",
+    null,
+    null
+   ]
+  ],
+  "file": "cq38.rq",
+  "note": "Adds the other steps of paras 2 and 3, each with its modality: district nodal officers, contact details and help lines, "
+ },
+ "CQ39": {
+  "expected": [
+   [
+    "1"
+   ]
+  ],
+  "file": "cq39.rq",
+  "note": "terms served by a named member (examples/committee.ttl)"
+ },
+ "CQ4": {
+  "expected": [
+   [
+    "refers to",
+    "ex:doe-om-2021-07-20"
+   ],
+   [
+    "referred to by",
+    "ex:doe-om-2022-03-31"
+   ],
+   [
+    "referred to by",
+    "ex:ugc-circ-2021-11-01"
+   ]
+  ],
+  "file": "cq04.rq",
+  "note": "as in overview (was CQ1); plus the UGC circular of 1.11.2021, which forwards the O.M. (forwards is a kind of cites since 2026-12-16)"
+ },
+ "CQ40": {
+  "expected": true,
+  "file": "cq40.rq",
+  "note": "membership of a named person"
+ },
+ "CQ41": {
+  "expected": [
+   [
+    "1"
+   ]
+  ],
+  "file": "cq41.rq",
+  "note": "the 2025 re-constitution; the earlier one is not in the corpus"
+ },
+ "CQ42": {
+  "expected": [
+   [
+    "ex:RamAVishwakarma",
+    "2025-05-13",
+    "2027-05-13",
+    null,
+    null
+   ]
+  ],
+  "file": "cq42.rq",
+  "note": "v19 logic: the chair on 2026-12-12 and the recorded predecessor; only one constitution is in the data, so the predecesso",
+  "ordered": true
+ },
+ "CQ43": {
+  "expected": [
+   [
+    "0"
+   ]
+  ],
+  "file": "cq43.rq",
+  "note": "no dev notice dissolves a committee early; the pattern is tested in tests/rules/committee-terms.ttl"
+ },
+ "CQ44": {
+  "expected": [
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-at-da50",
+    "ex:HRA-CG",
+    "ex:hra17-da50-z",
+    "10",
+    null,
+    null,
+    "DA > 50 %",
+    "Z",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-at-da50",
+    "ex:HRA-CG",
+    "ex:hra17-da50-x",
+    "30",
+    null,
+    null,
+    "DA > 50 %",
+    "X",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-at-da50",
+    "ex:HRA-CG",
+    "ex:hra17-da50-y",
+    "20",
+    null,
+    null,
+    "DA > 50 %",
+    "Y",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-floor",
+    "ex:HRA-CG",
+    "ex:hra17-floor-z",
+    "1800",
+    null,
+    null,
+    "minimum",
+    "Z",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-floor",
+    "ex:HRA-CG",
+    "ex:hra17-floor-x",
+    "5400",
+    null,
+    null,
+    "minimum",
+    "X",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-floor",
+    "ex:HRA-CG",
+    "ex:hra17-floor-y",
+    "3600",
+    null,
+    null,
+    "minimum",
+    "Y",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-rates",
+    "ex:HRA-CG",
+    "ex:hra17-z",
+    "8",
+    null,
+    null,
+    null,
+    "Z",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-rates",
+    "ex:HRA-CG",
+    "ex:hra17-x",
+    "24",
+    null,
+    null,
+    null,
+    "X",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-rates",
+    "ex:HRA-CG",
+    "ex:hra17-y",
+    "16",
+    null,
+    null,
+    null,
+    "Y",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-at-da25",
+    "ex:HRA-CG",
+    "ex:hra17-da25-y",
+    "18",
+    null,
+    null,
+    "DA > 25 %",
+    "Y",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-at-da25",
+    "ex:HRA-CG",
+    "ex:hra17-da25-z",
+    "9",
+    null,
+    null,
+    "DA > 25 %",
+    "Z",
+    null
+   ],
+   [
+    "ex:doe-om-2017-07-07",
+    "ex:hra17-at-da25",
+    "ex:HRA-CG",
+    "ex:hra17-da25-x",
+    "27",
+    null,
+    null,
+    "DA > 25 %",
+    "X",
+    null
+   ]
+  ],
+  "file": "cq44.rq",
+  "note": "v20 data added from the DoE O"
+ },
+ "CQ45": {
+  "expected": [
+   [
+    "ex:dgft-pn-2024-11-05",
+    "ex:pn31-a",
+    "ex:FTP2023-app2Y",
+    "iado:Insert",
+    "2024-11-05"
+   ],
+   [
+    "ex:dgft-notif-2024-03-07",
+    "ex:qco69-a418a",
+    "ex:FTP2023-para4.18",
+    "iado:Insert",
+    "2024-03-07"
+   ],
+   [
+    "ex:dgft-notif-2024-03-07",
+    "ex:qco69-a607k",
+    "ex:FTP2023-para6.07",
+    "iado:Insert",
+    "2024-03-07"
+   ],
+   [
+    "ex:dgft-notif-2024-03-11",
+    "ex:qco71-a203a",
+    "ex:FTP2023-para2.03",
+    "iado:Insert",
+    "2024-03-11"
+   ],
+   [
+    "ex:dgft-pn-2024-05-10",
+    "ex:pn04-a",
+    "ex:FTP2023-app2Y",
+    "iado:Insert",
+    "2024-05-10"
+   ],
+   [
+    "ex:dgft-pn-2024-06-06",
+    "ex:pn10-a",
+    "ex:FTP2023-app2Y",
+    "iado:Insert",
+    "2024-06-06"
+   ],
+   [
+    "ex:dgft-pn-2026-01-09",
+    "ex:pn43-list-amend",
+    "ex:FTP2023-app2E-20",
+    "iado:Insert",
+    "2026-01-09"
+   ],
+   [
+    "ex:dgft-pn-2024-03-07",
+    "ex:pn47-a",
+    "ex:FTP2023",
+    "iado:Insert",
+    "2024-03-07"
+   ],
+   [
+    "ex:dgft-notif-2024-03-07",
+    "ex:qco69-a424d",
+    "ex:FTP2023-para4.24",
+    "iado:Insert",
+    "2024-03-07"
+   ],
+   [
+    "ex:dgft-notif-2024-03-07",
+    "ex:qco69-a203c",
+    "ex:FTP2023-para2.03",
+    "iado:Insert",
+    "2024-03-07"
+   ],
+   [
+    "ex:dgft-pn-2025-05-30",
+    "ex:pn08-list-amend",
+    "ex:FTP2023-app2E-19",
+    "iado:Insert",
+    "2025-05-30"
+   ],
+   [
+    "ex:dgft-notif-2024-03-11",
+    "ex:qco71-a203c",
+    "ex:FTP2023-para2.03",
+    "iado:Insert",
+    "2024-03-11"
+   ],
+   [
+    "ex:dgft-pn-2024-03-11",
+    "ex:pn50-a",
+    "ex:FTP2023-app2Y",
+    "iado:Insert",
+    "2024-03-11"
+   ]
+  ],
+  "file": "cq45.rq",
+  "note": "Adds the sub-paras appended to 4"
+ },
+ "CQ45b": {
+  "expected": [
+   [
+    "ex:dgft-pn-2025-03-27",
+    "ex:pn52-walnut-amend",
+    "ex:HBP2023-app4J-13",
+    "iado:Omit",
+    "2025-03-27"
+   ]
+  ],
+  "file": "cq45b.rq",
+  "note": "Returns the amendment as well"
+ },
+ "CQ45c": {
+  "expected": [
+   [
+    "ex:irdai-cir-2020-03-06",
+    "ex:irdai060-ann5-amend",
+    "ex:irdai-mc-ann5",
+    "iado:Substitute",
+    "2020-03-06"
+   ],
+   [
+    "ex:irdai-cir-2020-03-06",
+    "ex:irdai060-ann2b-amend",
+    "ex:irdai-mc-ann2b",
+    "iado:Substitute",
+    "2020-03-06"
+   ],
+   [
+    "ex:irdai-cir-2020-03-06",
+    "ex:irdai060-cl16-amend",
+    "ex:irdai-mc-cl16",
+    "iado:Substitute",
+    "2020-03-06"
+   ],
+   [
+    "ex:irdai-cir-2020-03-06",
+    "ex:irdai060-cl26-amend",
+    "ex:irdai-mc-cl26",
+    "iado:Substitute",
+    "2020-03-06"
+   ]
+  ],
+  "file": "cq45c.rq",
+  "note": "Annexure II(b) (\"to be read as \\\"Guaranteed Maturity Benefit in absolute amount\\\"\") is now a substitution, so all four i"
+ },
+ "CQ5": {
+  "expected": [
+   [
+    "ex:doe-om-2022-03-31",
+    "true"
+   ],
+   [
+    "ex:doe-om-2022-10-03",
+    "false"
+   ],
+   [
+    "ex:doe-om-2023-04-03",
+    "false"
+   ],
+   [
+    "ex:doe-om-2024-03-12",
+    "false"
+   ]
+  ],
+  "file": "cq05.rq",
+  "note": "Adds the DA orders of 3 Oct 2022 and 3 Apr 2023 (now in the examples)"
+ },
+ "CQ6": {
+  "expected": [
+   [
+    "ex:dgft-notif-2024-05-07",
+    "ex:FTP2023-para1.02"
+   ],
+   [
+    "ex:dgft-notif-2025-09-30",
+    "ex:FTP2023-para1.02"
+   ],
+   [
+    "ex:dgft-notif-2024-03-11",
+    "ex:FTP2023-para1.02"
+   ],
+   [
+    "ex:dgft-notif-2024-03-06",
+    "ex:FTP2023-para1.02"
+   ],
+   [
+    "ex:dgft-notif-2024-09-13",
+    "ex:FTP2023-para1.02"
+   ],
+   [
+    "ex:dgft-notif-2024-03-07",
+    "ex:FTP2023-para1.02"
+   ],
+   [
+    "ex:dgft-pn-2024-05-10",
+    "ex:FTP2023-para2.04"
+   ],
+   [
+    "ex:dgft-pn-2025-03-27",
+    "ex:FTP2023-para2.04"
+   ],
+   [
+    "ex:dgft-pn-2024-11-05",
+    "ex:FTP2023-para2.04"
+   ],
+   [
+    "ex:dgft-pn-2024-03-07",
+    "ex:FTP2023-para2.04"
+   ],
+   [
+    "ex:dgft-pn-2025-05-30",
+    "ex:FTP2023-para2.04"
+   ],
+   [
+    "ex:dgft-pn-2026-01-09",
+    "ex:FTP2023-para2.04"
+   ],
+   [
+    "ex:dgft-pn-2024-03-11",
+    "ex:FTP2023-para2.04"
+   ],
+   [
+    "ex:dgft-pn-2024-06-06",
+    "ex:FTP2023-para2.04"
+   ],
+   [
+    "ex:dgft-notif-2024-03-06",
+    "ex:FTP2023-para2.01"
+   ],
+   [
+    "ex:dgft-notif-2024-09-13",
+    "ex:FTP2023-para2.01"
+   ],
+   [
+    "ex:dgft-notif-2024-03-07",
+    "ex:FTP2023-para2.01"
+   ],
+   [
+    "ex:dgft-notif-2024-05-07",
+    "ex:FTP2023-para2.01"
+   ],
+   [
+    "ex:dgft-notif-2024-03-07",
+    "ex:FTDRAct"
+   ],
+   [
+    "ex:dgft-notif-2024-05-07",
+    "ex:FTDRAct"
+   ],
+   [
+    "ex:dgft-notif-2025-09-30",
+    "ex:FTDRAct"
+   ],
+   [
+    "ex:dgft-notif-2024-03-06",
+    "ex:FTDRAct"
+   ],
+   [
+    "ex:dgft-notif-2024-03-11",
+    "ex:FTDRAct"
+   ],
+   [
+    "ex:dgft-notif-2024-09-13",
+    "ex:FTDRAct"
+   ],
+   [
+    "ex:dgft-pn-2024-03-07",
+    "ex:FTP2023-para1.03"
+   ],
+   [
+    "ex:dgft-pn-2024-11-05",
+    "ex:FTP2023-para1.03"
+   ],
+   [
+    "ex:dgft-pn-2024-03-11",
+    "ex:FTP2023-para1.03"
+   ],
+   [
+    "ex:dgft-pn-2024-06-06",
+    "ex:FTP2023-para1.03"
+   ],
+   [
+    "ex:dgft-pn-2024-05-10",
+    "ex:FTP2023-para1.03"
+   ],
+   [
+    "ex:dgft-pn-2025-03-27",
+    "ex:FTP2023-para1.03"
+   ],
+   [
+    "ex:dgft-notif-2024-03-11",
+    "ex:FTP2023-para2.03"
+   ],
+   [
+    "ex:dgft-notif-2024-03-07",
+    "ex:FTP2023-para2.03"
+   ]
+  ],
+  "file": "cq06.rq",
+  "note": "Each DGFT notification is issued under the Act and the FTP 2023 paragraphs its empowering clause names (1"
+ },
+ "CQ7": {
+  "expected": [
+   [
+    "ex:doppw-om-2024-10-30",
+    "ex:dr-arrears-2024",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "pay no arrears of Dearness Relief before the disbursement of the pension of October 2024",
+    "2024-10-30",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "ex:doppw-om-2024-10-30",
+    "ex:dr-rounding-2024",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "round any fraction of a rupee in the Dearness Relief up to the next higher rupee",
+    "2024-10-30",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "ex:doppw-om-2024-10-30",
+    "ex:dr-53",
+    "ex:DRrate",
+    "ex:dr-53-v",
+    "53",
+    "ex:BasicPension",
+    null,
+    null,
+    "2024-07-01",
+    null,
+    null,
+    null,
+    null
+   ]
+  ],
+  "file": "cq07.rq",
+  "note": "v20 data added from the DoPPW O"
+ },
+ "CQ8": {
+  "expected": [
+   [
+    "ex:doe-om-2021-10-25",
+    "31",
+    "2021-07-01",
+    "2021-10-25"
+   ]
+  ],
+  "file": "cq08.rq",
+  "note": "v19 query logic (value-level revision chain, stubs excluded, end dates, withdrawals)"
+ },
+ "CQ46": {
+  "file": "cq46.rq",
+  "note": "approval by a post and by a body",
+  "expected": [
+   [
+    "ex:icar-circ-2026-08-05",
+    "ex:ICAR-CompetentAuthority"
+   ],
+   [
+    "ex:ugc-notif-1969-02-17",
+    "ex:GoI"
+   ]
+  ]
+ },
+ "CQ47": {
+  "file": "cq47.rq",
+  "note": "final list replacing a provisional one; provisional list inviting objections (period in the action text, no date)",
+  "expected": [
+   [
+    "ex:icar-circ-2026-08-05",
+    "ex:icar-sao-seniority-2025-final",
+    "ex:icar-sao-seniority-2025-provisional",
+    null,
+    null,
+    null
+   ],
+   [
+    "ex:icmr-om-2026-02-12",
+    "ex:icmr-ao-seniority-provisional",
+    null,
+    "check their seniority and send any objections or comments through proper channel within 10 days from the date of issue",
+    "mailto:ao.rpcell@icmr.gov.in",
+    null
+   ]
+  ]
+ },
+ "CQ48": {
+  "file": "cq48.rq",
+  "note": "six degrees of three universities",
+  "expected": [
+   [
+    "ex:Degree-Alankar",
+    "ex:GurukulKangri"
+   ],
+   [
+    "ex:Degree-SamajVidyaVisharad",
+    "ex:GujaratVidyapeeth"
+   ],
+   [
+    "ex:Degree-ShikshanVisharad",
+    "ex:GujaratVidyapeeth"
+   ],
+   [
+    "ex:Degree-HindiShikshaVisharad",
+    "ex:GujaratVidyapeeth"
+   ],
+   [
+    "ex:Degree-Parangat",
+    "ex:GujaratVidyapeeth"
+   ],
+   [
+    "ex:Degree-DAyM",
+    "ex:BHU"
+   ]
+  ]
+ },
+ "CQ8b": {
+  "file": "cq08b.rq",
+  "note": "New test, 15 Feb 2022: 34% from 1 Jan 2022, order of 31 Mar 2022; checked against the order",
+  "expected": [
+   [
+    "ex:doe-om-2022-03-31",
+    "34",
+    "2022-01-01",
+    "2022-03-31"
+   ]
+  ]
+ },
+ "CQ9": {
+  "file": "cq09.rq",
+  "note": "DA on 15 Feb 2022 as known on 15 Feb 2022: 31% (the 34% order came on 31 Mar 2022)",
+  "expected": [
+   [
+    "ex:doe-om-2021-10-25",
+    "31",
+    "2021-07-01",
+    "2021-10-25"
+   ]
+  ]
+ }
+}

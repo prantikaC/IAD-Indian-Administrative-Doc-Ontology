@@ -1,0 +1,19 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ10 Which provisions took effect before the document that states them, and by how many days?
+# Test: all provisions; stubs and adopting provisions excluded
+
+SELECT ?provision ?days WHERE {
+  ?provision iado:effectiveFrom ?from ; iado:provisionOf/iado:issueDate ?known .
+  FILTER (?from < ?known)
+  FILTER NOT EXISTS { ?provision iado:knownOnlyByCitation true }
+  FILTER NOT EXISTS { ?provision iado:adopts ?x }
+  FILTER NOT EXISTS { ?provision iado:provisionOf/iado:knownOnlyByCitation true }
+  BIND ((?known - ?from) AS ?days)
+}

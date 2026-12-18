@@ -1,0 +1,38 @@
+# R5 with two conditions: a value's conditions are its own together with its provision's. The rate for
+# class X cities once DA crosses 25 % is a different value from the plain class X rate, so a later plain
+# X rate revises only the plain one, and a later DA-linked X rate revises only the DA-linked one.
+# expect: ASK { t:new-x iado:revisesValue t:old-x }
+# expect: ASK { t:new-da-x iado:revisesValue t:old-da-x }
+# expect-not: ASK { t:new-x iado:revisesValue t:old-da-x }
+# expect-not: ASK { t:new-da-x iado:revisesValue t:old-x }
+# expect-not: ASK { t:old-da-x iado:revisesValue t:old-x }
+# expect: ASK { t:new iado:implicitlyReplaces t:old }
+# expect: ASK { t:new-da iado:implicitlyReplaces t:old-da }
+# expect-not: ASK { t:new iado:modifies t:old-da }
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:cx a iado:Condition ; iado:hasConditionType iado:PlaceClass ; iado:conditionValue "X" .
+t:da25 a iado:Condition ; iado:hasConditionType iado:AmountThreshold ; iado:conditionValue "DA > 25 %" .
+
+t:n1 a iado:AdministrativeDocument ; iado:issueDate "2017-07-07"^^xsd:date ; iado:hasProvision t:old , t:old-da .
+t:n2 a iado:AdministrativeDocument ; iado:issueDate "2024-07-07"^^xsd:date ; iado:hasProvision t:new , t:new-da .
+
+t:old a iado:Provision ; iado:regulates t:hra ; iado:applicableTo t:staff ; iado:hasValue t:old-x .
+t:old-x a iado:Value ; iado:amount 24 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+t:old-da a iado:Provision ; iado:regulates t:hra ; iado:applicableTo t:staff ; iado:hasCondition t:da25 ; iado:hasValue t:old-da-x .
+t:old-da-x a iado:Value ; iado:amount 27 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+
+t:new a iado:Provision ; iado:regulates t:hra ; iado:applicableTo t:staff ; iado:hasValue t:new-x .
+t:new-x a iado:Value ; iado:amount 25 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+t:new-da a iado:Provision ; iado:regulates t:hra ; iado:applicableTo t:staff ; iado:hasCondition t:da25 ; iado:hasValue t:new-da-x .
+t:new-da-x a iado:Value ; iado:amount 28 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+
+<https://w3id.org/iado/test/n1> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/n2> iado:issuedBy <urn:audit:issuer> .
+

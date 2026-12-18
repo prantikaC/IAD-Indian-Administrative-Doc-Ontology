@@ -1,0 +1,31 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ7 Which provisions apply to group G on matter T on date D, and with what conditions or exceptions?
+# Test: G = Central Government pensioners, T = Dearness Relief, D = 2026-11-28
+
+SELECT DISTINCT ?document ?provision ?item ?entry ?value ?base ?text ?action ?from ?until ?shared ?local ?exception WHERE {
+  ?provision iado:topicClass iado:DearnessRelief .
+  ?provision iado:provisionOf ?document . OPTIONAL { ?provision iado:actionText ?action } OPTIONAL { ?provision iado:regulates ?item }
+  OPTIONAL { ?provision iado:hasCondition ?pc . OPTIONAL { ?pc iado:conditionValue ?pv } OPTIONAL { ?pc iado:conditionText ?pt } OPTIONAL { ?pc iado:hasConditionType ?pk } BIND(COALESCE(?pv,?pt,?pk,?pc) AS ?shared) }
+  OPTIONAL { ?provision iado:exceptFor ?exception }
+  OPTIONAL { ?provision iado:hasValue ?entry .
+    OPTIONAL { ?entry iado:amount ?value } OPTIONAL { ?entry iado:textValue ?text } OPTIONAL { ?entry iado:percentOf ?base }
+    OPTIONAL { ?entry iado:hasCondition ?vc . OPTIONAL { ?vc iado:conditionValue ?vv } OPTIONAL { ?vc iado:conditionText ?vt } OPTIONAL { ?vc iado:hasConditionType ?vk } BIND(COALESCE(?vv,?vt,?vk,?vc) AS ?local) }
+    OPTIONAL { ?entry iado:hasTargetGroup|iado:applicableTo ?vg }
+    OPTIONAL { ?entry dct:spatial ?vp }
+  }
+  VALUES ?day { "2026-11-28"^^xsd:date }
+  ?provision iado:effectiveFrom ?from .
+  OPTIONAL { ?provision iado:endedOn ?actual } OPTIONAL { ?provision iado:effectiveUntil ?expiry }
+  BIND(COALESCE(?actual,?expiry) AS ?until)
+  FILTER (?from <= ?day && (!BOUND(?until) || ?day < ?until))
+  FILTER NOT EXISTS { ?document iado:knownOnlyByCitation true }
+  FILTER NOT EXISTS { ?provision iado:knownOnlyByCitation true }
+  OPTIONAL { ?provision (iado:applicableTo|iado:hasTargetGroup) ?pg } FILTER(COALESCE(?vg,?pg)=ex:CentralGovtPensioners) FILTER NOT EXISTS { ?provision iado:exceptFor ex:CentralGovtPensioners }
+}

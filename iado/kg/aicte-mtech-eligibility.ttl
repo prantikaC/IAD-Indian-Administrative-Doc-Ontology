@@ -1,0 +1,140 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# AICTE Circular of 21 August 2026 (aicte-6d3dd344a0, dev split): graduates of the four-year B.Sc. (Honours or
+# Honours with Research) may be admitted to M.E./M.Tech. courses in AICTE-approved institutions, in disciplines
+# closely aligned with their degree, in line with NEP 2020 and the UGC Regulations, 2025. Six numbered provisions
+# and a closing request to admission authorities. The annexed table maps B.Sc. subjects to M.E./M.Tech. courses;
+# one row (Computer Science) is kept as an example. The circular carries no reference number. The course is
+# offered by each approved institution, which the circular does not name, so iado:offeredBy is not stated.
+
+kg:aicte-cir-2026-08-21 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EducationAndResearch ;
+    a iado:Circular ;
+    rdfs:label "AICTE Circular, 21 August 2026 (four-year B.Sc. graduates and M.E./M.Tech. admission)" ;
+    iado:issueDate "2026-08-21"^^xsd:date ;
+    iado:issuedBy kg:AICTE ;
+    iado:documentTitle "Eligibility of Four-Year B.Sc. (Honours/Honours with Research) Graduates for admission to M.E./M.Tech. Course in AICTE-approved Institutions/Universities – reg." ;
+    iado:issuedUnder kg:NEP2020 , kg:UGCReg2025 ;
+    iado:addressedTo kg:AICTE-ApprovedInstitutions , kg:AdmissionAuthorities ;
+    iado:signedBy kg:AICTE-MemberSecretary ;
+    iado:signatory kg:ShyamaRath ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-aicte-6d3dd344a0 ] ;
+    iado:hasPart kg:aicte-cir-p1 , kg:aicte-cir-p2 , kg:aicte-cir-p3 , kg:aicte-cir-p4 , kg:aicte-cir-p5 ,
+        kg:aicte-cir-p6 , kg:aicte-cir-list ;
+    iado:hasProvision kg:mtech-p1 , kg:mtech-p2 , kg:mtech-p3 , kg:mtech-p4 , kg:mtech-p5 , kg:mtech-p6 , kg:mtech-p7 .
+
+kg:aicte-cir-p1 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "1" .
+kg:aicte-cir-p2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2" .
+kg:aicte-cir-p3 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "3" .
+kg:aicte-cir-p4 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "4" .
+kg:aicte-cir-p5 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "5" .
+kg:aicte-cir-p6 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "6" .
+kg:aicte-cir-list a iado:DocumentPart ; iado:hasPartKind iado:Table ;
+    rdfs:label "List of AICTE approved PG Courses to which Four Year B.Sc (Honours/Honours with research) Graduates may be considered for M.E/M.Tech Admissions" .
+
+kg:AICTE-MemberSecretary a org:Post ; rdfs:label "Member Secretary, AICTE" ; org:postIn kg:AICTE .
+kg:ShyamaRath a prov:Person ; rdfs:label "Shyama Rath" ; iado:holdsPost kg:AICTE-MemberSecretary .
+
+kg:NEP2020 a iado:Policy ; rdfs:label "National Education Policy 2020" .
+kg:UGCReg2025 a iado:Regulation ; rdfs:label "UGC Regulations, 2025 (notified on 26 March 2025)" .
+
+kg:AICTE-ApprovedInstitutions a iado:InstitutionGroup ; rdfs:label "AICTE-approved institutions and universities" ;
+    iado:membershipDefinedBy kg:AICTE .
+kg:AdmissionAuthorities a iado:TargetGroup ; rdfs:label "State and UT admission authorities" ; iado:membershipDefinedBy kg:GoI .
+kg:BScHons4-Graduates a iado:StudentGroup ;
+    rdfs:label "Graduates of the four-year B.Sc. (Honours or Honours with Research)" ; iado:membershipDefinedBy kg:UGC .
+kg:MEMTech a iado:Course ; rdfs:label "M.E./M.Tech. course in an AICTE-approved institution" .
+
+kg:aligned-discipline a iado:Condition ; iado:hasConditionType iado:OtherCondition ;
+    iado:conditionText "only in relevant and closely aligned disciplines/specialisations where M.Sc. graduates are already eligible for admission" .
+kg:bsc-cs a iado:Condition ; iado:hasConditionType iado:OtherCondition ; iado:conditionValue "Computer Science / Computer Applications" ;
+    iado:conditionText "Four-Year B.Sc. in Computer Science / Computer Applications, GATE paper CS / DA" .
+
+kg:mtech-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:aicte-cir-p1 ;
+    iado:applicableTo kg:BScHons4-Graduates ;
+    iado:regulates kg:MEMTech ;
+    iado:hasCondition kg:aligned-discipline ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "1. Four-Year B.Sc. (Honours/Honours with Research) graduates may be considered for admission to M.E./M.Tech. Courses in AICTE approved Institutions/Universities only in relevant and closely aligned disciplines/specialisations where M.Sc. graduates are already eligible for admission." ; iado:evidenceIn kg:src-aicte-6d3dd344a0 ] .
+
+kg:mtech-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:aicte-cir-p2 ;
+    iado:applicableTo kg:BScHons4-Graduates ;
+    iado:actionText "have the academic background, prerequisite subjects and credits that AICTE prescribes for the course" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "2. Admission shall be subject to the discipline/course-wise eligibility criteria prescribed by AICTE. The candidate shall possess the requisite academic background, including the prescribed prerequisite subjects and/or credits, for the concerned M.E./M.Tech. Courses." ; iado:evidenceIn kg:src-aicte-6d3dd344a0 ] .
+
+kg:mtech-p3 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:aicte-cir-p3 ;
+    iado:applicableTo kg:AICTE-ApprovedInstitutions ;
+    iado:actionText "prescribe minimum marks, an entrance examination, GATE, a domain test or bridge courses" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "3. The admitting Institution/University may prescribe appropriate eligibility requirements relating to minimum percentage of marks/CGPA, entrance examination, GATE or any other applicable admission criteria, domain knowledge assessment, and/or prerequisite/bridge courses, in accordance with the applicable AICTE norms." ; iado:evidenceIn kg:src-aicte-6d3dd344a0 ] .
+
+kg:mtech-p4 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:aicte-cir-p4 ;
+    iado:applicableTo kg:AICTE-ApprovedInstitutions ;
+    iado:actionText "keep the academic standards of postgraduate engineering programmes" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "4. Institutions/Universities shall ensure that the academic standards and quality of postgraduate Engineering and Technology programme are maintained and are not diluted. This provision shall supplement and shall not replace the existing B.E./B.Tech. pathway for admission to M.E./M.Tech. Courses." ; iado:evidenceIn kg:src-aicte-6d3dd344a0 ] .
+
+kg:mtech-p5 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:aicte-cir-p5 ;
+    iado:applicableTo kg:AICTE-ApprovedInstitutions ;
+    iado:actionText "admit within the approved intake and follow the reservation policy" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "5. Admissions shall be made within the approved intake of the concerned M.E./M.Tech. course and in accordance with the applicable AICTE regulations, Central / State reservation policy, and other statutory requirements notified from time to time." ; iado:evidenceIn kg:src-aicte-6d3dd344a0 ] .
+
+kg:mtech-p6 a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:aicte-cir-p6 ;
+    iado:applicableTo kg:AICTE-ApprovedInstitutions ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "6. The detailed discipline/course-wise eligibility mapping of Four-Year B.Sc. (Honours/Honours with Research) Programme / courses with the corresponding M.E./M.Tech. courses shall be notified separately by the AICTE." ; iado:evidenceIn kg:src-aicte-6d3dd344a0 ] .
+
+kg:mtech-p7 a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Requested ;
+    iado:applicableTo kg:AICTE-ApprovedInstitutions , kg:AdmissionAuthorities ;
+    iado:actionText "include these provisions in admission notifications and prospectuses" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "all AICTE approved Institutions/Universities / State / UT admission authorities are requested to take necessary action accordingly and suitably incorporate the above provisions in their admission notifications, prospectuses and other relevant admission documents." ; iado:evidenceIn kg:src-aicte-6d3dd344a0 ] .
+
+# One row of the annexed list, as an example of how the mapping is read.
+kg:mtech-list-cs a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:aicte-cir-list ;
+    iado:applicableTo kg:BScHons4-Graduates ;
+    iado:regulates kg:MEMTech ;
+    iado:hasCondition kg:bsc-cs ;
+    iado:hasValue kg:mtech-list-cs-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| Computer Science / Computer Applications | CS / DA | Computer Science and Engineering (CSE), Artificial Intelligence (AI), Data Science (DS), Machine Learning (ML), Cyber Security, Information Technology and allied computing programmes |" ; iado:evidenceIn kg:src-aicte-6d3dd344a0 ] .
+kg:mtech-list-cs-v a iado:Value ;
+    iado:textValue "Computer Science and Engineering (CSE), Artificial Intelligence (AI), Data Science (DS), Machine Learning (ML), Cyber Security, Information Technology and allied computing programmes" .
+kg:aicte-cir-2026-08-21 iado:hasProvision kg:mtech-list-cs .
+
+kg:src-aicte-6d3dd344a0 a iado:SourceCopy ;
+    iado:language "en" , "hi" ;
+    spdx:fileName "pdf/aicte/aicte-6d3dd344a0.pdf" ;
+    iado:sourceURL "https://aicte.gov.in/sites/default/files/M.E.M.Tech_.%20Course%20in%20AICTE-approved%20InstitutionsUniversities.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "6d3dd344a0459c885bce90cd0da2123a901ea434ddf5e558edd82bb562b5bf25"^^xsd:hexBinary ] .
+
+# From the v19 review: who must act. Paragraph 7 "are requested" is a request (modality Requested).
+kg:mtech-p3 iado:actionAssignedTo kg:AICTE-ApprovedInstitutions .
+kg:mtech-p4 iado:actionAssignedTo kg:AICTE-ApprovedInstitutions .
+kg:mtech-p5 iado:actionAssignedTo kg:AICTE-ApprovedInstitutions .
+kg:mtech-p7 iado:actionAssignedTo kg:AICTE-ApprovedInstitutions , kg:AdmissionAuthorities .

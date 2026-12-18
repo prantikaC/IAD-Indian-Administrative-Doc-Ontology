@@ -1,0 +1,8 @@
+# expect: consistent
+# A group can be both teachers and scientists, as in a research university.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+t:x a iado:TeacherGroup, iado:ScientistGroup .

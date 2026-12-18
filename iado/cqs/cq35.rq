@@ -1,0 +1,17 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ35 Which events of kind K do documents announce, who conducts them, where does one register, and whom can one ask?
+# Test: K = Examination
+
+SELECT ?event ?conductor ?register ?email WHERE {
+  ?r iado:announces ?event ; iado:provisionOf ?n .
+  OPTIONAL { { ?r iado:respondVia ?register } UNION { ?n iado:hasProvision ?separate . ?separate dct:relation ?event ; iado:respondVia ?register ; iado:actionText ?task . FILTER(REGEX(STR(?task),"register|registration","i")) } }
+  ?event a iado:Examination . OPTIONAL { ?event iado:organisedBy ?conductor }
+  OPTIONAL { ?n iado:hasContact/iado:email ?email }
+}

@@ -1,0 +1,44 @@
+doc_id	body	split	form	year	language	corpus_path	sha256	example_file
+cbse-71a02644e0	cbse	dev	notification	2026	en	text/cbse/cbse-71a02644e0.txt	89b691e09de3730ded2fb8ab77ef4564818a86a2e158b480ba7bda408fe5e05e	ex:src-cbse-visit
+csir-29f4884ccb	csir	dev	notification	2023	bilingual	text/csir/csir-29f4884ccb.txt	0f1b223a40861712ecac62941336a70d3c6c39fc2079053b986364260020f58c	ex:src-csir-net
+idiom-csir-209a33ba87	csir	dev			en	text/csir/idiom-csir-209a33ba87.txt	209a33ba878b9246424f63078ba38131e36f896b5363e6cbb607483ac92af2ef	ex:src-csir-cgc
+dgft-0714ea5e6d	dgft	dev	notification	2023	en	pdf/dgft/dgft-0714ea5e6d.pdf	0714ea5e6d8b3187e23d37f101536eec1ffe77bc51e8cb5c82ac0fafbd870b11	ex:src-dgft-0714ea5e6d
+dgft-1d36d39441	dgft	dev	notification	2024	en	pdf/dgft/dgft-1d36d39441.pdf	1d36d39441488a0ff86053a42a8a61bbc49e51638876ff60d5c19c2482a33e0f	ex:src-dgft-1d36d39441
+dgft-2a3bc63fc8	dgft	dev	notification	2023	en	pdf/dgft/dgft-2a3bc63fc8.pdf	2a3bc63fc83cc1d4cbdcd57d2df71f769fd1ffcba43d5e8345bb797787aba500	ex:src-dgft-2a3bc63fc8
+dgft-3352a0009b	dgft	dev	notification	2023	en	pdf/dgft/dgft-3352a0009b.pdf	3352a0009b1a9b88c2d430c45f44b4845afdfba8f684edcd6d900eed2cbc94ba	ex:src-dgft-3352a0009b
+dgft-46d1a41f47	dgft	dev	notification	2025	en	pdf/dgft/dgft-46d1a41f47.pdf	46d1a41f47c23d4dee2ce53836b479ef77e5a0f483b03901610ee29cfbec9681	ex:src-dgft-46d1a41f47
+dgft-6d406da5c2	dgft	dev	notification	2023	en	pdf/dgft/dgft-6d406da5c2.pdf	6d406da5c2e88b270839bfdc39bb469325bd2773dc46566eaa094c83e5f1d548	ex:src-dgft-6d406da5c2
+dgft-7d08d04dcb	dgft	dev	notification	2024	en	pdf/dgft/dgft-7d08d04dcb.pdf	7d08d04dcbf5c452a9f786fbed6542d8f163bc2a8c4b785c49900444aefa1192	ex:src-dgft-7d08d04dcb
+dgft-869cb7b454	dgft	dev	notification	2025	en	pdf/dgft/dgft-869cb7b454.pdf	869cb7b45472682fc42e3a96190a5f0bd7fc369143291e051628eab2eb88b4a9	ex:src-dgft-869cb7b454
+dgft-8dee30e83a	dgft	dev	notification	2026	en	pdf/dgft/dgft-8dee30e83a.pdf	8dee30e83a0062ae95105897684ff31ec745294a9834dd9efc4b972f24a03adc	ex:src-dgft-8dee30e83a
+dgft-a20a49d2a0	dgft	dev	notification	2024	en	pdf/dgft/dgft-a20a49d2a0.pdf	a20a49d2a0c140caea7355857e4d9eaeeab37cc9fad55517292b44ed6f6f0b22	ex:src-dgft-a20a49d2a0
+dgft-bddfbed2e9	dgft	dev	notification	2024	en	pdf/dgft/dgft-bddfbed2e9.pdf	bddfbed2e9b79b1edf5e9b1c90513d64d057d368e901a5102cfcd7d814505ac3	ex:src-dgft-bddfbed2e9
+dgft-c895306645	dgft	dev	notification	2025	en	pdf/dgft/dgft-c895306645.pdf	c895306645735a532780ffbd60029d451d113c940dfb3eeb5d2ea46dd1b9f47d	ex:src-dgft-c895306645
+dgft-ceec4a76d3	dgft	dev	notification	2023	en	pdf/dgft/dgft-ceec4a76d3.pdf	ceec4a76d3bd6a33d6afc8f163dbe30dd839409c03ca09bf970acab1dbd35a2f	ex:src-dgft-ceec4a76d3
+dgft-f5e6c38f8d	dgft	dev	notification	2024	en	pdf/dgft/dgft-f5e6c38f8d.pdf	f5e6c38f8d8c2c45fdfc5dc10b51aa8b218a693642509df37546e0275fd72e2d	ex:src-dgft-f5e6c38f8d
+doe-05a6d7d8bf	doe	dev	office_memorandum	2005	en	text/doe/doe-05a6d7d8bf.txt	27190367202e77bc63303351d20a37d462cbd49fdb595580ace5809e7008c93e	ex:src-doe-rti
+doe-1b18ea4baa	doe	dev	office_memorandum	2022	en	text/doe/doe-1b18ea4baa.txt	aad78494898b3b376982bae9043f778acf10198101c12b70f5c6a308d316903f	ex:src-doe-1b18ea4baa
+doe-ab4af4f32b	doe	dev	office_memorandum	2023	en	text/doe/doe-ab4af4f32b.txt	e936c622305e5a205d96db4ca7f7339170e8abb492070005d1ac809e41670a99	ex:src-doe-ab4af4f32b
+doe-ce31b4b4c5	doe	dev	office_memorandum	2017	en	pdf/doe/doe-ce31b4b4c5.pdf	ce31b4b4c520ecd07178510143f05bce990849789b0e0117b5ea3b6333a20b50	ex:src-doe-ce31b4b4c5
+iacs-1bd7ab9588	iacs	dev	recruitment_advertisement	2023	en	pdf/iacs/iacs-1bd7ab9588.pdf	1bd7ab9588e8a1f0b476c11d091c5f09901120cb00408f810a2811e31a3291af	ex:src-iacs-Rac_21-12-237486
+idiom-iacs-e31cbf3bc9	iacs	dev			en	text/iacs/idiom-iacs-e31cbf3bc9.txt	e31cbf3bc9092505a5d2299c34822523727f845e82eb365b2f0d45affcaf795b	ex:src-iacs-student
+idiom-iacs-ff49e56573	iacs	dev			en	text/iacs/idiom-iacs-ff49e56573.txt	ff49e565735b11acca0026022226042cbe28efee0c27447db04a7e4b7829d241	ex:src-iacs-wise-phd
+icar-4bd7ff664f	icar	dev	circular	2026	en	text/icar/icar-4bd7ff664f.txt	7719c7b468e716e5fce5615c1d7783a105dbef88ca83d8fe8458b724cb8c8eab	ex:src-icar-sao
+icmr-76568b87a1	icmr	dev	office_memorandum	2026	bilingual	text/icmr/icmr-76568b87a1.txt	e33d718d9b820d5488b7343b412ca395ff4846871d1a8d3db68057b2164846ff	ex:src-aiims-plio
+icmr-b6c6062566	icmr	dev	office_memorandum	2026	bilingual	text/icmr/icmr-b6c6062566.txt	a34fd1392c8075a7c0669b1ee1f85c7eaad890329e4baf0cf33192c281679321	ex:src-icmr-aosl
+icmr-c16d4d0bb8	icmr	dev	office_memorandum	2026	en	text/icmr/icmr-c16d4d0bb8.txt	0900cda020a8057240ae0353dd1d03938088f8c5a9f207f05851152340795f39	ex:src-shs
+irdai-58c45f55be	irdai	dev	circular	2020	en	pdf/irdai/irdai-58c45f55be.pdf	58c45f55bea350dd792167de50b6506e616eaf87a6baf63faa26c612b593566a	ex:src-irdai-58c45f55be
+irdai-6acf0e413c	irdai	dev	circular	2020	en	pdf/irdai/irdai-6acf0e413c.pdf	6acf0e413c848d17d6440bcdc86138d784298e64cd9c2b284c7e2467cc34a187	ex:src-irdai-6acf0e413c
+idiom-ju-64f88ae204	ju	idiom			en	text/ju/idiom-ju-64f88ae204.txt	64f88ae204cf85a6c066fb1a1418f78d7750bfd905f1dda5e93b8111e8c9dca2	ex:src-ju-intern
+kvs-5b789a8e1b	kvs	dev	office_memorandum	2025	en	text/kvs/kvs-5b789a8e1b.txt	023639905c6cf3501b60f0a96da3ec62e53f99c90f20c95a6b57d334e27a0b9b	ex:src-kvs-cpd
+idiom-ugc-40183e5ac7	ugc	dev			en	text/ugc/idiom-ugc-40183e5ac7.txt	40183e5ac7e7599cda238938e8f2284d706ed82f7a447356588c3dbfa06dd09c	ex:src-ugc-6265488
+idiom-ugc-44177e1ea4	ugc	dev			en	text/ugc/idiom-ugc-44177e1ea4.txt	44177e1ea4220a52b251e1eff08eacad7d25c38ff63bb9e56d9d6bdda4eb4949	ex:src-ugc-3868541
+idiom-ugc-6f1cfc2623	ugc	dev			en	text/ugc/idiom-ugc-6f1cfc2623.txt	6f1cfc2623f4a40b56cded1bd223a5ea1d199c21c95e8fd41a0742372ac9fb1e	ex:src-ugc-3631171
+idiom-ugc-81c19e4648	ugc	dev			en	text/ugc/idiom-ugc-81c19e4648.txt	81c19e4648ac27ad7f154dd57401cccbeb84eafd8a99c77850c0991ed1643087	ex:src-ugc-6100406
+idiom-ugc-8531df3cb0	ugc	dev			en	text/ugc/idiom-ugc-8531df3cb0.txt	8531df3cb0b247081b0bc55d6b4c23a38a185aaab3689e2fca7882b2daf7c49e	ex:src-ugc-3896090
+idiom-ugc-b0a88dc978	ugc	dev			en	text/ugc/idiom-ugc-b0a88dc978.txt	b0a88dc9783babe2b4f01c5935f28338a94605fdd9071287c7d376a1f3fe92e1	ex:src-ugc-3064138
+idiom-ugc-ce2694df07	ugc	idiom			en	text/ugc/idiom-ugc-ce2694df07.txt	ce2694df07944f44adfad964904a65e1772a1360aa30dbac9176fc82847d6f5e	ex:src-ugc-wash
+idiom-ugc-e162883c07	ugc	dev			en	text/ugc/idiom-ugc-e162883c07.txt	e162883c0713dbce2503b2cb3c4881271224af7b42766418d0946b602df411dd	ex:src-ugc-0554849
+idiom-ugc-ebcd4dc5d3	ugc	dev			en	text/ugc/idiom-ugc-ebcd4dc5d3.txt	ebcd4dc5d39edc9177a7478b1cc4ad6084ae981ef883b4c7d14b85c8bc6a698f	ex:src-ugc-3799130
+ugc-4426ab9a7c	ugc	dev	notification	1969	en	text/ugc/ugc-4426ab9a7c.txt	cc32a976f5087d3e991322e47e07f9927c06200da75da240045432331fb93148	ex:src-ugc-deg
+ugc-a166859b82	ugc	dev	notification	2013	en	text/ugc/ugc-a166859b82.txt	5d2d2df3686d760247195bfad45e17f6070f1c2030f2362e036aca1a0ec04e5c	ex:src-ugc-chair

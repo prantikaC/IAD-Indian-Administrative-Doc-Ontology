@@ -1,0 +1,45 @@
+{
+  "title": "IADO: Indian Administrative Documents Ontology (version 1.0.0)",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "description": "<p>IADO is a modular OWL 2 DL ontology of the administrative documents that Indian public bodies publish: office memoranda, office orders, circulars, notifications, letters, public and trade notices, advertisements and press releases, and their corrigenda and addenda. It records who issued a document, the provisions it contains, the values they set, to whom and under which conditions they apply, from when and until when, how later provisions change earlier ones with or without saying so, and the source text behind each fact (PROV-O). It has a core, eight domain modules and an optional legal module.</p><p>The release contains the ontology, SPARQL update rules that derive implicit revisions and document status, SHACL shapes, 45 competency questions with SPARQL tests and expected answers, example graphs and a hand-curated knowledge graph of 15 source files, logic and rule tests, scripts and documentation. RELEASE-MANIFEST.sha256 lists the checksum of every file. The source documents are not included; each example and knowledge-graph file names its source file and SHA-256.</p><p>Persistent IRI: https://w3id.org/iado</p>",
+  "creators": [
+    {
+      "name": "Chakraborty, Prantika",
+      "affiliation": "Indian Association for the Cultivation of Science, Kolkata, India"
+    },
+    {
+      "name": "Sanyal, Debarshi Kumar",
+      "affiliation": "Indian Association for the Cultivation of Science, Kolkata, India"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "keywords": [
+    "ontology",
+    "OWL 2 DL",
+    "public administration",
+    "administrative documents",
+    "temporal validity",
+    "implicit revision",
+    "India",
+    "SHACL",
+    "SPARQL rules",
+    "knowledge graph"
+  ],
+  "notes": "The ontology, documentation, examples and data are under CC BY 4.0; the code in scripts/ is under the MIT licence (LICENSE-CODE). Quotations from source documents keep the terms of their publishers.",
+  "related_identifiers": [
+    {
+      "identifier": "https://w3id.org/iado",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/prantikaC/IADO-Indian-Administrative-Doc-Ontology",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "language": "eng"
+}

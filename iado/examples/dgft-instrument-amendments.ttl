@@ -1,0 +1,146 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix ex:   <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Notices that change a legal instrument: three DGFT public notices (dev split, question sample) that change
+# appendices of the Foreign Trade Policy 2023 and of its Handbook of Procedures. Each is issued under a
+# numbered paragraph of the FTP (iado:issuedUnder an instrument part) and makes a text amendment whose target
+# is an entry of an appendix (iado:LegalInstrumentPart within an appendix within the instrument):
+#   PN 52/2024-25 (27.03.2025, dgft-869cb7b454)  omits entry 13 (Walnut in any form) of Appendix 4J of the HBP
+#   PN 08/2025-26 (30.05.2025, dgft-46d1a41f47)  inserts AYUSHEXCIL at serial 19 (Delhi) of Appendix 2E of the FTP
+#   PN 43/2025-26 (09.01.2026, dgft-8dee30e83a)  inserts IACCIA at serial 20 (Delhi) of Appendix 2E of the FTP
+# The two notices on Appendix 2E also decide a single case: an agency is authorised to issue certificates of
+# origin (kind decision, modality may, applies to that one body). R9 derives iado:amends for each entry.
+
+ex:FTP2023 a iado:Policy ;
+    rdfs:label "Foreign Trade Policy 2023" .
+ex:HBP2023 a iado:Handbook ;
+    rdfs:label "Handbook of Procedures 2023 (of the Foreign Trade Policy 2023)" .
+ex:FTP2023-para1.03 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:hasPartKind iado:Paragraph ; iado:partNumber "1.03" .
+ex:FTP2023-para2.04 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2.04" .
+ex:FTP2023-para1.02 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:hasPartKind iado:Paragraph ; iado:partNumber "1.02" .
+ex:FTP2023-para2.01 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2.01" .
+ex:FTP2023-app2E a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:hasPartKind iado:Annexure ; iado:partNumber "2E" ;
+    rdfs:label "Appendix 2E: List of Agencies Authorised to issue Certificate of Origin (Non-Preferential)" .
+ex:FTP2023-app2E-19 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:withinPart ex:FTP2023-app2E ;
+    iado:hasPartKind iado:Entry ; iado:partNumber "19 (Delhi)" .
+ex:FTP2023-app2E-20 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:FTP2023 ; iado:withinPart ex:FTP2023-app2E ;
+    iado:hasPartKind iado:Entry ; iado:partNumber "20 (Delhi)" .
+ex:HBP2023-app4J a iado:LegalInstrumentPart ; iado:partOfInstrument ex:HBP2023 ; iado:hasPartKind iado:Annexure ; iado:partNumber "4J" .
+ex:HBP2023-app4J-13 a iado:LegalInstrumentPart ; iado:partOfInstrument ex:HBP2023 ; iado:withinPart ex:HBP2023-app4J ;
+    iado:hasPartKind iado:Entry ; iado:partNumber "13" .
+
+ex:DGFT-DG-AjayBhadoo a prov:Person ; rdfs:label "Ajay Bhadoo" .
+ex:DGFT-DG-LavAgarwal a prov:Person ; rdfs:label "Lav Agarwal" .
+ex:DGFT-DG-SantoshSarangi a prov:Person ; rdfs:label "Santosh Kumar Sarangi" .
+ex:AYUSHEXCIL a org:Organization ; rdfs:label "Ayush Export Promotion Council (AYUSHEXCIL)" .
+ex:IACCIA a org:Organization ; rdfs:label "India & Arab Countries Chamber of Commerce, Industry & Agriculture (IACCIA)" .
+
+# ---------- PN 52/2024-25: an entry omitted from an appendix of the Handbook
+
+ex:dgft-pn-2025-03-27 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport , iado:LegalAndRegulatory ;
+    a iado:PublicNotice ;
+    rdfs:label "DGFT Public Notice No. 52/2024-2025, 27 March 2025" ;
+    iado:issueDate "2025-03-27"^^xsd:date ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTP2023-para1.03 , ex:FTP2023-para2.04 ;
+    iado:documentNumber "52/2024-2025" ;
+    iado:documentTitle "Amendment in Appendix-4J of Handbook of Procedures (HBP-2023)" ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:signatory ex:DGFT-DG-SantoshSarangi ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-869cb7b454 ] ;
+    iado:hasProvision ex:pn52-walnut .
+ex:pn52-walnut a iado:Provision ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasTextAmendment ex:pn52-walnut-amend ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The entry at Serial No. 13 (Walnut in any form) in Appendix-4J has been deleted." ; iado:evidenceIn ex:src-dgft-869cb7b454 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "In the exercise of powers conferred under Paragraph 1.03 and 2.04 of the Foreign Trade Policy 2023" ; iado:evidenceIn ex:src-dgft-869cb7b454 ] .
+ex:pn52-walnut-amend a iado:TextAmendment ;
+    iado:hasAmendmentOperation iado:Omit ;
+    iado:amendsTextOf ex:HBP2023-app4J-13 ;
+    iado:oldText "Walnut in any form" .
+
+# ---------- PN 08/2025-26: an agency inserted in Appendix 2E of the FTP
+
+ex:dgft-pn-2025-05-30 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport , iado:LegalAndRegulatory ;
+    a iado:PublicNotice ;
+    rdfs:label "DGFT Public Notice No. 08/2025-26, 30 May 2025" ;
+    iado:issueDate "2025-05-30"^^xsd:date ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTP2023-para2.04 ;
+    iado:documentNumber "08/2025-26" ;
+    iado:documentTitle "Enlistment under Appendix 2E of FTP, 2023 –Agency Authorized to issue Certificate of Origin (Non – Preferential) – regarding." ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:signatory ex:DGFT-DG-AjayBhadoo ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-46d1a41f47 ] ;
+    iado:hasProvision ex:pn08-authorise , ex:pn08-list .
+ex:pn08-authorise a iado:Provision ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo ex:AYUSHEXCIL ;
+    iado:actionText "issue Certificates of Origin (Non-Preferential)" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the Director General of Foreign Trade hereby authorizes the following Export Promotion Council to issue Certificate of Origin (Non-Preferential), with immediate effect:" ; iado:evidenceIn ex:src-dgft-46d1a41f47 ] .
+ex:pn08-list a iado:Provision ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasTextAmendment ex:pn08-list-amend ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Accordingly, name of the above mentioned Export Promotion Council is added at Serial No. 19 (Delhi) of Appendix 2E" ; iado:evidenceIn ex:src-dgft-46d1a41f47 ] .
+ex:pn08-list-amend a iado:TextAmendment ;
+    iado:hasAmendmentOperation iado:Insert ;
+    iado:amendsTextOf ex:FTP2023-app2E-19 ;
+    iado:newText "Ayush Export Promotion Council (AYUSHEXCIL)" .
+
+# ---------- PN 43/2025-26: another agency inserted in Appendix 2E of the FTP
+
+ex:dgft-pn-2026-01-09 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:TradeAndExport , iado:LegalAndRegulatory ;
+    a iado:PublicNotice ;
+    rdfs:label "DGFT Public Notice No. 43/2025-26, 9 January 2026" ;
+    iado:issueDate "2026-01-09"^^xsd:date ;
+    iado:issuedBy ex:DGFT ;
+    iado:issuedUnder ex:FTP2023-para2.04 ;
+    iado:documentNumber "43/2025-26" ;
+    iado:documentTitle "Enlistment under Appendix 2E of FTP, 2023-Agency Authorised to issue Certificate of Origin (Non-Preferential)-regarding." ;
+    iado:signedBy ex:DGFT-DG ;
+    iado:signatory ex:DGFT-DG-LavAgarwal ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-dgft-8dee30e83a ] ;
+    iado:hasProvision ex:pn43-authorise , ex:pn43-list .
+ex:pn43-authorise a iado:Provision ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:hasModality iado:Permissive ;
+    iado:applicableTo ex:IACCIA ;
+    iado:actionText "issue Certificates of Origin (Non-Preferential)" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the Director General of Foreign Trade hereby authorises the following agency to issue Certificate of Origin (Non- Preferential), with immediate effect:" ; iado:evidenceIn ex:src-dgft-8dee30e83a ] .
+ex:pn43-list a iado:Provision ;
+    iado:hasProvisionKind iado:ChangeKind ;
+    iado:hasModality iado:Informative ;
+    iado:hasTextAmendment ex:pn43-list-amend ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Accordingly, the name of the above-mentioned Agency is added at Serial No. 20 (Delhi) of Appendix 2E" ; iado:evidenceIn ex:src-dgft-8dee30e83a ] .
+ex:pn43-list-amend a iado:TextAmendment ;
+    iado:hasAmendmentOperation iado:Insert ;
+    iado:amendsTextOf ex:FTP2023-app2E-20 ;
+    iado:newText "India & Arab Countries Chamber of Commerce, Industry & Agriculture (IACCIA)" .
+
+ex:src-dgft-869cb7b454 a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-869cb7b454.pdf" ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "869cb7b45472682fc42e3a96190a5f0bd7fc369143291e051628eab2eb88b4a9"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-869cb7b454.txt" .
+ex:src-dgft-46d1a41f47 a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-46d1a41f47.pdf" ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "46d1a41f47c23d4dee2ce53836b479ef77e5a0f483b03901610ee29cfbec9681"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-46d1a41f47.txt" .
+ex:src-dgft-8dee30e83a a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/dgft/dgft-8dee30e83a.pdf" ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "8dee30e83a0062ae95105897684ff31ec745294a9834dd9efc4b972f24a03adc"^^xsd:hexBinary ] ;
+    ex:localPath "corpus/text/dgft/dgft-8dee30e83a.txt" .

@@ -1,0 +1,21 @@
+PREFIX iado: <https://w3id.org/iado#>
+PREFIX kg:   <https://w3id.org/iado/kg/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# U4 Which actions do the documents in set S ask for, of whom, with what force, and by when?
+# Test: the actor is the body the action is assigned to (actionAssignedTo), else the group it concerns; the five documents of this use case (CSIR O.M., DoE O.M., IACS O.M., DST O.M., DoE I.D. Note).
+
+SELECT ?doc ?provision ?actor ?action ?modality ?deadline ?quote WHERE {
+  VALUES ?doc { kg:csir-om-2023-09-27 kg:doe-om-2025-06-05 kg:iacs-om-2025-06-18 kg:dst-om-2024-04-18
+                kg:doe-idnote-2023-12-13 }
+  ?doc iado:hasProvision ?provision .
+  ?provision iado:actionText ?action ; iado:hasModality ?modality .
+  OPTIONAL { ?provision iado:actionAssignedTo/rdfs:label ?assigned }
+  OPTIONAL { ?provision iado:applicableTo/rdfs:label ?concerned }
+  BIND (COALESCE(?assigned, ?concerned) AS ?actor)
+  FILTER (BOUND(?actor))
+  OPTIONAL { ?provision iado:deadline ?deadline }
+  OPTIONAL { ?provision iado:hasEvidence/iado:quotedText ?quote }
+}
+ORDER BY ?doc ?provision

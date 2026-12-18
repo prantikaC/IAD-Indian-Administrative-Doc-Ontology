@@ -1,0 +1,1061 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+
+# IADO core: administrative documents, their forms, parts and provisions, the values that provisions set,
+# the items those values belong to, applicability, changes, subject domains, provenance and the bodies that
+# issue documents. Nothing here belongs to one field of administration; the domain modules add their
+# classes, and legal instruments are in the optional module iado-legal. The core imports nothing.
+
+<https://w3id.org/iado/core> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/core> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO core: administrative documents, provisions and their revisions"@en ;
+    dct:description "An administrative document is issued by a body on a date and has parts and provisions. Its form (office memorandum, circular, ...) is a subclass, and its subject domains come from a SKOS scheme. A provision says what applies to whom, from when and under what condition. It may set values for an item, such as a rate of an allowance or the duty on a traded good, ask for an action by a deadline, announce an event, or change an earlier provision or the words of a document part, with or without saying so. Every fact can carry the span of source text that supports it (PROV-O)."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-18" .
+
+# Annotation and external terms used here, declared so that the module stays in OWL 2 DL.
+dct:title a owl:AnnotationProperty .
+dct:description a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+dct:modified a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:example a owl:AnnotationProperty .
+skos:altLabel a owl:AnnotationProperty .
+skos:prefLabel a owl:AnnotationProperty .
+<http://www.w3.org/2003/06/sw-vocab-status/ns#term_status> a owl:AnnotationProperty ;
+    rdfs:isDefinedBy <http://www.w3.org/2003/06/sw-vocab-status/ns> .
+skos:inScheme a owl:ObjectProperty ; rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> .   # typed as in SKOS
+skos:Concept a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> .
+skos:ConceptScheme a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> .
+org:Organization a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/ns/org> .
+org:Post a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/ns/org> .
+prov:Agent a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+prov:Person a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+prov:Organization a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+prov:SoftwareAgent a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+prov:Entity a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+prov:Activity a owl:Class ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+# PROV-O's own axioms, restated so that the module needs no import: persons, organisations and software are
+# agents. A W3C ORG body is a PROV organisation, so it can issue, receive or sign for a document.
+prov:Person rdfs:subClassOf prov:Agent .
+prov:Organization rdfs:subClassOf prov:Agent .
+prov:SoftwareAgent rdfs:subClassOf prov:Agent .
+org:Organization rdfs:subClassOf prov:Organization .
+qudt:Unit a owl:Class ; rdfs:isDefinedBy <http://qudt.org/schema/qudt> .
+org:postIn a owl:ObjectProperty ; rdfs:isDefinedBy <http://www.w3.org/ns/org> ;
+    rdfs:label "post in"@en ; skos:definition "The body in which the post exists (W3C ORG)."@en ;
+    rdfs:domain org:Post ; rdfs:range org:Organization .
+iado:hasAdministrativeMinistry a owl:ObjectProperty ;
+    rdfs:label "has administrative ministry"@en ; skos:definition "The ministry under which a body works."@en ;
+    rdfs:domain org:Organization ; rdfs:range iado:Ministry .
+org:subOrganizationOf a owl:ObjectProperty ; rdfs:isDefinedBy <http://www.w3.org/ns/org> ;
+    rdfs:label "part of body"@en ;
+    skos:definition "The body of which this body is a part or under which it works, such as a department under its ministry (W3C ORG)."@en ;
+    rdfs:domain org:Organization ; rdfs:range org:Organization .
+dct:spatial a owl:ObjectProperty ; rdfs:isDefinedBy <http://purl.org/dc/terms/> ;
+    rdfs:label "applies in"@en ;
+    skos:definition "The place where the provision or value applies, such as a state, a city or a class of cities, when the document names one. The value is a Wikidata item for a named place or an IADO place class concept."@en .
+
+#################################################################
+# Documents and their forms
+#################################################################
+
+iado:AdministrativeDocument a owl:Class ;
+    rdfs:label "administrative document"@en ;
+    skos:definition "A document that a ministry, department, regulator, council, board or institution issues to state, change or announce something. Its form is given by its subclass (office memorandum, circular, notification, ...) when the document shows it; a document whose form is unknown is typed only as an administrative document. What it is about is given by iado:hasSubjectDomain."@en ;
+    skos:example "DoE O.M. No. 1/4/2024-E.II(B) of 25.03.2024 on dearness allowance; DGFT Notification No. 39/2023 amending the import policy of a tariff item; IRDAI Circular of 01.04.2024 on health insurance."@en .
+
+# Forms are subclasses, not disjoint: a document may carry the marks of two forms (a notification sent as a
+# circular). The form is read from the heading or number first, from the content only when these are missing,
+# and an inferred form is recorded with its classification activity (iado:wasClassifiedBy).
+iado:OfficeMemorandum a owl:Class ; rdfs:subClassOf iado:AdministrativeDocument ;
+    rdfs:label "office memorandum"@en ; skos:definition "The standard form used between government offices, headed Office Memorandum."@en .
+iado:OfficeOrder a owl:Class ; rdfs:subClassOf iado:AdministrativeDocument ;
+    rdfs:label "office order"@en ; skos:altLabel "order"@en ;
+    skos:definition "A document that records a decision, such as a posting, a sanction or a duty assignment, headed Office Order or Order."@en .
+iado:Circular a owl:Class ; rdfs:subClassOf iado:AdministrativeDocument ;
+    rdfs:label "circular"@en ; skos:definition "A document sent to many offices, bodies or institutions at once."@en .
+iado:Notification a owl:Class ; rdfs:subClassOf iado:AdministrativeDocument ;
+    rdfs:label "notification"@en ; skos:definition "A document that brings a rule, regulation, policy change or appointment into effect, often published in the Gazette."@en .
+iado:Letter a owl:Class ; rdfs:subClassOf iado:AdministrativeDocument ;
+    rdfs:label "letter"@en ; skos:definition "A document written as a letter to named addressees, including demi-official (D.O.) letters."@en .
+iado:PublicNotice a owl:Class ; rdfs:subClassOf iado:AdministrativeDocument ;
+    rdfs:label "public notice"@en ; skos:definition "A document addressed to the public, such as a DGFT public notice or an examination notice."@en .
+iado:TradeNotice a owl:Class ; rdfs:subClassOf iado:AdministrativeDocument ;
+    rdfs:label "trade notice"@en ; skos:definition "A DGFT document that informs traders of a procedure or a change in practice."@en .
+iado:Advertisement a owl:Class ; rdfs:subClassOf iado:AdministrativeDocument ;
+    rdfs:label "advertisement"@en ; skos:definition "A document that invites applications, bids or entries."@en .
+iado:PressRelease a owl:Class ; rdfs:subClassOf iado:AdministrativeDocument ;
+    rdfs:label "press release"@en ; skos:definition "A document issued to the press to announce a decision or an appointment."@en .
+
+iado:DocumentPart a owl:Class ;
+    rdfs:label "document part"@en ;
+    skos:definition "A part of a document that can be cited or changed on its own, such as a numbered paragraph, an annexure, a table or a schedule. Its kind is given by iado:hasPartKind."@en ;
+    skos:example "Annexure I of DoE O.M. of 07.07.2017 (rates of HRA by class of city); paragraph 3 of a CBSE circular."@en .
+
+iado:ContactPoint a owl:Class ;
+    rdfs:label "contact point"@en ;
+    skos:definition "A way to reach the office or officer that answers questions about a document or receives replies, given by e-mail, telephone or address."@en .
+
+#################################################################
+# Provisions, values and conditions
+#################################################################
+
+iado:Provision a owl:Class ;
+    rdfs:label "provision"@en ;
+    skos:definition "One point of a document that says what applies to whom and from when: a rule, the terms of an item, a decision, an announcement, a procedure, a clarification, the constitution of a body, or a change to something earlier. Its kind is given by iado:hasProvisionKind and its force by iado:hasModality."@en ;
+    skos:example "Dearness allowance for Central Government employees is 46 % of basic pay from 1 July 2023; the import of almonds in shell is free; the last date for applications is 31 January."@en .
+
+iado:Value a owl:Class ;
+    rdfs:label "value"@en ;
+    skos:definition "One value that a provision sets for its item, with its amount or text and unit. A value may have its own group, condition or place, as when one provision gives HRA at 30, 20 and 10 % for three classes of city; otherwise it has those of its provision. Identity: a value is one occurrence in one provision. It is never shared between provisions: the same amount set again by a later provision is a new value, linked to the earlier one by iado:revisesValue."@en ;
+    skos:example "46 percent of basic pay; Rs 5,400 per month for X-class cities; class of travel: AC two-tier."@en .
+
+iado:Condition a owl:Class ;
+    rdfs:label "condition"@en ;
+    skos:definition "A condition under which a provision or value applies, given by its type and value where the document states them plainly (for example class of city = X, pay level >= 9), and always with the printed wording."@en ;
+    skos:example "for employees in pay level 9 and above; in cities of class X; for exports by air."@en .
+
+iado:RegulatedItem a owl:Class ;
+    rdfs:label "regulated item"@en ;
+    skos:definition "Anything that has an identity across documents and whose amount or terms provisions set, such as an allowance for one group of employees, a fee, a traded good, an insurance product or a pension. Identity: one item per thing as the rules that create it define it, such as the dearness allowance under the Central pay rules. It stays the same item when its amount, document or date changes, and when another body adopts it for its own staff. Who receives it is given by the group of each provision or value, and later provisions that set the same item for the same groups revise the earlier ones (rule R5)."@en ;
+    skos:example "Dearness allowance of Central Government employees; the HRA of CSIR staff; almonds in shell under ITC(HS) 08021100; the post of Principal Library and Information Officer advertised by AIIMS; a course and its fee."@en .
+iado:Entitlement a owl:Class ; rdfs:subClassOf iado:RegulatedItem ;
+    rdfs:label "entitlement"@en ;
+    skos:definition "An item that people or bodies receive under the rules, such as pay, an allowance, a pension, leave, a fellowship, an export benefit or medical cover."@en .
+iado:Charge a owl:Class ; rdfs:subClassOf iado:RegulatedItem ;
+    rdfs:label "charge"@en ;
+    skos:definition "An item that people or bodies pay under the rules, such as a fee, a duty, a premium or a penalty."@en .
+
+iado:Topic a owl:Class ;
+    rdfs:label "topic"@en ;
+    skos:definition "A kind of topic that a provision can be about but that a document does not describe as a thing of its own, such as procurement, grievances or requests for information. Subclasses of Topic are values of iado:topicClass only and are never given instances."@en .
+
+iado:GovernmentScheme a owl:Class ;
+    rdfs:label "government scheme"@en ;
+    skos:definition "A government programme under which benefits are given or provisions apply, such as an export promotion scheme, a fellowship scheme, a welfare scheme or a group insurance scheme."@en ;
+    skos:example "RoDTEP; CGEGIS; Pradhan Mantri Fasal Bima Yojana."@en .
+
+iado:TargetGroup a owl:Class ;
+    rdfs:label "target group"@en ;
+    skos:definition "The people or bodies a provision applies to, such as Central Government employees, pensioners, exporters of a product, insurers or affiliated schools. Who belongs is set by the body, scheme or post named by iado:membershipDefinedBy. Identity: a group is a category named by the sources, not a counted population, so two documents that name the same category refer to the same group whoever belongs on a given day. Groups are compared by identity, not by inclusion: Group C staff and all Central Government staff are two groups, and a rate for one does not revise a rate for the other."@en .
+
+iado:Event a owl:Class ;
+    rdfs:label "event"@en ;
+    skos:definition "Something that takes place on a date or over one or more days and that a provision announces, schedules, reschedules or makes, such as an examination, a meeting, a campaign, the opening of a window for applications, or an appointment or transfer taking effect."@en .
+
+iado:PublishedList a owl:Class ;
+    rdfs:label "published list"@en ;
+    skos:definition "A list that a provision publishes, such as an examination result, a seniority list, a merit list or a list of approved products or firms."@en .
+
+iado:InstitutionGroup a owl:Class ; rdfs:subClassOf iado:TargetGroup ;
+    rdfs:label "group of bodies"@en ;
+    skos:definition "Bodies of a kind, such as affiliated schools, insurers, banks, universities or laboratories, as a group that a provision applies to."@en .
+
+iado:TextAmendment a owl:Class ;
+    rdfs:label "text amendment"@en ;
+    skos:definition "A change to the words of a provision, a document part or a legal instrument part, as documents state it: substitute these words for those, insert these words, omit these words, or renumber a part. The kind of change is given by iado:hasAmendmentOperation. A target may have any number of amendments, from one document or several."@en ;
+    skos:example "In paragraph 2.53 of the FTP, for the words 'six months' the words 'twelve months' shall be substituted."@en .
+
+#################################################################
+# Bodies (W3C ORG organisations), at any level of administration
+#################################################################
+
+iado:CentralAuthority a owl:Class ; rdfs:subClassOf org:Organization ;
+    rdfs:label "government authority"@en ;
+    skos:definition "A ministry, department or attached office of the Government of India or of a state, whose documents bind the bodies under it."@en .
+iado:Ministry a owl:Class ; rdfs:subClassOf iado:CentralAuthority ;
+    rdfs:label "ministry"@en ; skos:definition "A ministry of the Government of India or of a state."@en .
+iado:Department a owl:Class ; rdfs:subClassOf iado:CentralAuthority ;
+    rdfs:label "department"@en ; skos:definition "A department of a ministry, such as the Department of Expenditure or the Department of Commerce."@en .
+iado:AttachedOffice a owl:Class ; rdfs:subClassOf iado:CentralAuthority ;
+    rdfs:label "attached office"@en ; skos:altLabel "directorate"@en ;
+    skos:definition "An attached or subordinate office or directorate of a ministry, such as the Directorate General of Foreign Trade."@en .
+iado:StatutoryBody a owl:Class ; rdfs:subClassOf org:Organization ;
+    rdfs:label "statutory body"@en ;
+    skos:definition "A statutory or autonomous body that regulates, funds or runs a sector, such as a regulator, a research council or a school board."@en .
+iado:Regulator a owl:Class ; rdfs:subClassOf iado:StatutoryBody ;
+    rdfs:label "regulator"@en ; skos:definition "A statutory body that regulates a sector, such as IRDAI, UGC or AICTE."@en .
+iado:Institution a owl:Class ; rdfs:subClassOf org:Organization ;
+    rdfs:label "institution"@en ;
+    skos:definition "A body that applies the provisions of the authorities above it to its own staff or users, such as an institute, a laboratory, a university, a school, a public sector company or a field office."@en .
+
+#################################################################
+# Controlled values (SKOS)
+#################################################################
+
+iado:DocumentCharacteristic a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "document characteristic"@en ;
+    skos:definition "A mark that a document carries besides its form, such as the heading Corrigendum or Addendum. A characteristic does not say what the document does: a corrigendum may correct, replace or withdraw, and which earlier provision it changes is said only by its provisions."@en .
+iado:SubjectDomain a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "subject domain"@en ;
+    skos:definition "A field of administration that a document concerns. A document may have several."@en .
+iado:ProvisionKind a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "provision kind"@en ; skos:definition "What a provision does."@en .
+iado:Modality a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "modality"@en ; skos:definition "The normative force of a provision for its group: mandatory, permissive, prohibitive, advisory, or none (it informs). Modality says what the provision asks; it does not say whether the provision is valid or still applies."@en .
+iado:PartKind a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "part kind"@en ; skos:definition "The kind of a document part or a legal instrument part."@en .
+iado:AmendmentOperation a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "amendment operation"@en ; skos:definition "How a text amendment changes the words of its target."@en .
+iado:ConditionType a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "condition type"@en ; skos:definition "What a condition is about."@en .
+iado:DocumentStatus a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "document status"@en ;
+    skos:definition "Where the provisions of a document stand on the date given by iado:statusDate: not yet applying, applying, some or all ended by later provisions, ended by their own term, ended by a mix of the two, or undetermined. Derived by rule R8 only from the dates and change links that the documents in the graph record; a document that is not in the graph can change it. The status does not decide whether a document is legally valid or binding; docs/status.md gives the truth table."@en .
+
+iado:DocumentCharacteristics a skos:ConceptScheme, owl:NamedIndividual ; rdfs:label "document characteristics"@en .
+iado:Corrigendum a iado:DocumentCharacteristic, owl:NamedIndividual ; skos:inScheme iado:DocumentCharacteristics ;
+    rdfs:label "corrigendum"@en ; skos:definition "The document is headed Corrigendum. What it does to an earlier document is given by its provisions."@en .
+iado:Addendum a iado:DocumentCharacteristic, owl:NamedIndividual ; skos:inScheme iado:DocumentCharacteristics ;
+    rdfs:label "addendum"@en ; skos:definition "The document is headed Addendum and adds to an earlier document. What it adds or changes is given by its provisions."@en .
+
+iado:SubjectDomainScheme a skos:ConceptScheme, owl:NamedIndividual ; rdfs:label "subject domains"@en .
+iado:LegalAndRegulatory a iado:SubjectDomain, owl:NamedIndividual ; skos:inScheme iado:SubjectDomainScheme ;
+    skos:prefLabel "Legal and Regulatory"@en ; rdfs:label "legal and regulatory"@en ;
+    skos:definition "Acts, rules, regulations, compliance and related administrative matters."@en .
+iado:InstitutionalAndOrganizational a iado:SubjectDomain, owl:NamedIndividual ; skos:inScheme iado:SubjectDomainScheme ;
+    skos:prefLabel "Institutional and Organizational"@en ; rdfs:label "institutional and organizational"@en ;
+    skos:definition "Institutional structures, departments, organisational changes and administrative arrangements."@en .
+iado:ServiceAndCareers a iado:SubjectDomain, owl:NamedIndividual ; skos:inScheme iado:SubjectDomainScheme ;
+    skos:prefLabel "Service and Careers"@en ; rdfs:label "service and careers"@en ;
+    skos:definition "Government services, recruitment, appointments, promotions, transfers and career matters."@en .
+iado:CompensationAndPension a iado:SubjectDomain, owl:NamedIndividual ; skos:inScheme iado:SubjectDomainScheme ;
+    skos:prefLabel "Compensation and Pension"@en ; rdfs:label "compensation and pension"@en ;
+    skos:definition "Pay, allowances, pension, gratuity and employee benefits."@en .
+iado:FinanceAndProcurement a iado:SubjectDomain, owl:NamedIndividual ; skos:inScheme iado:SubjectDomainScheme ;
+    skos:prefLabel "Finance and Procurement"@en ; rdfs:label "finance and procurement"@en ;
+    skos:definition "Budget, expenditure, grants, financial sanctions and procurement."@en .
+iado:TradeAndExport a iado:SubjectDomain, owl:NamedIndividual ; skos:inScheme iado:SubjectDomainScheme ;
+    skos:prefLabel "Trade and Export"@en ; rdfs:label "trade and export"@en ;
+    skos:definition "Trade policy, import and export procedures, incentives and trade measures."@en .
+iado:Insurance a iado:SubjectDomain, owl:NamedIndividual ; skos:inScheme iado:SubjectDomainScheme ;
+    skos:prefLabel "Insurance"@en ; rdfs:label "insurance"@en ;
+    skos:definition "Insurance schemes, policies, claims, premiums and coverage."@en .
+iado:EducationAndResearch a iado:SubjectDomain, owl:NamedIndividual ; skos:inScheme iado:SubjectDomainScheme ;
+    skos:prefLabel "Education and Research"@en ; rdfs:label "education and research"@en ;
+    skos:definition "Education, research, academic programmes, fellowships and training."@en .
+iado:GovernanceAndCommittees a iado:SubjectDomain, owl:NamedIndividual ; skos:inScheme iado:SubjectDomainScheme ;
+    skos:prefLabel "Governance and Committees"@en ; rdfs:label "governance and committees"@en ;
+    skos:definition "Committees, boards, memberships, terms of reference and governance arrangements."@en .
+iado:EventsAndProgrammes a iado:SubjectDomain, owl:NamedIndividual ; skos:inScheme iado:SubjectDomainScheme ;
+    skos:prefLabel "Events and Programmes"@en ; rdfs:label "events and programmes"@en ;
+    skos:definition "Events, campaigns, programmes and initiatives."@en .
+
+iado:ProvisionKinds a skos:ConceptScheme, owl:NamedIndividual ; rdfs:label "provision kinds"@en .
+iado:InstructionKind a iado:ProvisionKind, owl:NamedIndividual ; skos:inScheme iado:ProvisionKinds ;
+    rdfs:label "standing instruction"@en ; skos:altLabel "rule"@en , "norm"@en ;
+    skos:definition "A standing instruction on conduct or procedure for a group, which holds until changed, as in 'these instructions shall come into force'."@en .
+iado:TermsKind a iado:ProvisionKind, owl:NamedIndividual ; skos:inScheme iado:ProvisionKinds ;
+    rdfs:label "terms of an item"@en ; skos:definition "Sets the amount or terms of an item (iado:regulates), such as a rate, a fee, a duty or an import policy."@en .
+iado:DecisionKind a iado:ProvisionKind, owl:NamedIndividual ; skos:inScheme iado:ProvisionKinds ;
+    rdfs:label "decision"@en ; skos:definition "Decides a single case, such as an appointment, a transfer, a sanction or an approval."@en .
+iado:AnnouncementKind a iado:ProvisionKind, owl:NamedIndividual ; skos:inScheme iado:ProvisionKinds ;
+    rdfs:label "announcement"@en ; skos:definition "Announces an event, a vacancy, a result or a list."@en .
+iado:ProcedureKind a iado:ProvisionKind, owl:NamedIndividual ; skos:inScheme iado:ProvisionKinds ;
+    rdfs:label "procedure"@en ; skos:definition "Says how to apply, report or comply, often with a deadline and a channel."@en .
+iado:ClarificationKind a iado:ProvisionKind, owl:NamedIndividual ; skos:inScheme iado:ProvisionKinds ;
+    rdfs:label "clarification"@en ; skos:definition "Explains how an earlier provision or instrument is to be read (iado:clarifies)."@en .
+iado:ConstitutionKind a iado:ProvisionKind, owl:NamedIndividual ; skos:inScheme iado:ProvisionKinds ;
+    rdfs:label "constitution"@en ; skos:definition "Sets up, re-constitutes or dissolves a body such as a committee."@en .
+iado:ChangeKind a iado:ProvisionKind, owl:NamedIndividual ; skos:inScheme iado:ProvisionKinds ;
+    rdfs:label "change"@en ; skos:definition "Only changes, extends, suspends or withdraws something earlier."@en .
+
+iado:Modalities a skos:ConceptScheme, owl:NamedIndividual ; rdfs:label "modalities"@en .
+iado:Mandatory a iado:Modality, owl:NamedIndividual ; skos:inScheme iado:Modalities ; rdfs:label "mandatory"@en ; skos:altLabel "must"@en ;
+    skos:definition "The group is required to act or comply (shall, must, are directed to)."@en .
+iado:Permissive a iado:Modality, owl:NamedIndividual ; skos:inScheme iado:Modalities ; rdfs:label "permissive"@en ; skos:altLabel "may"@en ;
+    skos:definition "The group is allowed or entitled (may, is eligible, is permitted)."@en .
+iado:Prohibitive a iado:Modality, owl:NamedIndividual ; skos:inScheme iado:Modalities ; rdfs:label "prohibitive"@en ; skos:altLabel "must not"@en ;
+    skos:definition "The group is forbidden (shall not, is prohibited, is restricted)."@en .
+iado:Advisory a iado:Modality, owl:NamedIndividual ; skos:inScheme iado:Modalities ; rdfs:label "advisory"@en ; skos:altLabel "should"@en ;
+    skos:definition "The group is advised or urged to act but not bound (should, are advised to, are encouraged to)."@en .
+iado:Requested a iado:Modality, owl:NamedIndividual ; skos:inScheme iado:Modalities ; rdfs:label "requested"@en ; skos:altLabel "are requested"@en ;
+    skos:definition "The issuer asks the addressee to act without stating that it must (are requested to, may please, the necessary action may be taken). Its force depends on the relation between the two bodies, which is recorded separately. A plain 'may' that allows or entitles is Permissive."@en .
+iado:Informative a iado:Modality, owl:NamedIndividual ; skos:inScheme iado:Modalities ; rdfs:label "informative"@en ; skos:altLabel "informs"@en ;
+    skos:definition "The provision states a fact or a decision and asks nothing of the group."@en .
+
+iado:PartKinds a skos:ConceptScheme, owl:NamedIndividual ; rdfs:label "part kinds"@en .
+iado:Paragraph a iado:PartKind, owl:NamedIndividual ; skos:inScheme iado:PartKinds ; rdfs:label "paragraph"@en .
+iado:Annexure a iado:PartKind, owl:NamedIndividual ; skos:inScheme iado:PartKinds ; rdfs:label "annexure"@en ;
+    skos:altLabel "appendix"@en, "enclosure"@en .
+iado:Table a iado:PartKind, owl:NamedIndividual ; skos:inScheme iado:PartKinds ; rdfs:label "table"@en .
+iado:Schedule a iado:PartKind, owl:NamedIndividual ; skos:inScheme iado:PartKinds ; rdfs:label "schedule"@en .
+iado:Chapter a iado:PartKind, owl:NamedIndividual ; skos:inScheme iado:PartKinds ; rdfs:label "chapter"@en .
+iado:Section a iado:PartKind, owl:NamedIndividual ; skos:inScheme iado:PartKinds ; rdfs:label "section"@en ;
+    skos:altLabel "rule"@en, "regulation"@en .
+iado:Clause a iado:PartKind, owl:NamedIndividual ; skos:inScheme iado:PartKinds ; rdfs:label "clause"@en ;
+    skos:altLabel "sub-paragraph"@en .
+iado:Entry a iado:PartKind, owl:NamedIndividual ; skos:inScheme iado:PartKinds ; rdfs:label "entry"@en ;
+    skos:definition "An entry or serial number in a list, table, appendix or schedule."@en .
+
+iado:AmendmentOperations a skos:ConceptScheme, owl:NamedIndividual ; rdfs:label "amendment operations"@en .
+iado:Substitute a iado:AmendmentOperation, owl:NamedIndividual ; skos:inScheme iado:AmendmentOperations ;
+    rdfs:label "substitute"@en ; skos:definition "New words take the place of old words."@en .
+iado:Insert a iado:AmendmentOperation, owl:NamedIndividual ; skos:inScheme iado:AmendmentOperations ;
+    rdfs:label "insert"@en ; skos:definition "New words are added, after or before given words or as a new part."@en .
+iado:Omit a iado:AmendmentOperation, owl:NamedIndividual ; skos:inScheme iado:AmendmentOperations ;
+    rdfs:label "omit"@en ; skos:definition "Words or a part are deleted."@en .
+iado:Renumber a iado:AmendmentOperation, owl:NamedIndividual ; skos:inScheme iado:AmendmentOperations ;
+    rdfs:label "renumber"@en ;
+    skos:definition "A part gets a new number, as when Column (4) is renumbered as Column (3). The old and new numbers go in iado:oldText and iado:newText. The part stays the same part."@en .
+
+iado:ConditionTypes a skos:ConceptScheme, owl:NamedIndividual ; rdfs:label "condition types"@en .
+iado:PlaceClass a iado:ConditionType, owl:NamedIndividual ; skos:inScheme iado:ConditionTypes ;
+    rdfs:label "class of place"@en ; skos:definition "A class of city or area, such as X, Y and Z cities for HRA."@en .
+iado:PayLevel a iado:ConditionType, owl:NamedIndividual ; skos:inScheme iado:ConditionTypes ;
+    rdfs:label "pay level"@en ; skos:definition "A level or range of levels of the pay matrix, or a pay scale."@en .
+iado:ServiceStatus a iado:ConditionType, owl:NamedIndividual ; skos:inScheme iado:ConditionTypes ;
+    rdfs:label "service status"@en ; skos:definition "Regular, contractual, on deputation, retired before or after a date, and the like."@en .
+iado:AgeCondition a iado:ConditionType, owl:NamedIndividual ; skos:inScheme iado:ConditionTypes ;
+    rdfs:label "age"@en .
+iado:AmountThreshold a iado:ConditionType, owl:NamedIndividual ; skos:inScheme iado:ConditionTypes ;
+    rdfs:label "amount threshold"@en ; skos:definition "An income, value, turnover or quantity above or below a limit."@en .
+iado:DateCondition a iado:ConditionType, owl:NamedIndividual ; skos:inScheme iado:ConditionTypes ;
+    rdfs:label "date"@en ; skos:definition "Before, on or after a date, other than the provision's own effective period."@en .
+iado:ModeCondition a iado:ConditionType, owl:NamedIndividual ; skos:inScheme iado:ConditionTypes ;
+    rdfs:label "mode"@en ; skos:definition "A mode or channel, such as export by air or sea, online or offline, direct recruitment or deputation."@en .
+iado:OtherCondition a iado:ConditionType, owl:NamedIndividual ; skos:inScheme iado:ConditionTypes ;
+    rdfs:label "other condition"@en ; skos:definition "A condition of another kind, given by its printed words."@en .
+iado:NoRestriction a iado:ConditionType, owl:NamedIndividual ; skos:inScheme iado:ConditionTypes ;
+    rdfs:label "no restriction"@en ;
+    skos:definition "The source says that the value holds without restriction, such as for all cities irrespective of class. R5 distinguishes this explicit scope marker from missing information."@en .
+iado:UnknownCondition a iado:ConditionType, owl:NamedIndividual ; skos:inScheme iado:ConditionTypes ;
+    rdfs:label "unknown condition"@en ;
+    skos:definition "The source sets a condition here that the data does not give: it was not read, or it is in a document that is not in the corpus. A value under such a condition takes no part in implicit revision (rule R5)."@en .
+
+iado:DocumentStatuses a skos:ConceptScheme, owl:NamedIndividual ; rdfs:label "document statuses"@en .
+iado:NotYetInForce a iado:DocumentStatus, owl:NamedIndividual ; skos:inScheme iado:DocumentStatuses ; rdfs:label "not yet in force"@en ;
+    skos:definition "Every provision of the document takes effect after the status date."@en .
+iado:InForce a iado:DocumentStatus, owl:NamedIndividual ; skos:inScheme iado:DocumentStatuses ; rdfs:label "in force"@en ;
+    skos:definition "Under R8, some provision applies or is pending, none is superseded or saved, and the document is not wholly pending. Stubs and unresolved starts take precedence as Undetermined. This is a graph-relative classification."@en .
+iado:PartlySuperseded a iado:DocumentStatus, owl:NamedIndividual ; skos:inScheme iado:DocumentStatuses ; rdfs:label "partly superseded"@en ;
+    skos:definition "Some provisions have been replaced, corrected or withdrawn and some still apply or are yet to take effect. A provision kept by a savings clause after a later provision replaced it counts on both sides."@en .
+iado:FullySuperseded a iado:DocumentStatus, owl:NamedIndividual ; skos:inScheme iado:DocumentStatuses ; rdfs:label "fully superseded"@en ;
+    skos:definition "Every provision has been replaced, corrected or withdrawn. R8 gives this status only to a document marked iado:allProvisionsRecorded; otherwise it gives Undetermined."@en .
+iado:Lapsed a iado:DocumentStatus, owl:NamedIndividual ; skos:inScheme iado:DocumentStatuses ; rdfs:label "lapsed"@en ;
+    skos:definition "Every provision ended by its own term and none was replaced, corrected or withdrawn. R8 gives this status only to a document marked iado:allProvisionsRecorded."@en .
+iado:Ended a iado:DocumentStatus, owl:NamedIndividual ; skos:inScheme iado:DocumentStatuses ; rdfs:label "ended"@en ;
+    skos:definition "No provision applies any more: some were replaced, corrected or withdrawn and the rest ended by their own term. R8 gives this status only to a document marked iado:allProvisionsRecorded."@en .
+
+#################################################################
+# Document properties
+#################################################################
+
+# Who issued, signed, received and is bound. The issuing body and the signing officer are kept apart: an Under
+# Secretary signs a document that a department issues.
+iado:issuedBy a owl:ObjectProperty ;
+    rdfs:label "issued by"@en ; skos:definition "The authority that issued the document, usually a body (an organisation)."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range prov:Agent .
+iado:signedBy a owl:ObjectProperty ;
+    rdfs:label "signed by"@en ; skos:definition "The post whose holder signed the document, such as Under Secretary to the Government of India."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range org:Post .
+iado:signatory a owl:ObjectProperty ;
+    rdfs:label "signatory"@en ; skos:definition "The person who signed the document, when the document names them."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range prov:Person .
+iado:approvedBy a owl:ObjectProperty ;
+    rdfs:label "approved by"@en ;
+    skos:definition "The post or body whose approval the document records, as in 'with the approval of the competent authority' or 'with the concurrence of the Department of Expenditure'."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range [ a owl:Class ; owl:unionOf ( org:Organization org:Post ) ] .
+iado:addressedTo a owl:ObjectProperty ;
+    rdfs:label "addressed to"@en ; skos:definition "A primary formal addressee of the document: an agent, a post or a group, such as 'all Ministries' or 'the Directors of all CSIR laboratories'."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range [ a owl:Class ; owl:unionOf ( prov:Agent org:Post iado:TargetGroup ) ] .
+iado:copiedTo a owl:ObjectProperty ;
+    rdfs:label "copied to"@en ; skos:definition "An agent, post or group that receives a copy of the document."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range [ a owl:Class ; owl:unionOf ( prov:Agent org:Post iado:TargetGroup ) ] .
+iado:applicableTo a owl:ObjectProperty ;
+    rdfs:label "applicable to"@en ;
+    skos:definition "The person, group, body, post, cadre, scheme or other entity to which the document, the provision or the value applies. On a document it gives the scope of the whole document; on a provision the scope of that provision, which may differ from provision to provision. iado:hasTargetGroup is the narrower property for the group a provision or value is for. Domain modules may narrow the range."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( iado:AdministrativeDocument iado:Provision iado:Value ) ] .
+iado:hasSubjectDomain a owl:ObjectProperty ;
+    rdfs:label "has subject domain"@en ; skos:definition "A subject domain that the document concerns. A document may have several."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:SubjectDomain .
+iado:hasDocumentCharacteristic a owl:ObjectProperty ;
+    rdfs:label "has document characteristic"@en ; skos:definition "A characteristic of the document, such as corrigendum or addendum, when its heading shows it. It does not say which earlier document it changes."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:DocumentCharacteristic .
+iado:cites a owl:ObjectProperty ;
+    rdfs:label "cites"@en ; skos:definition "The document refers to another administrative document."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:AdministrativeDocument .
+iado:inContinuationOf a owl:ObjectProperty ; rdfs:subPropertyOf iado:cites ;
+    rdfs:label "in continuation of"@en ; skos:definition "The document continues an earlier document."@en .
+iado:forwards a owl:ObjectProperty ;
+    rdfs:label "forwards"@en ;
+    skos:definition "The document passes on an earlier document of another body. Whether it also adopts the earlier provisions is said by iado:adopts. Inferred from adopting provisions."@en ;
+    rdfs:subPropertyOf iado:cites ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:AdministrativeDocument ;
+    owl:propertyChainAxiom ( iado:hasProvision iado:adopts iado:provisionOf ) .
+iado:revises a owl:ObjectProperty ;
+    rdfs:label "revises"@en ; skos:definition "Some provision of the document changes some provision of the earlier document. Inferred from the provisions."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:AdministrativeDocument ;
+    owl:propertyChainAxiom ( iado:hasProvision iado:changes iado:provisionOf ) .
+iado:supersedes a owl:ObjectProperty ; rdfs:subPropertyOf iado:revises ;
+    rdfs:label "supersedes"@en ; skos:definition "The document replaces or withdraws every provision of the earlier document. Derived by rule."@en .
+iado:hasPart a owl:ObjectProperty ;
+    rdfs:label "has part"@en ; skos:definition "A part of the document, such as a paragraph or an annexure."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:DocumentPart .
+iado:partOfDocument a owl:ObjectProperty ; owl:inverseOf iado:hasPart ;
+    rdfs:label "part of document"@en ; skos:definition "The document of which this is a part."@en .
+iado:hasProvision a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has provision"@en ; skos:definition "A provision that the document states."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:Provision .
+iado:provisionOf a owl:ObjectProperty, owl:FunctionalProperty ; owl:inverseOf iado:hasProvision ;
+    rdfs:label "provision of"@en ; skos:definition "The document that states the provision."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:AdministrativeDocument .
+iado:hasContact a owl:ObjectProperty ;
+    rdfs:label "has contact"@en ; skos:definition "A contact for questions about the document or one of its provisions."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( iado:AdministrativeDocument iado:Provision ) ] ; rdfs:range iado:ContactPoint .
+iado:hasStatus a owl:ObjectProperty ;
+    rdfs:label "has status"@en ; skos:definition "Where the document stands on the date given by iado:statusDate (a value of iado:DocumentStatuses). Derived by rule R8 from the dates and change links of the documents in the graph; it does not decide legal validity."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:DocumentStatus .
+
+iado:documentNumber a owl:DatatypeProperty ;
+    rdfs:label "document number"@en ; skos:definition "The official file or reference number printed on the document."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range xsd:string .
+iado:documentTitle a owl:DatatypeProperty ;
+    rdfs:label "document title"@en ; skos:definition "The title or subject line of the document."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range xsd:string .
+iado:issueDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "issue date"@en ;
+    skos:definition "The documented date of issue, if known. R1 uses it as a fallback start. Publication, receipt, retrieval and OCR dates may differ. When the printed date line lacks the day, the date of a dated stamp or digital signature on the document is used, with the stamp quoted as evidence."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range xsd:date .
+iado:entryIntoForceDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "entry into force date"@en ; skos:altLabel "effective date"@en ;
+    skos:definition "The date from which the document as a whole comes into force (takes effect), when the document states one. A provision with its own date (iado:effectiveFrom) keeps it; the others take this date (rule R1)."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range xsd:date .
+iado:expiryDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "expiry date"@en ;
+    skos:definition "The date from which the document as a whole no longer applies, when the document states one. A provision with its own end (iado:effectiveUntil) keeps it; the others take this date (rule R1)."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range xsd:date .
+iado:statusDate a owl:DatatypeProperty ;
+    rdfs:label "status date"@en ;
+    skos:definition "The date on which the status holds: the day the rules ran. The status is as known from the documents in the graph on that day; a document that is not in the graph can change it."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range xsd:date .
+iado:statusDerived a owl:DatatypeProperty ;
+    rdfs:label "status derived"@en ;
+    skos:definition "True when the document's status and status date were derived by rule R8 rather than stated in the data. A rerun of the rules replaces a derived status and keeps a stated one."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range xsd:boolean .
+iado:knownOnlyByCitation a owl:DatatypeProperty ;
+    rdfs:label "known only by citation"@en ; skos:definition "True for a document or provision known only because another document cites it."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( iado:AdministrativeDocument iado:Provision ) ] ; rdfs:range xsd:boolean .
+
+# Parts. A legal instrument part (module iado-legal) is cited and amended like a document part, so the
+# properties below that both kinds of part use have no domain or range in the core; shape S5 checks them.
+iado:hasPartKind a owl:ObjectProperty ;
+    rdfs:label "has part kind"@en ; skos:definition "The kind of the part (of a document or of a legal instrument): paragraph, annexure, table, schedule, chapter, section or clause."@en ;
+    rdfs:range iado:PartKind .
+iado:partNumber a owl:DatatypeProperty ;
+    rdfs:label "part number"@en ; skos:definition "The number or letter of the part as printed, such as 3, 2.53, (b) or I."@en ;
+    rdfs:range xsd:string .
+iado:withinPart a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "within part"@en ; skos:definition "The larger part that contains this part, such as the chapter of a paragraph. Both are parts of the same document or of the same legal instrument."@en .
+iado:inPart a owl:ObjectProperty ;
+    rdfs:label "in part"@en ; skos:definition "The part of the document that states the provision."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:DocumentPart .
+
+#################################################################
+# Provision properties
+#################################################################
+
+iado:hasProvisionKind a owl:ObjectProperty ;
+    rdfs:label "has kind"@en ; skos:definition "What the provision does."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:ProvisionKind .
+iado:hasModality a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has modality"@en ; skos:definition "The force of the provision for its group: mandatory, permissive, prohibitive, advisory or informative."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:Modality .
+iado:exceptFor a owl:ObjectProperty ;
+    rdfs:label "except for"@en ; skos:definition "A group or a single body that the provision excludes."@en ;
+    rdfs:domain iado:Provision ; rdfs:range [ a owl:Class ; owl:unionOf ( iado:TargetGroup org:Organization ) ] .
+iado:hasCondition a owl:ObjectProperty ;
+    rdfs:label "has condition"@en ;
+    skos:definition "A condition under which the provision or the value applies. On a provision it holds for every value the provision sets; on a value it holds for that value only, such as the class of city of one HRA rate."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( iado:Provision iado:Value ) ] ; rdfs:range iado:Condition .
+iado:regulates a owl:ObjectProperty ;
+    rdfs:label "regulates"@en ; skos:definition "An item whose amount or terms the provision sets, such as a named allowance, a fee or a traded good. The amounts are the provision's values (iado:hasValue)."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:RegulatedItem .
+iado:hasValue a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has value"@en ; skos:definition "A value the provision sets for its item. A provision with a table of rates has one value per row. Values hang on the provision, not on the item, so that each value has the date, group and source of the provision that sets it, and a later value can revise it (rule R5)."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:Value .
+iado:underScheme a owl:ObjectProperty ;
+    rdfs:label "under scheme"@en ; skos:definition "The scheme under which the provision applies or the item is given."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( iado:Provision iado:RegulatedItem ) ] ; rdfs:range iado:GovernmentScheme .
+iado:administeredBy a owl:ObjectProperty ;
+    rdfs:label "administered by"@en ; skos:definition "The body that runs the scheme."@en ;
+    rdfs:domain iado:GovernmentScheme ; rdfs:range org:Organization .
+iado:membershipDefinedBy a owl:ObjectProperty ;
+    rdfs:label "membership defined by"@en ; skos:definition "The body, scheme or post whose rules say who belongs to the group."@en ;
+    rdfs:domain iado:TargetGroup ; rdfs:range [ a owl:Class ; owl:unionOf ( org:Organization iado:GovernmentScheme org:Post ) ] .
+iado:announces a owl:ObjectProperty ;
+    rdfs:label "announces"@en ; skos:definition "An event that the provision announces, schedules or reschedules."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:Event .
+iado:publishes a owl:ObjectProperty ;
+    rdfs:label "publishes"@en ; skos:definition "A list that the provision publishes."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:PublishedList .
+iado:hasTextAmendment a owl:ObjectProperty ;
+    rdfs:label "has text amendment"@en ; skos:definition "A text amendment that the provision makes."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:TextAmendment .
+iado:topicClass a owl:AnnotationProperty ;
+    rdfs:label "topic class"@en ;
+    skos:definition "The kind of thing the provision is about, given as an IADO class such as iado:DearnessAllowance or iado:Procurement. A provision that sets, announces, makes, advertises, publishes or constitutes something is about that thing's class (derived by rule R6). Subclasses of iado:Topic are only ever used here."@en .
+iado:supersedesAllEarlierOn a owl:AnnotationProperty ;
+    rdfs:label "supersedes all earlier on"@en ;
+    skos:definition "The provision replaces all earlier provisions of the same body about this kind of thing, given as an IADO class (a blanket clause, as in 'this supersedes all earlier instructions on the subject'). Set only when the quote has such wording."@en .
+
+iado:actionText a owl:DatatypeProperty ;
+    rdfs:label "action text"@en ; skos:definition "What the group must, may or must not do under the provision, in a few words."@en ;
+    rdfs:domain iado:Provision ; rdfs:range xsd:string .
+iado:deadline a owl:DatatypeProperty ;
+    rdfs:label "deadline"@en ; skos:definition "The last date for the action."@en ;
+    rdfs:domain iado:Provision ; rdfs:range xsd:date .
+iado:respondVia a owl:DatatypeProperty ;
+    rdfs:label "respond via"@en ; skos:definition "The portal, form or e-mail address (as a mailto: link) through which the group acts."@en ;
+    rdfs:domain iado:Provision ; rdfs:range xsd:anyURI .
+iado:effectiveFrom a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "effective from"@en ; skos:definition "The first day on which the provision applies (with effect from). Defaults to the issue date (rule R1)."@en ;
+    rdfs:domain iado:Provision ; rdfs:range xsd:date .
+iado:effectiveUntil a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "effective until"@en ; skos:definition "The day from which the provision no longer applies by its own term: printed on the provision, or moved by a later provision that extends it (rule R7). A provision that ends because a later one replaces it gets iado:endedOn, not this."@en ;
+    rdfs:domain iado:Provision ; rdfs:range xsd:date .
+iado:endedOn a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "ended on"@en ; skos:definition "The day from which the provision in fact no longer applies, as known from the documents in the graph: the earlier of its effectiveUntil and the effectiveFrom of the first provision that replaces, implicitly replaces, corrects or withdraws it. A savings clause keeps it applying after such a change. Derived by rule R7."@en ;
+    rdfs:domain iado:Provision ; rdfs:range xsd:date .
+iado:validity a owl:DatatypeProperty ;
+    rdfs:label "validity"@en ; skos:definition "How long the provision is meant to last, as printed: until further orders, fixed term or one time."@en ;
+    rdfs:domain iado:Provision ; rdfs:range xsd:string .
+
+#################################################################
+# Values and conditions
+#################################################################
+
+iado:amount a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "amount"@en ; skos:definition "The number of the value."@en ;
+    rdfs:domain iado:Value ; rdfs:range xsd:decimal .
+iado:hasUnit a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has unit"@en ; skos:definition "The unit of the amount, from QUDT (for example percent or Indian rupee)."@en ;
+    rdfs:domain iado:Value ; rdfs:range qudt:Unit .
+iado:textValue a owl:DatatypeProperty ;
+    rdfs:label "text value"@en ; skos:definition "A value that is not a number, such as a class of travel or an import policy (free, restricted, prohibited)."@en ;
+    rdfs:domain iado:Value ; rdfs:range xsd:string .
+iado:paidPer a owl:DatatypeProperty ;
+    rdfs:label "paid per"@en ; skos:definition "The period or occasion per which the amount is paid or charged: month, year, day, application, unit of goods."@en ;
+    rdfs:domain iado:Value ; rdfs:range xsd:string .
+iado:percentOf a owl:ObjectProperty ;
+    rdfs:label "percent of"@en ; skos:definition "The item of which the amount is a percentage, as DA is of basic pay or a duty is of the FOB value."@en ;
+    rdfs:domain iado:Value ; rdfs:range iado:RegulatedItem .
+iado:hasTargetGroup a owl:ObjectProperty ;
+    rdfs:label "has target group"@en ; skos:definition "A group that the provision or the value concerns. On a value it is the group the value is for, when that differs from the group of its provision, as when one provision gives one rate for each of two grades."@en ;
+    rdfs:subPropertyOf iado:applicableTo ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( iado:Provision iado:Value ) ] ; rdfs:range iado:TargetGroup .
+
+iado:hasConditionType a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has condition type"@en ; skos:definition "What the condition is about."@en ;
+    rdfs:domain iado:Condition ; rdfs:range iado:ConditionType .
+iado:conditionValue a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "condition value"@en ; skos:definition "The value the condition requires, normalised, such as X, >= 9 or air. Two conditions are the same when type and value are the same."@en ;
+    rdfs:domain iado:Condition ; rdfs:range xsd:string .
+iado:conditionText a owl:DatatypeProperty ;
+    rdfs:label "condition text"@en ; skos:definition "The condition as printed."@en ;
+    rdfs:domain iado:Condition ; rdfs:range xsd:string .
+
+#################################################################
+# Changes
+#################################################################
+
+iado:changes a owl:ObjectProperty ;
+    rdfs:label "changes"@en ; skos:definition "The provision changes an earlier provision. Use one of the narrower properties."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:Provision .
+iado:replaces a owl:ObjectProperty ; rdfs:subPropertyOf iado:changes ;
+    rdfs:label "replaces"@en ; skos:definition "The provision takes the place of an earlier provision, for example by setting a new amount, and says so."@en .
+iado:implicitlyReplaces a owl:ObjectProperty ; rdfs:subPropertyOf iado:replaces ;
+    rdfs:label "implicitly replaces"@en ;
+    skos:definition "The provision replaces an earlier provision without saying so, because it sets every value of the same item for the same group, condition, place and unit from a later date. Derived by rule R5."@en .
+iado:corrects a owl:ObjectProperty ; rdfs:subPropertyOf iado:changes ;
+    rdfs:label "corrects"@en ; skos:definition "The provision corrects an error in an earlier provision, from the start of the earlier provision."@en .
+iado:withdraws a owl:ObjectProperty ; rdfs:subPropertyOf iado:changes ;
+    rdfs:label "withdraws"@en ; skos:definition "The provision cancels an earlier provision. A provision that dissolves a committee withdraws the provision that constituted it."@en .
+iado:extends a owl:ObjectProperty ; rdfs:subPropertyOf iado:changes ;
+    rdfs:label "extends"@en ; skos:definition "The provision extends the period of an earlier provision. The new end date is the extending provision's own effectiveUntil."@en .
+iado:suspends a owl:ObjectProperty ; rdfs:subPropertyOf iado:changes ;
+    rdfs:label "suspends"@en ; skos:definition "The provision puts an earlier provision in abeyance from its own effectiveFrom to its own effectiveUntil."@en .
+iado:modifies a owl:ObjectProperty ; rdfs:subPropertyOf iado:changes ;
+    rdfs:label "modifies"@en ;
+    skos:definition "The provision changes part of an earlier provision, which otherwise still applies: some of its values, its words (iado:hasTextAmendment) or its group. Derived by rule R5 for a partial table and R9 for text amendments."@en .
+iado:revisesValue a owl:ObjectProperty ;
+    rdfs:label "revises value"@en ;
+    skos:definition "The value takes the place of an earlier value with the same scope (the same issuers, items, groups, exceptions, places and conditions, unit, base and period) from a later date. An explicit correspondence may be recorded directly. Rule R5 infers candidate links on all data; rates under different pay commissions are different items, so they are never linked."@en ;
+    rdfs:domain iado:Value ; rdfs:range iado:Value .
+iado:conflictsWith a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "conflicts with"@en ;
+    skos:definition "Two values with the same scope, the same effective date and the same issue date give a different amount or wording, so neither can be said to revise the other. Derived by rule R5 and reported by shape S20; it usually points to an extraction error or to a corrigendum that is not in the corpus."@en ;
+    rdfs:domain iado:Value ; rdfs:range iado:Value .
+iado:keepsApplicable a owl:ObjectProperty ;
+    rdfs:label "keeps applicable"@en ; skos:definition "The provision says that an earlier provision continues to apply (a savings clause)."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:Provision .
+iado:adopts a owl:ObjectProperty ;
+    rdfs:label "adopts"@en ; skos:definition "The provision applies a provision of another body to its own group, as when a council extends a Department of Expenditure rate to its staff."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:Provision .
+iado:clarifies a owl:ObjectProperty ;
+    rdfs:label "clarifies"@en ; skos:definition "The provision explains how an earlier provision, document part, legal instrument or legal instrument part is to be read, without changing its words. The range is left open so that the core does not depend on iado-legal; shape S16 checks it."@en ;
+    rdfs:domain iado:Provision .
+iado:amends a owl:ObjectProperty ;
+    rdfs:label "amends"@en ;
+    skos:definition "The provision changes the words of a document part, a legal instrument or a legal instrument part. Derived from its text amendments by rule R9, or stated when the document gives no wording. The range is left open so that the core does not depend on iado-legal; shape S16 checks it."@en ;
+    rdfs:domain iado:Provision .
+
+iado:hasAmendmentOperation a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has amendment operation"@en ; skos:definition "Whether the amendment substitutes, inserts or omits words, or renumbers a part."@en ;
+    rdfs:domain iado:TextAmendment ; rdfs:range iado:AmendmentOperation .
+iado:amendsTextOf a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "amends text of"@en ; skos:definition "The provision, document part, legal instrument part or legal instrument whose words the amendment changes. The range is left open so that the core does not depend on iado-legal; shape S16 checks it."@en ;
+    rdfs:domain iado:TextAmendment .
+iado:oldText a owl:DatatypeProperty ;
+    rdfs:label "old text"@en ; skos:definition "The words that are replaced or omitted, or the old number of a renumbered part, as printed."@en ;
+    rdfs:domain iado:TextAmendment ; rdfs:range xsd:string .
+iado:newText a owl:DatatypeProperty ;
+    rdfs:label "new text"@en ; skos:definition "The words that are substituted or inserted, or the new number of a renumbered part, as printed."@en ;
+    rdfs:domain iado:TextAmendment ; rdfs:range xsd:string .
+
+#################################################################
+# Events (field modules add kinds of event)
+#################################################################
+
+iado:startDate a owl:DatatypeProperty ;
+    rdfs:label "start date"@en ; skos:definition "The first day of the event."@en ;
+    rdfs:domain iado:Event ; rdfs:range xsd:date .
+iado:endDate a owl:DatatypeProperty ;
+    rdfs:label "end date"@en ; skos:definition "The last day of the event."@en ;
+    rdfs:domain iado:Event ; rdfs:range xsd:date .
+iado:venue a owl:DatatypeProperty ;
+    rdfs:label "venue"@en ; skos:definition "Where the event takes place, as printed, or 'online'."@en ;
+    rdfs:domain iado:Event ; rdfs:range xsd:string .
+iado:organisedBy a owl:ObjectProperty ;
+    rdfs:label "organised by"@en ; skos:definition "A body that organises or conducts the event."@en ;
+    rdfs:domain iado:Event ; rdfs:range org:Organization .
+iado:openTo a owl:ObjectProperty ;
+    rdfs:label "open to"@en ; skos:definition "A group that may or must take part in the event."@en ;
+    rdfs:domain iado:Event ; rdfs:range iado:TargetGroup .
+
+#################################################################
+# Provenance and evidence (PROV-O)
+#################################################################
+
+# The document as IADO describes it, the source work it was published as, and a copy of that work (a PDF, a
+# scan or a transcription) are three things. The website that hosts a copy is not the authority that issued
+# the document: iado:sourceURL records where a copy came from, iado:issuedBy who issued the document. An
+# extraction or classification program is a prov:SoftwareAgent of an activity, never the source of a provision.
+
+iado:SourceDocument a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "source document"@en ;
+    skos:definition "The administrative document as it was published, as a source work, apart from any one copy of it."@en .
+iado:SourceCopy a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "source copy"@en ;
+    skos:definition "One copy of a source document, such as the PDF on a portal, a scanned image or a checked text transcription. Its integrity is recorded with spdx:checksum (algorithm and value)."@en .
+iado:EvidenceSpan a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "evidence span"@en ;
+    skos:definition "A span of a source copy, such as a sentence, paragraph, page, table or cell, that supports a fact in the graph. It holds the exact words (iado:quotedText) and may give where they are."@en .
+iado:ExtractionActivity a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "extraction activity"@en ; skos:definition "An activity that reads a source copy and produces documents, provisions or other facts of the graph."@en .
+iado:ClassificationActivity a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "classification activity"@en ; skos:definition "An activity that gives a document its form or its subject domains, by reading its heading and number or, when these are missing, its content."@en .
+iado:ReviewActivity a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "review activity"@en ; skos:definition "An activity in which a person or program reviews facts that were extracted or classified."@en .
+iado:ValidationActivity a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "validation activity"@en ; skos:definition "An activity that checks facts of the graph against shapes, rules or the source text."@en .
+
+iado:hasSourceDocument a owl:ObjectProperty ;
+    rdfs:label "has source document"@en ; skos:definition "The source work that the document was published as."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:SourceDocument .
+iado:hasSourceCopy a owl:ObjectProperty ;
+    rdfs:label "has source copy"@en ; skos:definition "A copy of the source document."@en ;
+    rdfs:domain iado:SourceDocument ; rdfs:range iado:SourceCopy .
+iado:hasEvidence a owl:ObjectProperty ;
+    rdfs:label "has evidence"@en ; skos:definition "A span of source text that supports the provision, value, document or other fact."@en ;
+    rdfs:range iado:EvidenceSpan .
+iado:evidenceIn a owl:ObjectProperty ;
+    rdfs:label "evidence in"@en ; skos:definition "The source copy that contains the evidence span."@en ;
+    rdfs:domain iado:EvidenceSpan ; rdfs:range iado:SourceCopy .
+iado:wasExtractedBy a owl:ObjectProperty ;
+    rdfs:label "was extracted by"@en ; skos:definition "The extraction activity that produced the fact."@en ;
+    rdfs:range iado:ExtractionActivity .
+iado:wasClassifiedBy a owl:ObjectProperty ;
+    rdfs:label "was classified by"@en ; skos:definition "The classification activity that gave the document its form or subject domains. A form read from the heading needs none; an inferred form should have one."@en ;
+    rdfs:domain iado:AdministrativeDocument ; rdfs:range iado:ClassificationActivity .
+iado:wasReviewedBy a owl:ObjectProperty ;
+    rdfs:label "was reviewed by"@en ; skos:definition "A review activity that checked the fact."@en ;
+    rdfs:range iado:ReviewActivity .
+iado:wasValidatedBy a owl:ObjectProperty ;
+    rdfs:label "was validated by"@en ; skos:definition "A validation activity that checked the fact."@en ;
+    rdfs:range iado:ValidationActivity .
+
+iado:quotedText a owl:DatatypeProperty ;
+    rdfs:label "quoted text"@en ;
+    skos:definition "The exact words of the source copy that support the fact, in the language of the source. Tag the text with its language (for example \"...\"@hi for Hindi) when the source is not in English."@en ;
+    rdfs:domain iado:EvidenceSpan ; rdfs:range rdf:PlainLiteral .
+iado:pageNumber a owl:DatatypeProperty ;
+    rdfs:label "page number"@en ; skos:definition "The page of the source copy that holds the evidence."@en ;
+    rdfs:domain iado:EvidenceSpan ; rdfs:range xsd:integer .
+iado:paragraphNumber a owl:DatatypeProperty ;
+    rdfs:label "paragraph number"@en ; skos:definition "The paragraph that holds the evidence, as printed."@en ;
+    rdfs:domain iado:EvidenceSpan ; rdfs:range xsd:string .
+iado:tableNumber a owl:DatatypeProperty ;
+    rdfs:label "table number"@en ; skos:definition "The table that holds the evidence, as printed."@en ;
+    rdfs:domain iado:EvidenceSpan ; rdfs:range xsd:string .
+iado:cellReference a owl:DatatypeProperty ;
+    rdfs:label "cell reference"@en ; skos:definition "The row and column of the table cell that holds the evidence."@en ;
+    rdfs:domain iado:EvidenceSpan ; rdfs:range xsd:string .
+iado:startOffset a owl:DatatypeProperty ;
+    rdfs:label "start offset"@en ; skos:definition "The character offset at which the evidence starts in the text of the source copy."@en ;
+    rdfs:domain iado:EvidenceSpan ; rdfs:range xsd:nonNegativeInteger .
+iado:endOffset a owl:DatatypeProperty ;
+    rdfs:label "end offset"@en ; skos:definition "The character offset at which the evidence ends in the text of the source copy."@en ;
+    rdfs:domain iado:EvidenceSpan ; rdfs:range xsd:nonNegativeInteger .
+spdx:fileName a owl:DatatypeProperty ; rdfs:isDefinedBy <http://spdx.org/rdf/terms> ;
+    rdfs:comment "In IADO, used on a source copy: where the copy lies inside the corpus folder that comes with the data, as a relative path with forward slashes, such as pdf/doe/doe-3d61156a8f.pdf (SPDX: the name of the file relative to the root of the package)."@en .
+iado:language a owl:DatatypeProperty ;
+    rdfs:label "language"@en ; skos:definition "A language of the document or of the copy, as a BCP 47 code."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( iado:AdministrativeDocument iado:SourceCopy ) ] ; rdfs:range xsd:string .
+iado:sourceURL a owl:DatatypeProperty ;
+    rdfs:label "source URL"@en ; skos:definition "Where the copy was downloaded from. A record of origin, not of authority; the file itself is found through spdx:fileName."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( iado:SourceDocument iado:SourceCopy ) ] ; rdfs:range xsd:anyURI .
+iado:activityMethod a owl:DatatypeProperty ;
+    rdfs:label "activity method"@en ; skos:definition "How the activity worked, such as 'read from heading', 'manual curation' or the name of a prompt or model run."@en ;
+    rdfs:domain prov:Activity ; rdfs:range xsd:string .
+iado:softwareVersion a owl:DatatypeProperty ;
+    rdfs:label "software version"@en ; skos:definition "The version of the program or model that carried out the activity."@en ;
+    rdfs:domain prov:Activity ; rdfs:range xsd:string .
+iado:confidenceScore a owl:DatatypeProperty ;
+    rdfs:label "confidence score"@en ; skos:definition "The confidence that an automated activity gives its result, between 0 and 1."@en ;
+    rdfs:domain prov:Activity ; rdfs:range xsd:decimal .
+iado:reviewOutcome a owl:DatatypeProperty ;
+    rdfs:label "review outcome"@en ; skos:definition "The outcome of a review, such as accepted, corrected or rejected."@en ;
+    rdfs:domain iado:ReviewActivity ; rdfs:range xsd:string .
+prov:startedAtTime a owl:DatatypeProperty ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:comment "In IADO: when an extraction, classification, review or validation activity started."@en .
+prov:endedAtTime a owl:DatatypeProperty ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:comment "In IADO: when an extraction, classification, review or validation activity ended."@en .
+
+# Contacts
+iado:contactFor a owl:ObjectProperty ;
+    rdfs:label "contact for"@en ; skos:definition "The post, person or body reached through the contact."@en ;
+    rdfs:domain iado:ContactPoint ; rdfs:range [ a owl:Class ; owl:unionOf ( org:Organization org:Post prov:Person ) ] .
+iado:email a owl:DatatypeProperty ;
+    rdfs:label "e-mail"@en ; skos:definition "An e-mail address of the contact."@en ;
+    rdfs:domain iado:ContactPoint ; rdfs:range xsd:string .
+iado:telephone a owl:DatatypeProperty ;
+    rdfs:label "telephone"@en ; skos:definition "A telephone number of the contact."@en ;
+    rdfs:domain iado:ContactPoint ; rdfs:range xsd:string .
+iado:address a owl:DatatypeProperty ;
+    rdfs:label "address"@en ; skos:definition "A postal or office address of the contact, such as a room number."@en ;
+    rdfs:domain iado:ContactPoint ; rdfs:range xsd:string .
+
+#################################################################
+# Axioms
+#################################################################
+
+# Different kinds of thing: a document is never its source work, a copy, a provision, a value, a group or a
+# body, and so on. Document forms are deliberately not disjoint from each other.
+[] a owl:AllDisjointClasses ; owl:members ( iado:AdministrativeDocument iado:DocumentPart iado:SourceDocument
+    iado:SourceCopy iado:EvidenceSpan iado:ContactPoint iado:Provision iado:Value iado:Condition iado:RegulatedItem
+    iado:Topic iado:GovernmentScheme iado:TargetGroup iado:Event iado:TextAmendment iado:PublishedList skos:Concept ) .
+iado:AdministrativeDocument owl:disjointWith org:Organization . iado:DocumentPart owl:disjointWith org:Organization .
+iado:SourceCopy owl:disjointWith org:Organization . iado:ContactPoint owl:disjointWith org:Organization .
+iado:SourceDocument owl:disjointWith org:Organization . iado:EvidenceSpan owl:disjointWith org:Organization .
+iado:Provision owl:disjointWith org:Organization . iado:Value owl:disjointWith org:Organization .
+iado:Condition owl:disjointWith org:Organization . iado:RegulatedItem owl:disjointWith org:Organization .
+iado:Topic owl:disjointWith org:Organization . iado:GovernmentScheme owl:disjointWith org:Organization .
+iado:TargetGroup owl:disjointWith org:Organization . iado:Event owl:disjointWith org:Organization .
+iado:TextAmendment owl:disjointWith org:Organization . iado:PublishedList owl:disjointWith org:Organization .
+# Something received is not something paid.
+iado:Entitlement owl:disjointWith iado:Charge .
+# A person, a post and a body are three different things: signing a document or holding a post does not make a
+# person a body, and a post is not the body it is in.
+[] a owl:AllDisjointClasses ; owl:members ( prov:Person org:Post org:Organization ) .
+# The three tiers of bodies.
+[] a owl:AllDisjointClasses ; owl:members ( iado:CentralAuthority iado:StatutoryBody iado:Institution ) .
+# Every provision belongs to exactly one document; every value to one provision; a text amendment has one target.
+iado:Provision rdfs:subClassOf [ a owl:Restriction ; owl:onProperty iado:provisionOf ; owl:someValuesFrom iado:AdministrativeDocument ] .
+iado:Value rdfs:subClassOf [ a owl:Restriction ; owl:onProperty [ owl:inverseOf iado:hasValue ] ; owl:someValuesFrom iado:Provision ] .
+iado:TextAmendment rdfs:subClassOf [ a owl:Restriction ; owl:onProperty iado:amendsTextOf ; owl:someValuesFrom owl:Thing ] .
+
+# Hindi labels
+iado:Addendum rdfs:label "परिशिष्ट"@hi .
+iado:Advertisement rdfs:label "विज्ञापन"@hi .
+iado:Charge rdfs:label "प्रभार"@hi .
+iado:Circular rdfs:label "परिपत्र"@hi .
+iado:ContactPoint rdfs:label "संपर्क"@hi .
+iado:Corrigendum rdfs:label "शुद्धिपत्र"@hi .
+iado:Department rdfs:label "विभाग"@hi .
+iado:Entitlement rdfs:label "हकदारी"@hi .
+iado:SourceCopy rdfs:label "फ़ाइल"@hi .
+iado:FullySuperseded rdfs:label "पूर्णतः अधिक्रमित"@hi .
+iado:TargetGroup rdfs:label "समूह"@hi .
+iado:InForce rdfs:label "प्रवृत्त"@hi .
+iado:RegulatedItem rdfs:label "मद"@hi .
+iado:Lapsed rdfs:label "व्यपगत"@hi .
+iado:Letter rdfs:label "पत्र"@hi .
+iado:Topic rdfs:label "मामला"@hi .
+iado:Ministry rdfs:label "मंत्रालय"@hi .
+iado:AdministrativeDocument rdfs:label "प्रशासनिक दस्तावेज़"@hi .
+iado:Notification rdfs:label "अधिसूचना"@hi .
+iado:OfficeMemorandum rdfs:label "कार्यालय ज्ञापन"@hi .
+iado:PartlySuperseded rdfs:label "आंशिक रूप से अधिक्रमित"@hi .
+iado:PressRelease rdfs:label "प्रेस विज्ञप्ति"@hi .
+iado:Provision rdfs:label "उपबंध"@hi .
+iado:PublicNotice rdfs:label "सार्वजनिक सूचना"@hi .
+iado:GovernmentScheme rdfs:label "योजना"@hi .
+iado:addressedTo rdfs:label "सेवा में"@hi .
+iado:amount rdfs:label "राशि"@hi .
+iado:applicableTo rdfs:label "पर लागू"@hi .
+iado:copiedTo rdfs:label "प्रतिलिपि"@hi .
+iado:corrects rdfs:label "संशोधित करता है"@hi .
+iado:deadline rdfs:label "अंतिम तिथि"@hi .
+iado:effectiveFrom rdfs:label "से प्रभावी"@hi .
+iado:effectiveUntil rdfs:label "तक प्रभावी"@hi .
+iado:issuedBy rdfs:label "द्वारा जारी"@hi .
+iado:documentNumber rdfs:label "संदर्भ संख्या"@hi .
+iado:replaces rdfs:label "प्रतिस्थापित करता है"@hi .
+iado:documentTitle rdfs:label "विषय"@hi .
+iado:supersedes rdfs:label "अधिक्रमित करता है"@hi .
+iado:withdraws rdfs:label "वापस लेता है"@hi .
+iado:AttachedOffice rdfs:label "संबद्ध कार्यालय"@hi .
+iado:OfficeOrder rdfs:label "कार्यालय आदेश"@hi .
+iado:NotYetInForce rdfs:label "अभी प्रवृत्त नहीं"@hi .
+iado:Ended rdfs:label "समाप्त"@hi .
+iado:endedOn rdfs:label "समाप्ति की तिथि"@hi .
+iado:NoRestriction rdfs:label "कोई प्रतिबंध नहीं"@hi .
+iado:UnknownCondition rdfs:label "अज्ञात शर्त"@hi .
+iado:conflictsWith rdfs:label "से विरोध"@hi .
+iado:Renumber rdfs:label "पुनर्संख्यांकन"@hi .
+iado:statusDerived rdfs:label "व्युत्पन्न स्थिति"@hi .
+
+# Term status (written by scripts/term_evidence.py from the use of each term; do not edit by hand)
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+iado:Addendum vs:term_status "unstable" .
+iado:AdministrativeDocument vs:term_status "stable" .
+iado:Advertisement vs:term_status "testing" .
+iado:Advisory vs:term_status "testing" .
+iado:AgeCondition vs:term_status "unstable" .
+iado:AmendmentOperation vs:term_status "stable" .
+iado:AmendmentOperations vs:term_status "testing" .
+iado:AmountThreshold vs:term_status "stable" .
+iado:Annexure vs:term_status "testing" .
+iado:AnnouncementKind vs:term_status "testing" .
+iado:AttachedOffice vs:term_status "unstable" .
+iado:CentralAuthority vs:term_status "stable" .
+iado:ChangeKind vs:term_status "stable" .
+iado:Chapter vs:term_status "unstable" .
+iado:Charge vs:term_status "stable" .
+iado:Circular vs:term_status "stable" .
+iado:ClarificationKind vs:term_status "unstable" .
+iado:ClassificationActivity vs:term_status "unstable" .
+iado:Clause vs:term_status "testing" .
+iado:CompensationAndPension vs:term_status "testing" .
+iado:Condition vs:term_status "stable" .
+iado:ConditionType vs:term_status "stable" .
+iado:ConditionTypes vs:term_status "testing" .
+iado:ConstitutionKind vs:term_status "stable" .
+iado:ContactPoint vs:term_status "stable" .
+iado:Corrigendum vs:term_status "stable" .
+iado:DateCondition vs:term_status "unstable" .
+iado:DecisionKind vs:term_status "stable" .
+iado:Department vs:term_status "testing" .
+iado:DocumentCharacteristic vs:term_status "stable" .
+iado:DocumentCharacteristics vs:term_status "testing" .
+iado:DocumentPart vs:term_status "stable" .
+iado:DocumentStatus vs:term_status "stable" .
+iado:DocumentStatuses vs:term_status "testing" .
+iado:EducationAndResearch vs:term_status "testing" .
+iado:Ended vs:term_status "testing" .
+iado:Entitlement vs:term_status "stable" .
+iado:Entry vs:term_status "stable" .
+iado:Event vs:term_status "stable" .
+iado:EventsAndProgrammes vs:term_status "testing" .
+iado:EvidenceSpan vs:term_status "stable" .
+iado:ExtractionActivity vs:term_status "testing" .
+iado:FinanceAndProcurement vs:term_status "testing" .
+iado:FullySuperseded vs:term_status "testing" .
+iado:GovernanceAndCommittees vs:term_status "testing" .
+iado:GovernmentScheme vs:term_status "testing" .
+iado:InForce vs:term_status "stable" .
+iado:Informative vs:term_status "testing" .
+iado:Insert vs:term_status "stable" .
+iado:Institution vs:term_status "testing" .
+iado:InstitutionGroup vs:term_status "stable" .
+iado:InstitutionalAndOrganizational vs:term_status "unstable" .
+iado:InstructionKind vs:term_status "testing" .
+iado:Insurance vs:term_status "testing" .
+iado:Lapsed vs:term_status "testing" .
+iado:LegalAndRegulatory vs:term_status "testing" .
+iado:Letter vs:term_status "testing" .
+iado:Mandatory vs:term_status "stable" .
+iado:Ministry vs:term_status "stable" .
+iado:Modalities vs:term_status "testing" .
+iado:Modality vs:term_status "stable" .
+iado:ModeCondition vs:term_status "unstable" .
+iado:NoRestriction vs:term_status "testing" .
+iado:NotYetInForce vs:term_status "testing" .
+iado:Notification vs:term_status "testing" .
+iado:OfficeMemorandum vs:term_status "stable" .
+iado:OfficeOrder vs:term_status "unstable" .
+iado:Omit vs:term_status "stable" .
+iado:OtherCondition vs:term_status "testing" .
+iado:Paragraph vs:term_status "stable" .
+iado:PartKind vs:term_status "testing" .
+iado:PartKinds vs:term_status "testing" .
+iado:PartlySuperseded vs:term_status "stable" .
+iado:PayLevel vs:term_status "unstable" .
+iado:Permissive vs:term_status "testing" .
+iado:PlaceClass vs:term_status "stable" .
+iado:PressRelease vs:term_status "testing" .
+iado:ProcedureKind vs:term_status "testing" .
+iado:Prohibitive vs:term_status "testing" .
+iado:Provision vs:term_status "stable" .
+iado:ProvisionKind vs:term_status "testing" .
+iado:ProvisionKinds vs:term_status "testing" .
+iado:PublicNotice vs:term_status "testing" .
+iado:PublishedList vs:term_status "stable" .
+iado:RegulatedItem vs:term_status "stable" .
+iado:Regulator vs:term_status "testing" .
+iado:Renumber vs:term_status "testing" .
+iado:Requested vs:term_status "testing" .
+iado:ReviewActivity vs:term_status "testing" .
+iado:Schedule vs:term_status "unstable" .
+iado:Section vs:term_status "unstable" .
+iado:ServiceAndCareers vs:term_status "testing" .
+iado:ServiceStatus vs:term_status "unstable" .
+iado:SourceCopy vs:term_status "stable" .
+iado:SourceDocument vs:term_status "testing" .
+iado:StatutoryBody vs:term_status "testing" .
+iado:SubjectDomain vs:term_status "testing" .
+iado:SubjectDomainScheme vs:term_status "testing" .
+iado:Substitute vs:term_status "stable" .
+iado:Table vs:term_status "testing" .
+iado:TargetGroup vs:term_status "stable" .
+iado:TermsKind vs:term_status "stable" .
+iado:TextAmendment vs:term_status "stable" .
+iado:Topic vs:term_status "testing" .
+iado:TradeAndExport vs:term_status "testing" .
+iado:TradeNotice vs:term_status "unstable" .
+iado:UnknownCondition vs:term_status "testing" .
+iado:ValidationActivity vs:term_status "unstable" .
+iado:Value vs:term_status "stable" .
+iado:actionText vs:term_status "stable" .
+iado:activityMethod vs:term_status "testing" .
+iado:address vs:term_status "stable" .
+iado:addressedTo vs:term_status "stable" .
+iado:administeredBy vs:term_status "testing" .
+iado:adopts vs:term_status "testing" .
+iado:amends vs:term_status "stable" .
+iado:amendsTextOf vs:term_status "stable" .
+iado:amount vs:term_status "stable" .
+iado:announces vs:term_status "stable" .
+iado:applicableTo vs:term_status "stable" .
+iado:approvedBy vs:term_status "stable" .
+iado:cellReference vs:term_status "unstable" .
+iado:changes vs:term_status "stable" .
+iado:cites vs:term_status "stable" .
+iado:clarifies vs:term_status "unstable" .
+iado:conditionText vs:term_status "stable" .
+iado:conditionValue vs:term_status "stable" .
+iado:confidenceScore vs:term_status "unstable" .
+iado:conflictsWith vs:term_status "testing" .
+iado:contactFor vs:term_status "stable" .
+iado:copiedTo vs:term_status "stable" .
+iado:corrects vs:term_status "testing" .
+iado:deadline vs:term_status "stable" .
+iado:documentNumber vs:term_status "stable" .
+iado:documentTitle vs:term_status "testing" .
+iado:effectiveFrom vs:term_status "stable" .
+iado:effectiveUntil vs:term_status "stable" .
+iado:email vs:term_status "stable" .
+iado:endDate vs:term_status "stable" .
+iado:endOffset vs:term_status "unstable" .
+iado:endedOn vs:term_status "stable" .
+iado:entryIntoForceDate vs:term_status "testing" .
+iado:evidenceIn vs:term_status "stable" .
+iado:exceptFor vs:term_status "testing" .
+iado:expiryDate vs:term_status "testing" .
+iado:extends vs:term_status "testing" .
+iado:forwards vs:term_status "stable" .
+iado:hasAdministrativeMinistry vs:term_status "stable" .
+iado:hasAmendmentOperation vs:term_status "stable" .
+iado:hasCondition vs:term_status "stable" .
+iado:hasConditionType vs:term_status "stable" .
+iado:hasContact vs:term_status "stable" .
+iado:hasDocumentCharacteristic vs:term_status "stable" .
+iado:hasEvidence vs:term_status "stable" .
+iado:hasModality vs:term_status "stable" .
+iado:hasPart vs:term_status "stable" .
+iado:hasPartKind vs:term_status "stable" .
+iado:hasProvision vs:term_status "stable" .
+iado:hasProvisionKind vs:term_status "stable" .
+iado:hasSourceCopy vs:term_status "testing" .
+iado:hasSourceDocument vs:term_status "testing" .
+iado:hasStatus vs:term_status "stable" .
+iado:hasSubjectDomain vs:term_status "testing" .
+iado:hasTargetGroup vs:term_status "testing" .
+iado:hasTextAmendment vs:term_status "stable" .
+iado:hasUnit vs:term_status "stable" .
+iado:hasValue vs:term_status "stable" .
+iado:implicitlyReplaces vs:term_status "stable" .
+iado:inContinuationOf vs:term_status "unstable" .
+iado:inPart vs:term_status "testing" .
+iado:issueDate vs:term_status "stable" .
+iado:issuedBy vs:term_status "stable" .
+iado:keepsApplicable vs:term_status "stable" .
+iado:knownOnlyByCitation vs:term_status "stable" .
+iado:language vs:term_status "testing" .
+iado:membershipDefinedBy vs:term_status "stable" .
+iado:modifies vs:term_status "testing" .
+iado:newText vs:term_status "stable" .
+iado:oldText vs:term_status "stable" .
+iado:openTo vs:term_status "stable" .
+iado:organisedBy vs:term_status "stable" .
+iado:pageNumber vs:term_status "unstable" .
+iado:paidPer vs:term_status "testing" .
+iado:paragraphNumber vs:term_status "unstable" .
+iado:partNumber vs:term_status "stable" .
+iado:partOfDocument vs:term_status "testing" .
+iado:percentOf vs:term_status "stable" .
+iado:provisionOf vs:term_status "stable" .
+iado:publishes vs:term_status "stable" .
+iado:quotedText vs:term_status "stable" .
+iado:regulates vs:term_status "stable" .
+iado:replaces vs:term_status "stable" .
+iado:respondVia vs:term_status "stable" .
+iado:reviewOutcome vs:term_status "testing" .
+iado:revises vs:term_status "stable" .
+iado:revisesValue vs:term_status "stable" .
+iado:signatory vs:term_status "stable" .
+iado:signedBy vs:term_status "stable" .
+iado:softwareVersion vs:term_status "testing" .
+iado:sourceURL vs:term_status "testing" .
+iado:startDate vs:term_status "stable" .
+iado:startOffset vs:term_status "unstable" .
+iado:statusDate vs:term_status "stable" .
+iado:statusDerived vs:term_status "stable" .
+iado:supersedes vs:term_status "stable" .
+iado:supersedesAllEarlierOn vs:term_status "stable" .
+iado:suspends vs:term_status "unstable" .
+iado:tableNumber vs:term_status "unstable" .
+iado:telephone vs:term_status "testing" .
+iado:textValue vs:term_status "stable" .
+iado:topicClass vs:term_status "stable" .
+iado:underScheme vs:term_status "testing" .
+iado:validity vs:term_status "stable" .
+iado:venue vs:term_status "stable" .
+iado:wasClassifiedBy vs:term_status "unstable" .
+iado:wasExtractedBy vs:term_status "unstable" .
+iado:wasReviewedBy vs:term_status "testing" .
+iado:wasValidatedBy vs:term_status "unstable" .
+iado:withdraws vs:term_status "stable" .
+iado:withinPart vs:term_status "stable" .

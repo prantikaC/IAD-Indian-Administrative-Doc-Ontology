@@ -1,0 +1,130 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# CBSE Notification CBSE/SE/JD(SP)2026 of 7 September 2026 (cbse-9f5b4ca46b, dev split), in continuation of
+# Circular No. Skill-31/2026 of 13 May 2026 on the CBSE Skill Expo and Guidance Festival 2026-27. It names the
+# venues of four regional events (Gorakhpur, Lucknow, Ranchi, Gaya) and the regional office whose schools may take
+# part. Only the Gorakhpur row gives a date, a registration link and a closing date; the other date cells are
+# blank, so those events have no start date. One announcement per venue, and one procedure for registration.
+# The circular of 13 May 2026 is known only from this notification (stub).
+
+kg:cbse-ntf-2026-09-07 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EventsAndProgrammes , iado:EducationAndResearch ;
+    a iado:Notification ;
+    rdfs:label "CBSE Notification CBSE/SE/JD(SP)2026, 7 September 2026 (Skill Expo 2026-27, venues of regional events)" ;
+    iado:issueDate "2026-09-07"^^xsd:date ;
+    iado:issuedBy kg:CBSE ;
+    iado:documentNumber "CBSE/SE/JD(SP)2026" ;
+    iado:documentTitle "CBSE Skill Expo and Guidance Festival – 2026-27: Intimation of Venues for Regional Events – reg." ;
+    iado:inContinuationOf kg:cbse-cir-2026-05-13 ;
+    iado:signedBy kg:CBSE-DirectorSkill ;
+    iado:signatory kg:BiswajitSaha ;
+    iado:copiedTo kg:CBSE-RegionalOffices ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-cbse-9f5b4ca46b ] ;
+    iado:hasPart kg:cbse-ntf-2026-09-07-table ;
+    iado:hasProvision kg:expo-gorakhpur , kg:expo-lucknow , kg:expo-ranchi , kg:expo-gaya , kg:expo-register .
+
+kg:cbse-ntf-2026-09-07-table a iado:DocumentPart ; iado:hasPartKind iado:Table ; iado:partNumber "1" ;
+    rdfs:label "Venues of the regional events" .
+
+kg:SkillExpo-2026 a iado:Campaign ; rdfs:label "CBSE Skill Expo and Guidance Festival 2026-27" ; iado:organisedBy kg:CBSE .
+
+kg:CBSE-Schools-Prayagraj a iado:InstitutionGroup ; rdfs:label "CBSE-affiliated schools under the Prayagraj Regional Office" ;
+    iado:membershipDefinedBy kg:CBSE .
+kg:expo-gorakhpur-event a iado:Exhibition ;
+    rdfs:label "CBSE Skill Expo and Guidance Festival 2026-27, regional event at Gorakhpur" ;
+    iado:organisedBy kg:CBSE ;
+    iado:openTo kg:CBSE-Schools-Prayagraj ;
+    iado:venue "G. D. Goenka Public School Ramnagar Karjaha, Gorakhpur - Deoria Hwy, Gorakhpur, Uttar Pradesh - 273202" ;
+    iado:startDate "2026-09-30"^^xsd:date .
+kg:expo-gorakhpur a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:cbse-ntf-2026-09-07-table ;
+    iado:applicableTo kg:CBSE-Schools-Prayagraj ;
+    iado:announces kg:expo-gorakhpur-event ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| 30 September 2026 (Wednesday) | G. D. Goenka Public School Ramnagar Karjaha, Gorakhpur - Deoria Hwy, Gorakhpur, Uttar Pradesh - 273202 | Prayagraj |" ; iado:evidenceIn kg:src-cbse-9f5b4ca46b ] .
+
+kg:CBSE-Schools-Lucknow a iado:InstitutionGroup ; rdfs:label "CBSE-affiliated schools under the Lucknow Regional Office" ;
+    iado:membershipDefinedBy kg:CBSE .
+kg:expo-lucknow-event a iado:Exhibition ;
+    rdfs:label "CBSE Skill Expo and Guidance Festival 2026-27, regional event at Lucknow" ;
+    iado:organisedBy kg:CBSE ;
+    iado:openTo kg:CBSE-Schools-Lucknow ;
+    iado:venue "Lucknow Public School, (C.P. Singh Foundation) Sector I, LDA Colony, Kanpur Rd, Ashiyana, Lucknow, Uttar Pradesh - 226012" .
+kg:expo-lucknow a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:cbse-ntf-2026-09-07-table ;
+    iado:applicableTo kg:CBSE-Schools-Lucknow ;
+    iado:announces kg:expo-lucknow-event ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| Lucknow Public School, (C.P. Singh Foundation) Sector I, LDA Colony, Kanpur Rd, Ashiyana, Lucknow, Uttar Pradesh - 226012 | Lucknow |" ; iado:evidenceIn kg:src-cbse-9f5b4ca46b ] .
+
+kg:CBSE-Schools-Ranchi a iado:InstitutionGroup ; rdfs:label "CBSE-affiliated schools under the Ranchi Regional Office" ;
+    iado:membershipDefinedBy kg:CBSE .
+kg:expo-ranchi-event a iado:Exhibition ;
+    rdfs:label "CBSE Skill Expo and Guidance Festival 2026-27, regional event at Ranchi" ;
+    iado:organisedBy kg:CBSE ;
+    iado:openTo kg:CBSE-Schools-Ranchi ;
+    iado:venue "Guru Nanak Hr. Sec. School, Pe Pee Compound, Hindpiri Rd, Hindpiri, Ranchi, Jharkhand - 834001" .
+kg:expo-ranchi a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:cbse-ntf-2026-09-07-table ;
+    iado:applicableTo kg:CBSE-Schools-Ranchi ;
+    iado:announces kg:expo-ranchi-event ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| Guru Nanak Hr. Sec. School, Pe Pee Compound, Hindpiri Rd, Hindpiri, Ranchi, Jharkhand - 834001 | Ranchi |" ; iado:evidenceIn kg:src-cbse-9f5b4ca46b ] .
+
+kg:CBSE-Schools-Patna a iado:InstitutionGroup ; rdfs:label "CBSE-affiliated schools under the Patna Regional Office" ;
+    iado:membershipDefinedBy kg:CBSE .
+kg:expo-gaya-event a iado:Exhibition ;
+    rdfs:label "CBSE Skill Expo and Guidance Festival 2026-27, regional event at Gaya" ;
+    iado:organisedBy kg:CBSE ;
+    iado:openTo kg:CBSE-Schools-Patna ;
+    iado:venue "Delhi Public School, Dubhal, PO. Chand Chaura, Gaya, Bihar – 823001" .
+kg:expo-gaya a iado:Provision ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:cbse-ntf-2026-09-07-table ;
+    iado:applicableTo kg:CBSE-Schools-Patna ;
+    iado:announces kg:expo-gaya-event ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "| Delhi Public School, Dubhal, PO. Chand Chaura, Gaya, Bihar – 823001 | Patna |" ; iado:evidenceIn kg:src-cbse-9f5b4ca46b ] .
+
+kg:expo-register a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:cbse-ntf-2026-09-07-table ;
+    iado:applicableTo kg:CBSE-Schools-Prayagraj ;
+    iado:actionText "register for the Gorakhpur event through the registration link" ;
+    iado:deadline "2026-09-24"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "All concerned schools of the respective regions are requested to register accordingly." ; iado:evidenceIn kg:src-cbse-9f5b4ca46b ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "| 24 September 2026 (Thursday) | 25 September 2026 (Friday) |" ; iado:evidenceIn kg:src-cbse-9f5b4ca46b ] .
+
+# ---------- Circular No. Skill-31/2026 of 13 May 2026, known from this notification (stub)
+
+kg:cbse-cir-2026-05-13 a iado:AdministrativeDocument ;
+    a iado:Circular ;
+    rdfs:label "CBSE Circular No. Skill-31/2026, 13 May 2026 (conduct of CBSE Skill Expo and Guidance Festival 2026-27)" ;
+    iado:issueDate "2026-05-13"^^xsd:date ;
+    iado:issuedBy kg:CBSE ;
+    iado:documentNumber "Skill-31/2026" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision kg:expo-2026-conduct .
+kg:expo-2026-conduct a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo kg:CBSEAffiliatedSchools ;
+    iado:announces kg:SkillExpo-2026 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "regarding the conduct of CBSE Skill Expo and Guidance Festival 2026–27" ; iado:evidenceIn kg:src-cbse-9f5b4ca46b ] .
+
+kg:src-cbse-9f5b4ca46b a iado:SourceCopy ;
+    iado:language "en" , "hi" ;
+    spdx:fileName "pdf/cbse/cbse-9f5b4ca46b.pdf" ;
+    iado:sourceURL "https://cbseacademic.nic.in/web_material/Notifications/2026/124_Notification_2026.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "9f5b4ca46b2b3607c9a827d0f323df81ee5100cdeba39539e4b4621d66291f95"^^xsd:hexBinary ] .

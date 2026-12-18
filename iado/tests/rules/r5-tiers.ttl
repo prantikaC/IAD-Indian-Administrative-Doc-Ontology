@@ -1,0 +1,57 @@
+# R5 with rate tables whose tiers change. A tier added: the old table is wholly revised, so the new provision
+# implicitly replaces it, and the new tier revises nothing. A tier removed: the old Z rate is not revised, so the
+# new provision only modifies the old one. Tiers swapped: values are matched by their condition, not their amount.
+# expect: ASK { t:add-x iado:revisesValue t:base-x }
+# expect: ASK { t:add-y iado:revisesValue t:base-y }
+# expect-not: ASK { t:add-z iado:revisesValue ?any }
+# expect: ASK { t:add iado:implicitlyReplaces t:base }
+# expect: ASK { t:cut iado:modifies t:big }
+# expect-not: ASK { t:cut iado:implicitlyReplaces t:big }
+# expect-not: ASK { ?v iado:revisesValue t:big-z }
+# expect: ASK { t:swap-x iado:revisesValue t:orig-x }
+# expect: ASK { t:swap-y iado:revisesValue t:orig-y }
+# expect-not: ASK { t:swap-x iado:revisesValue t:orig-y }
+# expect-not: ASK { t:swap-y iado:revisesValue t:orig-x }
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:cx a iado:Condition ; iado:hasConditionType iado:PlaceClass ; iado:conditionValue "X" .
+t:cy a iado:Condition ; iado:hasConditionType iado:PlaceClass ; iado:conditionValue "Y" .
+t:cz a iado:Condition ; iado:hasConditionType iado:PlaceClass ; iado:conditionValue "Z" .
+
+# tier added (item hra1)
+t:n1 a iado:AdministrativeDocument ; iado:issueDate "2010-01-01"^^xsd:date ; iado:hasProvision t:base , t:big , t:orig .
+t:n2 a iado:AdministrativeDocument ; iado:issueDate "2015-01-01"^^xsd:date ; iado:hasProvision t:add , t:cut , t:swap .
+t:base a iado:Provision ; iado:regulates t:hra1 ; iado:applicableTo t:staff ; iado:hasValue t:base-x , t:base-y .
+t:base-x a iado:Value ; iado:amount 30 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+t:base-y a iado:Value ; iado:amount 20 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cy .
+t:add a iado:Provision ; iado:regulates t:hra1 ; iado:applicableTo t:staff ; iado:hasValue t:add-x , t:add-y , t:add-z .
+t:add-x a iado:Value ; iado:amount 24 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+t:add-y a iado:Value ; iado:amount 16 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cy .
+t:add-z a iado:Value ; iado:amount 8 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cz .
+
+# tier removed (item hra2)
+t:big a iado:Provision ; iado:regulates t:hra2 ; iado:applicableTo t:staff ; iado:hasValue t:big-x , t:big-y , t:big-z .
+t:big-x a iado:Value ; iado:amount 30 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+t:big-y a iado:Value ; iado:amount 20 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cy .
+t:big-z a iado:Value ; iado:amount 10 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cz .
+t:cut a iado:Provision ; iado:regulates t:hra2 ; iado:applicableTo t:staff ; iado:hasValue t:cut-x , t:cut-y .
+t:cut-x a iado:Value ; iado:amount 24 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+t:cut-y a iado:Value ; iado:amount 16 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cy .
+
+# tiers swapped (item hra3)
+t:orig a iado:Provision ; iado:regulates t:hra3 ; iado:applicableTo t:staff ; iado:hasValue t:orig-x , t:orig-y .
+t:orig-x a iado:Value ; iado:amount 24 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+t:orig-y a iado:Value ; iado:amount 16 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cy .
+t:swap a iado:Provision ; iado:regulates t:hra3 ; iado:applicableTo t:staff ; iado:hasValue t:swap-x , t:swap-y .
+t:swap-x a iado:Value ; iado:amount 16 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cx .
+t:swap-y a iado:Value ; iado:amount 24 ; iado:hasUnit unit:PERCENT ; iado:hasCondition t:cy .
+
+<https://w3id.org/iado/test/n1> iado:issuedBy <urn:audit:issuer> .
+
+<https://w3id.org/iado/test/n2> iado:issuedBy <urn:audit:issuer> .
+

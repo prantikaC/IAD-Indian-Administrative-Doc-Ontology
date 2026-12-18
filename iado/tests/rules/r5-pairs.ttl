@@ -1,0 +1,82 @@
+# R5a counterexamples (ported from the v19 review, pairs.py): ten pairs of amounts, one item per pair; the later
+# value has amount 2, the earlier amount 1. Only pair 0 warrants a match: 1 different issuers, 2 exception added,
+# 3 explicitly unrestricted versus unrecorded, 4 known but unrepresented condition, 5 different groups via
+# hasTargetGroup, 6 different value recipients, 7 no recorded recipient, 8 different provision recipients,
+# 9 no recorded issuer.
+# expect: ASK { t:v01 iado:revisesValue t:v00 }
+# expect-not: ASK { t:v11 iado:revisesValue t:v10 }
+# expect-not: ASK { t:v21 iado:revisesValue t:v20 }
+# expect-not: ASK { t:v31 iado:revisesValue t:v30 }
+# expect-not: ASK { t:v41 iado:revisesValue t:v40 }
+# expect-not: ASK { t:v51 iado:revisesValue t:v50 }
+# expect-not: ASK { t:v61 iado:revisesValue t:v60 }
+# expect-not: ASK { t:v71 iado:revisesValue t:v70 }
+# expect-not: ASK { t:v81 iado:revisesValue t:v80 }
+# expect-not: ASK { t:v91 iado:revisesValue t:v90 }
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:n00 a iado:AdministrativeDocument ; iado:hasProvision t:p00 ; iado:issueDate "2020-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p00 a iado:Provision ; iado:regulates t:item0 ; iado:hasValue t:v00 ; iado:applicableTo t:G0 .
+t:v00 a iado:Value ; iado:amount 1 .
+t:n01 a iado:AdministrativeDocument ; iado:hasProvision t:p01 ; iado:issueDate "2021-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p01 a iado:Provision ; iado:regulates t:item0 ; iado:hasValue t:v01 ; iado:applicableTo t:G0 .
+t:v01 a iado:Value ; iado:amount 2 .
+t:n10 a iado:AdministrativeDocument ; iado:hasProvision t:p10 ; iado:issueDate "2020-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p10 a iado:Provision ; iado:regulates t:item1 ; iado:hasValue t:v10 ; iado:applicableTo t:G0 .
+t:v10 a iado:Value ; iado:amount 1 .
+t:n11 a iado:AdministrativeDocument ; iado:hasProvision t:p11 ; iado:issueDate "2021-01-01"^^xsd:date ; iado:issuedBy t:body1 .
+t:p11 a iado:Provision ; iado:regulates t:item1 ; iado:hasValue t:v11 ; iado:applicableTo t:G0 .
+t:v11 a iado:Value ; iado:amount 2 .
+t:n20 a iado:AdministrativeDocument ; iado:hasProvision t:p20 ; iado:issueDate "2020-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p20 a iado:Provision ; iado:regulates t:item2 ; iado:hasValue t:v20 ; iado:applicableTo t:G0 .
+t:v20 a iado:Value ; iado:amount 1 .
+t:n21 a iado:AdministrativeDocument ; iado:hasProvision t:p21 ; iado:issueDate "2021-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p21 a iado:Provision ; iado:regulates t:item2 ; iado:hasValue t:v21 ; iado:applicableTo t:G0 ; iado:exceptFor t:X .
+t:v21 a iado:Value ; iado:amount 2 .
+t:n30 a iado:AdministrativeDocument ; iado:hasProvision t:p30 ; iado:issueDate "2020-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p30 a iado:Provision ; iado:regulates t:item3 ; iado:hasValue t:v30 ; iado:applicableTo t:G0 .
+t:v30 a iado:Value ; iado:amount 1 .
+t:n31 a iado:AdministrativeDocument ; iado:hasProvision t:p31 ; iado:issueDate "2021-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p31 a iado:Provision ; iado:regulates t:item3 ; iado:hasValue t:v31 ; iado:applicableTo t:G0 ; iado:hasCondition t:c3 .
+t:v31 a iado:Value ; iado:amount 2 .
+t:n40 a iado:AdministrativeDocument ; iado:hasProvision t:p40 ; iado:issueDate "2020-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p40 a iado:Provision ; iado:regulates t:item4 ; iado:hasValue t:v40 ; iado:applicableTo t:G0 .
+t:v40 a iado:Value ; iado:amount 1 .
+t:n41 a iado:AdministrativeDocument ; iado:hasProvision t:p41 ; iado:issueDate "2021-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p41 a iado:Provision ; iado:regulates t:item4 ; iado:hasValue t:v41 ; iado:applicableTo t:G0 ; iado:hasCondition t:c4 .
+t:v41 a iado:Value ; iado:amount 2 .
+t:n50 a iado:AdministrativeDocument ; iado:hasProvision t:p50 ; iado:issueDate "2020-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p50 a iado:Provision ; iado:regulates t:item5 ; iado:hasValue t:v50 ; iado:hasTargetGroup t:G0 .
+t:v50 a iado:Value ; iado:amount 1 .
+t:n51 a iado:AdministrativeDocument ; iado:hasProvision t:p51 ; iado:issueDate "2021-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p51 a iado:Provision ; iado:regulates t:item5 ; iado:hasValue t:v51 ; iado:hasTargetGroup t:G1 .
+t:v51 a iado:Value ; iado:amount 2 .
+t:n60 a iado:AdministrativeDocument ; iado:hasProvision t:p60 ; iado:issueDate "2020-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p60 a iado:Provision ; iado:regulates t:item6 ; iado:hasValue t:v60 ; iado:applicableTo t:G0 .
+t:v60 a iado:Value ; iado:amount 1 ; iado:applicableTo t:vG0 .
+t:n61 a iado:AdministrativeDocument ; iado:hasProvision t:p61 ; iado:issueDate "2021-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p61 a iado:Provision ; iado:regulates t:item6 ; iado:hasValue t:v61 ; iado:applicableTo t:G0 .
+t:v61 a iado:Value ; iado:amount 2 ; iado:applicableTo t:vG1 .
+t:n70 a iado:AdministrativeDocument ; iado:hasProvision t:p70 ; iado:issueDate "2020-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p70 a iado:Provision ; iado:regulates t:item7 ; iado:hasValue t:v70 .
+t:v70 a iado:Value ; iado:amount 1 .
+t:n71 a iado:AdministrativeDocument ; iado:hasProvision t:p71 ; iado:issueDate "2021-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p71 a iado:Provision ; iado:regulates t:item7 ; iado:hasValue t:v71 .
+t:v71 a iado:Value ; iado:amount 2 .
+t:n80 a iado:AdministrativeDocument ; iado:hasProvision t:p80 ; iado:issueDate "2020-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p80 a iado:Provision ; iado:regulates t:item8 ; iado:hasValue t:v80 ; iado:applicableTo t:G0 .
+t:v80 a iado:Value ; iado:amount 1 .
+t:n81 a iado:AdministrativeDocument ; iado:hasProvision t:p81 ; iado:issueDate "2021-01-01"^^xsd:date ; iado:issuedBy t:body0 .
+t:p81 a iado:Provision ; iado:regulates t:item8 ; iado:hasValue t:v81 ; iado:applicableTo t:G1 .
+t:v81 a iado:Value ; iado:amount 2 .
+t:n90 a iado:AdministrativeDocument ; iado:hasProvision t:p90 ; iado:issueDate "2020-01-01"^^xsd:date .
+t:p90 a iado:Provision ; iado:regulates t:item9 ; iado:hasValue t:v90 ; iado:applicableTo t:G0 .
+t:v90 a iado:Value ; iado:amount 1 .
+t:n91 a iado:AdministrativeDocument ; iado:hasProvision t:p91 ; iado:issueDate "2021-01-01"^^xsd:date .
+t:p91 a iado:Provision ; iado:regulates t:item9 ; iado:hasValue t:v91 ; iado:applicableTo t:G0 .
+t:v91 a iado:Value ; iado:amount 2 .
+t:c3 iado:hasConditionType iado:NoRestriction .
+t:c4 iado:hasConditionType iado:UnknownCondition .

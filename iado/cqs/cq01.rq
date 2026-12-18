@@ -1,0 +1,16 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ1 Who issued document N, from which post was it signed, and by whom?
+# Test: N = KVS letter of 28.03.2025 on the revised CPD guidelines; the signer is the person named on the document; the post is optional
+
+SELECT ?issuer ?post ?signer WHERE {
+  VALUES ?document { ex:kvs-ltr-2025-03-28 }
+  ?document iado:issuedBy ?issuer . OPTIONAL { ?document iado:signedBy ?post }
+  OPTIONAL { ?document iado:signatory ?signer }
+}

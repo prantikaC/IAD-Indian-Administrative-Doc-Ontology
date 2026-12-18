@@ -1,0 +1,19 @@
+PREFIX iado: <https://w3id.org/iado#>
+PREFIX kg:   <https://w3id.org/iado/kg/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# U3 Which benefits may be extended to staff group G, by which document, on what earlier basis, and under
+#    what condition?
+# Test: employees of DST autonomous bodies who are covered under NPS.
+
+SELECT ?doc ?issuer ?issued ?benefit ?modality ?condition ?basis ?basisDate ?basisIsStub ?quote WHERE {
+  VALUES ?grp { kg:DST-AB-NPS-Employees }
+  ?p iado:applicableTo ?grp ; iado:regulates/rdfs:label ?benefit ; iado:hasModality ?modality ;
+     iado:hasEvidence/iado:quotedText ?quote .
+  ?doc iado:hasProvision ?p ; iado:issueDate ?issued ; iado:issuedBy/rdfs:label ?issuer .
+  OPTIONAL { ?p iado:hasCondition/iado:conditionText ?condition }
+  OPTIONAL { ?doc iado:cites ?b . ?b iado:issueDate ?basisDate ; rdfs:label ?basis .
+             BIND (EXISTS { ?b iado:knownOnlyByCitation true } AS ?basisIsStub) }
+}
+ORDER BY ?issued ?basisDate

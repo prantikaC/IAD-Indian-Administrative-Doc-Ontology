@@ -1,0 +1,140 @@
+# CSIR O.M. F.No. 7-10(3)/2003-R&A/HR-III (13.05.2025): the DG re-constitutes the Central Grievance
+# Committee (CGC) for two years from the date of the O.M.
+# Members are seats, i.e. posts in the committee (org:postIn). The people the O.M. names are appointed to
+# their seats by rule p3 (iado:Appointment), for the committee's term, so a person can be traced across
+# constitutions. Ex-officio seats (4, 5, 8) name only a post, so no one is appointed to them. The chair
+# seat is an iado:Chair. The earlier constitution that this one replaces is not in the corpus and the O.M.
+# gives no reference to it, so no replacement is recorded.
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:CSIR-CGC-4 a org:Post ;
+    rdfs:label "Ex-Officio Member, CGC: Joint Secretary (Admn.), CSIR" ;
+    org:postIn ex:CSIR-CGC .
+
+ex:CSIR-CGC-5 a org:Post ;
+    rdfs:label "Ex-Officio Member, CGC: Financial Advisor, CSIR" ;
+    org:postIn ex:CSIR-CGC .
+
+ex:CSIR-CGC-8 a org:Post ;
+    rdfs:label "Member Secretary, CGC: Sr. DS/DS dealing with CGC matters" ;
+    org:postIn ex:CSIR-CGC .
+
+ex:csir-om-2025-05-13 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:GovernanceAndCommittees ;
+    rdfs:label "CSIR O.M. F.No. 7-10(3)/2003-R&A/HR-III, 13 May 2025" ;
+    iado:issueDate "2025-05-13"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:csir-cgc-p1,
+        ex:csir-cgc-p2,
+        ex:csir-cgc-p3 ;
+    iado:issuedBy ex:CSIR ;
+    iado:documentNumber "F.No. 7-10(3)/2003-R&A/HR-III" ;
+    iado:signedBy ex:CSIR-DS-HRIII ;
+    iado:documentTitle "Constitution of Central Grievance Committee (CGC) at CSIR Headquarters" .
+
+ex:AnuradhaMadhukar a prov:Person ;
+    rdfs:label "Dr. (Mrs.) Anuradha Madhukar" .
+
+ex:CSIR-CGC-1 a iado:Chair ;
+    rdfs:label "Chairman, CGC" ;
+    org:postIn ex:CSIR-CGC .
+
+ex:CSIR-CGC-2 a org:Post ;
+    rdfs:label "Member, CGC (seat 2)" ;
+    org:postIn ex:CSIR-CGC .
+
+ex:CSIR-CGC-3 a org:Post ;
+    rdfs:label "Member, CGC (seat 3)" ;
+    org:postIn ex:CSIR-CGC .
+
+ex:CSIR-CGC-6 a org:Post ;
+    rdfs:label "Member, CGC (Liaison officer of OBCs)" ;
+    org:postIn ex:CSIR-CGC .
+
+ex:CSIR-CGC-7 a org:Post ;
+    rdfs:label "Member, CGC (Liaison officer of SC/ST)" ;
+    org:postIn ex:CSIR-CGC .
+
+ex:NareshChandraMurmu a prov:Person ;
+    rdfs:label "Dr. Naresh Chandra Murmu" .
+
+ex:PrasadBhukya a prov:Person ;
+    rdfs:label "Sh. Prasad Bhukya" .
+
+ex:RamAVishwakarma a prov:Person ;
+    rdfs:label "Dr. Ram A. Vishwakarma" .
+
+ex:ZabeerAhmed a prov:Person ;
+    rdfs:label "Dr. Zabeer Ahmed" .
+
+ex:asg-cgc-2025-1 a iado:Appointment ;
+    iado:concernsPerson ex:RamAVishwakarma ;
+    iado:concernsPost ex:CSIR-CGC-1 .
+
+ex:asg-cgc-2025-2 a iado:Appointment ;
+    iado:concernsPerson ex:ZabeerAhmed ;
+    iado:concernsPost ex:CSIR-CGC-2 .
+
+ex:asg-cgc-2025-3 a iado:Appointment ;
+    iado:concernsPerson ex:NareshChandraMurmu ;
+    iado:concernsPost ex:CSIR-CGC-3 .
+
+ex:asg-cgc-2025-6 a iado:Appointment ;
+    iado:concernsPerson ex:AnuradhaMadhukar ;
+    iado:concernsPost ex:CSIR-CGC-6 .
+
+ex:asg-cgc-2025-7 a iado:Appointment ;
+    iado:concernsPerson ex:PrasadBhukya ;
+    iado:concernsPost ex:CSIR-CGC-7 .
+
+ex:csir-cgc-p1 a iado:Provision ;
+    iado:topicClass iado:Grievance ;
+    iado:applicableTo ex:CSIREmployees ;
+    iado:constitutes ex:CSIR-CGC ;
+    iado:effectiveUntil "2027-05-13"^^xsd:date ;
+    iado:hasProvisionKind iado:ConstitutionKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The DG, CSIR has been pleased to re-constitute the Central Grievance Committee (CGC) with the following composition" ; iado:evidenceIn ex:src-csir-cgc ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "The tenure of this Committee shall be for a period of two years from the date of issuance of this OM." ; iado:evidenceIn ex:src-csir-cgc ] ;
+    iado:validity "fixed term" .
+
+ex:csir-cgc-p2 a iado:Provision ;
+    iado:topicClass iado:Grievance ;
+    iado:applicableTo ex:CSIREmployees ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Central Grievance Committee shall act as an Appellate Authority in case an employee is not satisfied with the decision of the Local Grievance Committee (LGC)" ; iado:evidenceIn ex:src-csir-cgc ] .
+
+ex:csir-cgc-p3 a iado:Provision ;
+    iado:topicClass iado:Appointment ;
+    iado:applicableTo ex:CSIREmployees ;
+    iado:effectiveUntil "2027-05-13"^^xsd:date ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:makes ex:asg-cgc-2025-1,
+        ex:asg-cgc-2025-2,
+        ex:asg-cgc-2025-3,
+        ex:asg-cgc-2025-6,
+        ex:asg-cgc-2025-7 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Dr. (Mrs.) Anuradha Madhukar, Chief Scientist, ISTAD, CSIR Hqrs." ; iado:evidenceIn ex:src-csir-cgc ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "Dr. Naresh Chandra Murmu, Director, CSIR-CMERI, Durgapur" ; iado:evidenceIn ex:src-csir-cgc ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "Dr. Ram A. Vishwakarma, Distinguished Scientist (Former Director, CSIR-IIIM, Jammu)" ; iado:evidenceIn ex:src-csir-cgc ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "Dr. Zabeer Ahmed, Director, CSIR-IIIM, Jammu" ; iado:evidenceIn ex:src-csir-cgc ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "Sh. Prasad Bhukya, Senior Scientist, CSIR-TMD, CSIR Hqrs." ; iado:evidenceIn ex:src-csir-cgc ] ;
+    iado:validity "fixed term" .
+
+ex:CSIR-CGC a iado:GrievanceCommittee ;
+    rdfs:label "Central Grievance Committee (CGC), CSIR Headquarters" ;
+    org:subOrganizationOf ex:CSIR .
+
+
+# Kinds of provisions that their links do not show, set by hand.
+<https://w3id.org/iado/example/csir-cgc-p2> iado:hasProvisionKind iado:InstructionKind .
+
+# Modality of each provision, read from its wording (must, may, must not, informs).
+ex:csir-cgc-p1 iado:hasModality iado:Informative .
+ex:csir-cgc-p2 iado:hasModality iado:Mandatory .
+ex:csir-cgc-p3 iado:hasModality iado:Informative .

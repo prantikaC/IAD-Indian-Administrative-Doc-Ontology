@@ -1,0 +1,9 @@
+# expect: inconsistent
+# person has domain CareerChange, so using it on an examination makes the examination a career change.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+
+t:e a iado:Examination ;
+    iado:concernsPerson t:p .
+

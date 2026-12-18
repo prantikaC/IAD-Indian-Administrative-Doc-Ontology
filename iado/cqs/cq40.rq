@@ -1,0 +1,12 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+
+# CQ40 Has person X been a member of committee Y?
+# Test: X = Dr. Zabeer Ahmed, Y = CSIR Central Grievance Committee
+
+ASK {
+  ?r iado:makes ?a . ?a a iado:Appointment ; iado:concernsPerson ex:ZabeerAhmed ; iado:concernsPost ?seat .
+  ?seat org:postIn ex:CSIR-CGC .
+}

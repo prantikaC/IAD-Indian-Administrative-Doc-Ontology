@@ -1,0 +1,17 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ45 Which documents changed the words of document D, in which part, and how?
+# Test: D = Foreign Trade Policy 2023 (the document itself or any of its parts)
+
+SELECT ?document ?amendment ?part ?operation ?date WHERE {
+  VALUES ?doc { ex:FTP2023 }
+  ?amendment iado:amendsTextOf ?part ; iado:hasAmendmentOperation ?operation .
+  FILTER (?part = ?doc || EXISTS { ?part iado:partOfInstrument+ ?doc } || EXISTS { ?part iado:withinPart*/^iado:hasPart ?doc })
+  ?document iado:hasProvision/iado:hasTextAmendment ?amendment ; iado:issueDate ?date .
+}

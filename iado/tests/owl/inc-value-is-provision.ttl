@@ -1,0 +1,8 @@
+# expect: inconsistent
+# A value is not a provision: the domain of iado:hasValue types its subject as a provision.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+t:v a iado:Value ; iado:hasValue t:w .

@@ -1,0 +1,104 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# IRDAI circular IRDAI/HLT/REG/CIR/051/03/2021 of 18 March 2021 (irdai-7c886f399a, dev split) to general and
+# standalone health insurers: in partial modification of the guidelines of 7 July 2020 on the standard individual
+# health insurance product, insurers must offer a sum insured from Rs. 50,000 to Rs. 10,00,000 under Arogya
+# Sanjeevani from 1 May 2021. Premium tables are filed under clause C(10) of the 2019 guidelines on minor
+# modifications. The 2020 circular is known only from this one (stub); its own limits are not stated here.
+
+kg:irdai-cir-2021-03-18 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:Insurance ;
+    a iado:Circular ;
+    rdfs:label "IRDAI circular IRDAI/HLT/REG/CIR/051/03/2021, 18 March 2021 (Arogya Sanjeevani sum insured)" ;
+    iado:issueDate "2021-03-18"^^xsd:date ;
+    iado:issuedBy kg:IRDAI ;
+    iado:documentNumber "IRDAI/HLT/REG/CIR/051/03/2021" ;
+    iado:documentTitle "Modification in Guidelines on Standard Individual Health Insurance Product" ;
+    iado:cites kg:irdai-cir-2020-07-07 ;
+    iado:approvedBy kg:IRDAI-CompetentAuthority ;
+    iado:addressedTo kg:HealthInsurers ;
+    iado:signedBy kg:IRDAI-GM-Health ;
+    iado:signatory kg:DVSRamesh ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-irdai-7c886f399a ] ;
+    iado:hasPart kg:irdai-cir-2021-para2 , kg:irdai-cir-2021-para3 , kg:irdai-cir-2021-para4 ;
+    iado:hasProvision kg:as-p1 , kg:as-p2 , kg:as-p3 .
+
+kg:irdai-cir-2021-para2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2" .
+kg:irdai-cir-2021-para3 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "3" .
+kg:irdai-cir-2021-para4 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "4" .
+
+kg:IRDAI-GM-Health a org:Post ; rdfs:label "General Manager (Health), IRDAI" ; org:postIn kg:IRDAI .
+kg:DVSRamesh a prov:Person ; rdfs:label "D V S Ramesh" ; iado:holdsPost kg:IRDAI-GM-Health .
+kg:IRDAI-CompetentAuthority a org:Post ; rdfs:label "Competent Authority, IRDAI" ; org:postIn kg:IRDAI .
+kg:HealthInsurers a iado:IntermediaryGroup ;
+    rdfs:label "All general and standalone health insurers (except ECGC and AIC)" ; iado:membershipDefinedBy kg:IRDAI .
+
+kg:ArogyaSanjeevani a iado:HealthInsurance ; rdfs:label "Arogya Sanjeevani Policy (standard individual health insurance product)" .
+kg:IRDAI-MinorModGuidelines2019 a iado:Guideline ;
+    rdfs:label "Guidelines on Filing of Minor Modifications in the approved Individual Insurance Products offered by General and Stand Alone Health Insurers on Certification Basis (IRDA/HLT/CIR/MISC/151/09/2019, 20 September 2019)" .
+kg:IRDAI-MinorModGuidelines2019-C10 a iado:LegalInstrumentPart ; iado:partOfInstrument kg:IRDAI-MinorModGuidelines2019 ;
+    iado:hasPartKind iado:Clause ; iado:partNumber "C (10)" .
+
+kg:si-min a iado:Condition ; iado:hasConditionType iado:OtherCondition ; iado:conditionText "minimum sum insured" .
+kg:si-max a iado:Condition ; iado:hasConditionType iado:OtherCondition ; iado:conditionText "maximum sum insured" .
+
+kg:as-p1 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:irdai-cir-2021-para2 ;
+    iado:applicableTo kg:HealthInsurers ;
+    iado:regulates kg:ArogyaSanjeevani ;
+    iado:hasValue kg:as-p1-min , kg:as-p1-max ;
+    iado:modifies kg:sihi-2020-limits ;
+    iado:effectiveFrom "2021-05-01"^^xsd:date ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "in partial modification of the extant guidelines, insurers shall mandatorily offer the sum insured between Rs. 50,000/- to Rs.10,00,000/- under the standard product Arogya Sanjeevani w.e.f 1st May,2021 or earlier." ; iado:evidenceIn kg:src-irdai-7c886f399a ] .
+kg:as-p1-min a iado:Value ; iado:amount 50000 ; iado:hasUnit unit:CCY_INR ; iado:hasCondition kg:si-min .
+kg:as-p1-max a iado:Value ; iado:amount 1000000 ; iado:hasUnit unit:CCY_INR ; iado:hasCondition kg:si-max .
+
+kg:as-p2 a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:inPart kg:irdai-cir-2021-para3 ;
+    iado:applicableTo kg:HealthInsurers ;
+    iado:regulates kg:ArogyaSanjeevani ;
+    iado:actionText "file the premium tables for the revised sum insured slabs under clause C (10) of the 2019 minor-modification guidelines" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "3. The tables of premium rates for revised sum assured slabs shall be filed in terms of Clause C (10) of" ; iado:evidenceIn kg:src-irdai-7c886f399a ] .
+
+kg:as-p3 a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:irdai-cir-2021-para4 ;
+    iado:applicableTo kg:HealthInsurers ;
+    iado:regulates kg:ArogyaSanjeevani ;
+    iado:actionText "launch the modified Arogya Sanjeevani Policy after filing it, keeping the same UIN" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "4. Insurers may launch the modified version of the \"Arogya Sanjeevani Policy\" after filing the same on Certification Basis as referred to at Para (3) above. The UIN allotted by the Authority will be retained." ; iado:evidenceIn kg:src-irdai-7c886f399a ] .
+
+# ---------- the guidelines circular of 7 July 2020, known from this one (stub)
+
+kg:irdai-cir-2020-07-07 a iado:AdministrativeDocument ;
+    a iado:Circular ;
+    rdfs:label "IRDAI circular IRDAI/HLT/REG/CIR/172/07/2020, 7 July 2020 (Guidelines on standard individual health insurance product)" ;
+    iado:issueDate "2020-07-07"^^xsd:date ;
+    iado:issuedBy kg:IRDAI ;
+    iado:documentNumber "IRDAI/HLT/REG/CIR/172/07/2020" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision kg:sihi-2020-limits .
+kg:sihi-2020-limits a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo kg:HealthInsurers ;
+    iado:regulates kg:ArogyaSanjeevani ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "specifying norms on minimum and maximum sum insured limits." ; iado:evidenceIn kg:src-irdai-7c886f399a ] .
+
+kg:src-irdai-7c886f399a a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/irdai/irdai-7c886f399a.pdf" ;
+    iado:sourceURL "https://irdai.gov.in/documents/37343/365525/Modification+in+Guidelines+on+Standard+Individual+Health+Insurance+Product.pdf/a875f61a-babf-0949-4170-f28da40cf08d?version=1.1&t=1638574893928&download=true"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "7c886f399a34ce314412a4dd899b78a2d6ab04a50ecb220242f7c71579d326a9"^^xsd:hexBinary ] .

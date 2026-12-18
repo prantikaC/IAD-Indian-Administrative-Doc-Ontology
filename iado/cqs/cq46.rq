@@ -1,0 +1,11 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+
+# CQ46 Whose approval does document N record?
+# Test: N = ICAR circular of 05.08.2026 on the final seniority list of Senior Administrative Officers (a post)
+#       and UGC notification of 17.02.1969 specifying degrees (a body)
+
+SELECT ?document ?approver WHERE {
+  VALUES ?document { ex:icar-circ-2026-08-05 ex:ugc-notif-1969-02-17 }
+  ?document iado:approvedBy ?approver .
+}

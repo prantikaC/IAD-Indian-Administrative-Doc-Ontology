@@ -1,0 +1,102 @@
+# R7 and R8: one notice per row of the status truth table (docs/status.md). The rules run on today's date, so
+# past dates are in 2020-2023 and future ones in 2099.
+# expect: ASK { t:n-future iado:hasStatus iado:NotYetInForce }
+# expect: ASK { t:n-live iado:hasStatus iado:InForce }
+# expect: ASK { t:n-live-lapsed iado:hasStatus iado:InForce }
+# expect: ASK { t:n-part iado:hasStatus iado:PartlySuperseded }
+# expect: ASK { t:n-kept iado:hasStatus iado:PartlySuperseded }
+# expect: ASK { t:n-full iado:hasStatus iado:FullySuperseded }
+# expect: ASK { t:n-lapsed iado:hasStatus iado:Lapsed }
+# expect: ASK { t:n-mixed iado:hasStatus iado:Ended }
+# expect: ASK { t:n-later iado:hasStatus iado:InForce }
+# expect: ASK { t:n-stub iado:hasStatus iado:Undetermined }
+# a replacement that starts before the printed end ends the provision then; the printed end stays
+# expect: ASK { t:full-a iado:endedOn "2021-06-01"^^xsd:date ; iado:effectiveUntil "2022-12-31"^^xsd:date }
+# a correction ends the corrected provision from its start, so it never applied
+# expect: ASK { t:full-b iado:endedOn "2020-01-01"^^xsd:date }
+# a replacement dated after the printed end leaves the printed end in place
+# expect: ASK { t:mixed-a iado:endedOn "2021-01-01"^^xsd:date }
+# a replacement that takes effect in 2099 is known, but the provision still applies today
+# expect: ASK { t:later-a iado:endedOn "2099-01-01"^^xsd:date }
+# expect-not: ASK { ?n iado:hasStatus ?s1 , ?s2 . FILTER (?s1 != ?s2) }
+# expect-not: ASK { ?n iado:hasStatus ?s . FILTER NOT EXISTS { ?n iado:statusDate ?d } }
+# expect: ASK { t:n-noflag iado:hasStatus iado:Undetermined }
+# expect-not: ASK { t:n-noflag iado:hasStatus iado:FullySuperseded }
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# NotYetInForce: every provision starts after today
+t:n-future a iado:AdministrativeDocument ; iado:issueDate "2026-01-01"^^xsd:date ; iado:hasProvision t:future-a .
+t:future-a a iado:Provision ; iado:effectiveFrom "2099-01-01"^^xsd:date .
+
+# InForce: nothing ended
+t:n-live a iado:AdministrativeDocument ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:live-a .
+t:live-a a iado:Provision .
+
+# InForce: one provision lapsed, the other applies, none replaced
+t:n-live-lapsed a iado:AdministrativeDocument ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:ll-a , t:ll-b .
+t:ll-a a iado:Provision ; iado:effectiveUntil "2021-01-01"^^xsd:date .
+t:ll-b a iado:Provision .
+
+# PartlySuperseded: one replaced, one applies
+t:n-part a iado:AdministrativeDocument ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:part-a , t:part-b .
+t:part-a a iado:Provision .
+t:part-b a iado:Provision .
+
+# PartlySuperseded: the only provision is replaced but a savings clause keeps it
+t:n-kept a iado:AdministrativeDocument ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:kept-a .
+t:kept-a a iado:Provision .
+
+# FullySuperseded: one replaced before its printed end, one corrected, one withdrawn
+t:n-full a iado:AdministrativeDocument ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:full-a , t:full-b , t:full-c .
+t:full-a a iado:Provision ; iado:effectiveUntil "2022-12-31"^^xsd:date .
+t:full-b a iado:Provision .
+t:full-c a iado:Provision .
+
+# Lapsed: every provision reached its own end
+t:n-lapsed a iado:AdministrativeDocument ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:lap-a , t:lap-b .
+t:lap-a a iado:Provision ; iado:effectiveUntil "2021-01-01"^^xsd:date .
+t:lap-b a iado:Provision ; iado:effectiveUntil "2022-01-01"^^xsd:date .
+
+# Ended: one lapsed (its replacement came after its end), one replaced
+t:n-mixed a iado:AdministrativeDocument ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:mixed-a , t:mixed-b .
+t:mixed-a a iado:Provision ; iado:effectiveUntil "2021-01-01"^^xsd:date .
+t:mixed-b a iado:Provision .
+
+# InForce: the replacement takes effect in 2099
+t:n-later a iado:AdministrativeDocument ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:later-a .
+t:later-a a iado:Provision .
+
+# the later notices
+t:m1 a iado:AdministrativeDocument ; iado:issueDate "2021-06-01"^^xsd:date ;
+    iado:hasProvision t:m-part , t:m-kept , t:m-save , t:m-full-a , t:m-full-b , t:m-full-c , t:m-mixed-a , t:m-mixed-b .
+t:m-part a iado:Provision ; iado:replaces t:part-a .
+t:m-kept a iado:Provision ; iado:replaces t:kept-a .
+t:m-save a iado:Provision ; iado:keepsApplicable t:kept-a .
+t:m-full-a a iado:Provision ; iado:replaces t:full-a .
+t:m-full-b a iado:Provision ; iado:corrects t:full-b .
+t:m-full-c a iado:Provision ; iado:withdraws t:full-c .
+t:m-mixed-a a iado:Provision ; iado:replaces t:mixed-a .
+t:m-mixed-b a iado:Provision ; iado:replaces t:mixed-b .
+t:m2 a iado:AdministrativeDocument ; iado:issueDate "2026-01-01"^^xsd:date ; iado:hasProvision t:m-later .
+t:m-later a iado:Provision ; iado:replaces t:later-a ; iado:effectiveFrom "2099-01-01"^^xsd:date .
+
+# a stub notice whose one recorded provision was replaced: its other provisions are not known to have ended
+t:n-stub a iado:AdministrativeDocument ; iado:knownOnlyByCitation true ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:stub-a .
+t:stub-a a iado:Provision ; iado:knownOnlyByCitation true .
+t:m3 a iado:AdministrativeDocument ; iado:issueDate "2021-06-01"^^xsd:date ; iado:hasProvision t:m-stub .
+t:m-stub a iado:Provision ; iado:replaces t:stub-a .
+
+# The curator states that every provision is entered, so R8 may conclude that nothing applies any more.
+t:n-full iado:allProvisionsRecorded true .
+t:n-lapsed iado:allProvisionsRecorded true .
+t:n-mixed iado:allProvisionsRecorded true .
+
+# The same situation as n-full without that statement: a provision that was not entered may still apply.
+t:n-noflag a iado:AdministrativeDocument ; iado:issueDate "2020-01-01"^^xsd:date ; iado:hasProvision t:noflag-a .
+t:noflag-a a iado:Provision .
+t:n-noflag-later a iado:AdministrativeDocument ; iado:issueDate "2021-01-01"^^xsd:date ; iado:hasProvision t:noflag-new .
+t:noflag-new a iado:Provision ; iado:replaces t:noflag-a .

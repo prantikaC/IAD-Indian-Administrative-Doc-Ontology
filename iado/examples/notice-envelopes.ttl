@@ -1,0 +1,609 @@
+# Seven notices from the question-writing sample (data/cq_tool_set2), chosen to cover what notices say
+# about themselves (addressees, copy lists, contacts, links), actions with deadlines, events, appointments,
+# vacancies, examinations and RTI. Every rule quotes its source verbatim (check step 6).
+# =====================================================================================
+# 1. KVS letter of 28.03.2025 on the revised CPD guidelines (kvs-c1-3): who, when, to whom, an action
+# =====================================================================================
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ChandanaMandal a prov:Person ;
+    rdfs:label "Chandana Mandal" ;
+    iado:holdsPost ex:KVS-JC-Trg .
+
+ex:RCKandera a prov:Person ;
+    rdfs:label "Shri R.C. Kandera" ;
+    iado:holdsPost ex:UGC-DS-Admn .
+
+ex:aiims-adv-2026-05-29 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:ServiceAndCareers ;
+    rdfs:label "AIIMS advertisement for the post of Principal Library and Information Officer, 29 May 2026" ;
+    iado:issueDate "2026-05-29"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-aiims-plio ] ;
+    a iado:Advertisement ;
+    iado:hasProvision ex:aiims-plio-p1 ;
+    iado:issuedBy ex:AIIMS ;
+    iado:documentNumber "F. No. 3-5/2025-Estt. (RCT)" ;
+    iado:cites ex:dopt-om-2010-06-17 ;
+    iado:documentTitle "Filling up the post of Principal Library and Information Officer in Level-13 in Pay Matrix at AIIMS, New Delhi on deputation basis" .
+
+ex:cbse-notif-2026-03-13 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EducationAndResearch , iado:EventsAndProgrammes ;
+    rdfs:label "CBSE notification on exposure visits of school principals, 13 March 2026" ;
+    iado:issueDate "2026-03-13"^^xsd:date ;
+    iado:copiedTo ex:CBSE-RegionalDirectors,
+        ex:KVS-Commissioner,
+        ex:NVS-Commissioner ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-cbse-visit ] ;
+    a iado:Notification ;
+    iado:hasContact ex:cbse-skedu-contact ;
+    iado:hasProvision ex:cbse-ev-p1,
+        ex:cbse-ev-p2,
+        ex:cbse-ev-p3 ;
+    iado:issuedBy ex:CBSE ;
+    iado:documentNumber "CBSE/Dir/SE/2026" ;
+    iado:signedBy ex:CBSE-Dir-SE ;
+    iado:documentTitle "Exposure Visit of CBSE School Principals to Organizations/ Institutions of Eminence in India" .
+
+ex:csir-net-2023-11-08 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EducationAndResearch ;
+    rdfs:label "CSIR notice on online registration for the Joint CSIR-UGC NET December 2023" ;
+    iado:issueDate "2023-11-08"^^xsd:date ;
+    rdfs:comment "No date is printed. iado:issueDate is read from the time stamp in the file name (...20231108171856068.pdf)." ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-csir-net ] ;
+    a iado:PublicNotice ;
+    iado:hasContact ex:nta-csirnet-helpdesk ;
+    iado:hasProvision ex:csir-net-p1 ;
+    iado:issuedBy ex:CSIR ;
+    iado:signedBy ex:CSIR-HRDG-US-Exam ;
+    iado:documentTitle "Regarding Online Registration of Joint CSIR-UGC NET Exam Dec 2023" .
+
+ex:doe-om-2005-11-17 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:LegalAndRegulatory ;
+    rdfs:label "DoE O.M. No. 11011/1/2005-GAD, 17 November 2005 (RTI counters)" ;
+    iado:issueDate "2005-11-17"^^xsd:date ;
+    iado:addressedTo ex:DoE-DS-A,
+        ex:DoE-Dir-PF1,
+        ex:DoE-Dir-PF2 ;
+    iado:copiedTo ex:DoE-SO-RI ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-doe-rti ] ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:doe-rti-p1,
+        ex:doe-rti-p2 ;
+    iado:issuedBy ex:DoE ;
+    dct:relation ex:RTIAct2005 ;
+    rdfs:comment "The arrangements are made 'as per RTI Act, 2005'; no power under the Act is invoked, so the Act is related, not the legal basis." ;
+    iado:documentNumber "No.11011/1/2005-GAD" ;
+    iado:signedBy ex:DoE-US-GAD ;
+    iado:documentTitle "Opening of counters for receiving applications as per RTI Act, 2005." .
+
+ex:kvs-ltr-2025-03-28 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EducationAndResearch ;
+    rdfs:label "KVS letter on the revised CPD guidelines, 28 March 2025" ;
+    iado:issueDate "2025-03-28"^^xsd:date ;
+    iado:addressedTo ex:KVS-DC-RO ;
+    iado:copiedTo ex:KVS-AC-IT,
+        ex:KVS-DC-Acad,
+        ex:KVS-JC-Acad,
+        ex:ZIET-Directors ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-kvs-cpd ] ;
+    a iado:Letter ;
+    iado:hasProvision ex:kvs-cpd-p1,
+        ex:kvs-cpd-p2 ;
+    iado:issuedBy ex:KVS ;
+    dct:relation ex:NEP2020 ;
+    rdfs:comment "The guidelines align with the mandate of NEP 2020; no power is invoked, so the policy is related, not the legal basis." ;
+    iado:documentNumber "11-ACTR0Ltr/50/2025-AC(TRG)/2590-622" ;
+    iado:signedBy ex:KVS-JC-Trg ;
+    iado:documentTitle "Revision of CPD Guidelines for the Year 2025 - regarding" .
+
+ex:shs-do-2026-09-07 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EventsAndProgrammes ;
+    rdfs:label "D.O. letter of DDWS and DoUD on Swachhata Hi Seva 2026, 7 September 2026" ;
+    iado:issueDate "2026-09-07"^^xsd:date ;
+    iado:addressedTo ex:CentralMinistrySecretaries ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-shs ] ;
+    a iado:Letter ;
+    iado:hasProvision ex:shs-p4, ex:shs-p5, ex:shs-p6, ex:shs-p7, ex:shs-p1,
+        ex:shs-p2,
+        ex:shs-p3 ;
+    iado:issuedBy ex:DDWS,
+        ex:DoUD ;
+    iado:documentNumber "S-18020/47/2026-SBM-II-DDWS" ;
+    iado:signedBy ex:DDWS-Secretary,
+        ex:DoUD-Secretary .
+
+ex:ugc-pr-2013-01-19 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:ServiceAndCareers , iado:GovernanceAndCommittees ;
+    rdfs:label "UGC press release on the appointment of the UGC Chairman, 19 January 2013" ;
+    iado:issueDate "2013-01-19"^^xsd:date ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy ex:src-ugc-chair ] ;
+    a iado:PressRelease ;
+    iado:hasProvision ex:ugc-chair-p1 ;
+    iado:issuedBy ex:UGC ;
+    iado:signedBy ex:UGC-DS-Admn ;
+    iado:documentTitle "Appointment of UGC Chairman" .
+
+ex:AIIMS-PLIO a org:Post ;
+    rdfs:label "Principal Library and Information Officer (Level 13), AIIMS New Delhi" ;
+    org:postIn ex:AIIMS .
+
+ex:AnalogousLibraryOfficers a iado:StaffGroup ;
+    rdfs:label "Officers of governments, universities, statutory or autonomous bodies or R&D organisations holding analogous library posts" .
+
+ex:CBSE-DD-SE a org:Post ;
+    rdfs:label "Deputy Director, Department of Skill Education, CBSE" ;
+    org:postIn ex:CBSE .
+
+ex:CBSE-Dir-SE a org:Post ;
+    rdfs:label "Professor and Director (Skill Education), CBSE" ;
+    org:postIn ex:CBSE .
+
+ex:CBSE-RegionalDirectors a org:Post ;
+    rdfs:label "Regional Director or Regional Officer, every CBSE region" ;
+    org:postIn ex:CBSE .
+
+ex:CPDHoursPerYear a iado:RegulatedItem ;
+    rdfs:label "CPD hours per teacher per year" .
+
+ex:CSIR-HRDG-US-Exam a org:Post ;
+    rdfs:label "Under Secretary, Exam Unit, CSIR HRDG" ;
+    org:postIn ex:CSIR .
+
+ex:CSIR-UGC-NET-Dec-2023 a iado:Examination ;
+    rdfs:label "Joint CSIR-UGC NET December 2023" ;
+    iado:openTo ex:NETCandidates ;
+    iado:organisedBy ex:NTA .
+
+ex:CentralMinistrySecretaries a org:Post ;
+    rdfs:label "Secretary, every Ministry of the Central Government" ;
+    org:postIn ex:GoI .
+
+ex:DDWS-Secretary a org:Post ;
+    rdfs:label "Secretary, DDWS" ;
+    org:postIn ex:DDWS .
+
+ex:DoE-DS-A a org:Post ;
+    rdfs:label "Deputy Secretary (Administration), Department of Expenditure" ;
+    org:postIn ex:DoE .
+
+ex:DoE-Dir-PF1 a org:Post ;
+    rdfs:label "Director (PF-I), Department of Expenditure" ;
+    org:postIn ex:DoE .
+
+ex:DoE-Dir-PF2 a org:Post ;
+    rdfs:label "Director (PF-II), Department of Expenditure" ;
+    org:postIn ex:DoE .
+
+ex:DoE-US-GAD a org:Post ;
+    rdfs:label "Under Secretary (GAD), Department of Expenditure" ;
+    org:postIn ex:DoE .
+
+ex:DoPT a iado:Department ;
+    rdfs:label "Department of Personnel and Training" .
+
+ex:DoUD-Secretary a org:Post ;
+    rdfs:label "Secretary, DoUD" ;
+    org:postIn ex:DoUD .
+
+ex:ExposureVisitTADACap a iado:DailyAllowance,
+        iado:TravellingAllowance ;
+    rdfs:label "Ceiling on TA/DA reimbursed for an exposure visit" .
+
+ex:KVS-AC-IT a org:Post ;
+    rdfs:label "Assistant Commissioner, IT Cell, KVS HQ" ;
+    org:postIn ex:KVS .
+
+ex:KVS-Commissioner a org:Post ;
+    rdfs:label "Commissioner, KVS" ;
+    org:postIn ex:KVS .
+
+ex:KVS-DC-Acad a org:Post ;
+    rdfs:label "Deputy Commissioner (Academics) I and II, KVS HQ" ;
+    org:postIn ex:KVS .
+
+ex:KVS-DC-RO a org:Post ;
+    rdfs:label "Deputy Commissioner, every KVS Regional Office" ;
+    org:postIn ex:KVS .
+
+ex:KVS-JC-Acad a org:Post ;
+    rdfs:label "Joint Commissioner (Academics), KVS HQ" ;
+    org:postIn ex:KVS .
+
+ex:KVSRegionalOffices a iado:InstitutionGroup ;
+    rdfs:label "KVS Regional Offices" ;
+    iado:membershipDefinedBy ex:KVS .
+
+ex:KVSTeachers a iado:TeacherGroup ;
+    rdfs:label "Teachers of Kendriya Vidyalayas" ;
+    iado:membershipDefinedBy ex:KVS .
+
+ex:NEP2020 a eli:LegalResource ;
+    rdfs:label "National Education Policy 2020" .
+
+ex:NVS a iado:SchoolOrganisation ;
+    rdfs:label "Navodaya Vidyalaya Samiti" ;
+    iado:hasAdministrativeMinistry ex:MoE .
+
+ex:NVS-Commissioner a org:Post ;
+    rdfs:label "Commissioner, NVS" ;
+    org:postIn ex:NVS .
+
+ex:RTIAct2005 a eli:LegalResource ;
+    rdfs:label "Right to Information Act, 2005" .
+
+ex:SHS-2026 a iado:Campaign ;
+    rdfs:label "Swachhata Hi Seva 2026" ;
+    iado:endDate "2026-10-02"^^xsd:date ;
+    iado:openTo ex:CentralMinistries ;
+    iado:organisedBy ex:DDWS,
+        ex:DoUD ;
+    iado:startDate "2026-09-17"^^xsd:date .
+
+ex:VedPrakash a prov:Person ;
+    rdfs:label "Prof. Ved Prakash" ;
+    iado:holdsPost ex:UGC-Chairman .
+
+ex:ZIET-Directors a org:Post ;
+    rdfs:label "Director, every Zonal Institute of Education and Training" ;
+    org:postIn ex:KVS .
+
+ex:aiims-plio-p1 a iado:Provision ;
+    iado:topicClass iado:Vacancy ;
+    iado:actionText "forward applications in the enclosed proforma to the Director, AIIMS, New Delhi" ;
+    iado:advertises ex:aiims-plio-vacancy ;
+    iado:applicableTo ex:AnalogousLibraryOfficers ;
+    iado:hasCondition ex:aiims-plio-p1-c ;
+    iado:deadline "2026-06-30"^^xsd:date ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Application are invited to fill up the one (01) post of Principal Library and Information Officer on promotion/deputation basis (composite method) in Level-13 in Pay Matrix at AIIMS, New Delhi" ; iado:evidenceIn ex:src-aiims-plio ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "may please be forwarded to the Director, All India Institute of Medical Sciences, Ansari Nagar, New Delhi-29 immediately, but not later than 30.06.2026." ; iado:evidenceIn ex:src-aiims-plio ] .
+
+ex:aiims-plio-p1-c a iado:Condition ;
+    iado:conditionText "maximum age 56 years on the closing date of receipt of application" .
+
+ex:aiims-plio-vacancy a iado:Vacancy ;
+    iado:numberOfPosts 1 ;
+    iado:recruitmentMode "promotion/deputation basis (composite method)" ;
+    iado:vacantPost ex:AIIMS-PLIO .
+
+ex:asg-ved-prakash-2013 a iado:Appointment ;
+    iado:concernsPerson ex:VedPrakash ;
+    iado:concernsPost ex:UGC-Chairman .
+
+ex:cbse-ev-p1 a iado:Provision ;
+    iado:topicClass iado:Training ;
+    iado:actionText "register for an exposure visit" ;
+    iado:announces ex:cbse-visit-icai-2026,
+        ex:cbse-visit-iiser-2026 ;
+    iado:applicableTo ex:CBSESchoolPrincipals ;
+    iado:hasCondition ex:cbse-ev-p1-c ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The registration link is- https://forms.gle/fwk9GjvK2b2iQMUr6" ; iado:evidenceIn ex:src-cbse-visit ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "only principals who have not attended any previous exposure visit may apply" ; iado:evidenceIn ex:src-cbse-visit ] ;
+    iado:respondVia "https://forms.gle/fwk9GjvK2b2iQMUr6"^^xsd:anyURI .
+
+ex:cbse-ev-p1-c a iado:Condition ;
+    iado:conditionText "only principals who have not attended any previous exposure visit may apply" .
+
+ex:cbse-ev-p2 a iado:Provision ;
+    iado:topicClass iado:Training ;
+    iado:applicableTo ex:CBSESchoolPrincipals ;
+    iado:hasCondition ex:cbse-ev-p2-c ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "CBSE will reimburse TA/DA up to ₹10,000 or actuals (whichever is less) to Government and Private Independent School Principals, subject to submission of certified hard copies of original bills." ; iado:evidenceIn ex:src-cbse-visit ] ;
+    iado:regulates ex:ExposureVisitTADACap ;
+    iado:hasValue ex:cbse-ev-p2-v .
+
+ex:cbse-ev-p2-c a iado:Condition ;
+    iado:conditionText "subject to submission of certified hard copies of original bills" .
+
+ex:cbse-ev-p2-v a iado:Value ;
+    iado:amount 10000 ;
+    iado:hasUnit unit:CCY_INR .
+
+ex:cbse-ev-p3 a iado:Provision ;
+    iado:topicClass iado:Training ;
+    iado:actionText "submit TA/DA bills with supporting documents and a one-page visit report in hard copy within 10 days of completion of the visit" ;
+    iado:applicableTo ex:CBSESchoolPrincipals ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "TA/DA bills, along with supporting documents and a one-page visit report, must be submitted in hard copy within 10 days of completion of the visit" ; iado:evidenceIn ex:src-cbse-visit ] .
+
+ex:cbse-skedu-contact a iado:ContactPoint ;
+    rdfs:label "Deputy Director, Department of Skill Education, CBSE" ;
+    iado:contactFor ex:CBSE-DD-SE ;
+    iado:email "skedu-77@cbse.shiksha.in" .
+
+ex:cbse-visit-icai-2026 a iado:Visit ;
+    rdfs:label "Exposure visit to ICAI, Nagpur" ;
+    iado:endDate "2026-03-30"^^xsd:date ;
+    iado:openTo ex:CBSESchoolPrincipals ;
+    iado:organisedBy ex:CBSE ;
+    iado:startDate "2026-03-30"^^xsd:date ;
+    iado:venue "Institute of Chartered Accountants of India (ICAI), Dhantoli, Nagpur" .
+
+ex:cbse-visit-iiser-2026 a iado:Visit ;
+    rdfs:label "Exposure visit to IISER Berhampur" ;
+    iado:endDate "2026-03-30"^^xsd:date ;
+    iado:openTo ex:CBSESchoolPrincipals ;
+    iado:organisedBy ex:CBSE ;
+    iado:startDate "2026-03-30"^^xsd:date ;
+    iado:venue "Indian Institute of Science Education and Research (IISER), Berhampur, Odisha" .
+
+ex:csir-net-p1 a iado:Provision ;
+    iado:topicClass iado:Examination ;
+    iado:actionText "register online after reading the Information Bulletin" ;
+    iado:announces ex:CSIR-UGC-NET-Dec-2023 ;
+    iado:applicableTo ex:NETCandidates ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Online registration for JOINT CSIR-UGC NET DECEMBER 2023 is live at link https://csirnet.nta.ac.in for period specified." ; iado:evidenceIn ex:src-csir-net ] ;
+    iado:respondVia "https://csirnet.nta.ac.in"^^xsd:anyURI .
+
+ex:doe-rti-inspection a iado:ContactPoint ;
+    rdfs:label "Inspection of records under RTI, Department of Expenditure" ;
+    iado:address "Room No.167-A, North Block" ;
+    iado:contactFor ex:DoE .
+
+ex:doe-rti-p1 a iado:Provision ;
+    iado:topicClass iado:InformationRequest ;
+    iado:applicableTo ex:RTIApplicantsDoE ;
+    iado:hasContact ex:doe-rti-receipt ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "applications may be received at R&I Br., i.e. Room No.28, North Block" ; iado:evidenceIn ex:src-doe-rti ] .
+
+ex:doe-rti-p2 a iado:Provision ;
+    iado:topicClass iado:InformationRequest ;
+    iado:applicableTo ex:RTIApplicantsDoE ;
+    iado:hasContact ex:doe-rti-inspection ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "the applicants can inspect the records in Room No.167-A, North Block" ; iado:evidenceIn ex:src-doe-rti ] .
+
+ex:doe-rti-receipt a iado:ContactPoint ;
+    rdfs:label "RTI applications, Department of Expenditure" ;
+    iado:address "R&I Br., Room No.28, North Block" ;
+    iado:contactFor ex:DoE-SO-RI .
+
+ex:dopt-om-2010-06-17 a iado:AdministrativeDocument ;
+    rdfs:label "DoPT O.M. No. 06/08/2009-Estt.(Pay-II), 17 June 2010 (standard terms of deputation)" ;
+    iado:issueDate "2010-06-17"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DoPT ;
+    iado:documentNumber "06/08/2009-Estt.(Pay-II)" .
+
+ex:kvs-cpd-p1 a iado:Provision ;
+    iado:topicClass iado:Training ;
+    iado:actionText "disseminate the Revised CPD Guidelines for the Year 2025 to all Kendriya Vidyalayas in the region" ;
+    iado:applicableTo ex:KVSRegionalOffices ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The Revised CPD Guidelines for the Year 2025 are attached for dissemination to all Kendriya Vidyalayas (KVs) in your region." ; iado:evidenceIn ex:src-kvs-cpd ] .
+
+ex:kvs-cpd-p2 a iado:Provision ;
+    iado:topicClass iado:Training ;
+    iado:applicableTo ex:KVSTeachers ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "In 2024, the then existing format of 21-day in-service course conducted once every six years, was replaced with a structured system of 50 hours of CPD each year." ; iado:evidenceIn ex:src-kvs-cpd ] ;
+    iado:regulates ex:CPDHoursPerYear ;
+    iado:hasValue ex:kvs-cpd-p2-v .
+
+ex:kvs-cpd-p2-v a iado:Value ;
+    iado:amount 50 ;
+    iado:hasUnit unit:HR .
+
+ex:nta-csirnet-helpdesk a iado:ContactPoint ;
+    rdfs:label "NTA help desk for CSIR-UGC NET" ;
+    iado:contactFor ex:NTA ;
+    iado:email "csirnet@nta.ac.in" ;
+    iado:telephone "011-40759000",
+        "011-69227700" .
+
+ex:shs-p1 a iado:Provision ;
+    iado:topicClass iado:Campaign ;
+    iado:announces ex:SHS-2026 ;
+    iado:applicableTo ex:CentralMinistries ;
+    iado:hasProvisionKind iado:AnnouncementKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The campaign will begin from 17th September 2026, culminating on 2nd October 2026, being observed as Swachh Bharat Diwas." ; iado:evidenceIn ex:src-shs ] .
+
+ex:shs-p2 a iado:Provision ;
+    iado:topicClass iado:Campaign ;
+    iado:actionText "assign a Nodal Officer of the rank of Joint Secretary or equivalent for SHS-2026 and communicate the officer's contact details" ;
+    iado:applicableTo ex:CentralMinistries ;
+    iado:deadline "2026-09-10"^^xsd:date ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Assign a Nodal Officer of the rank of Joint Secretary or equivalent to coordinate SHS-2026 on behalf of the Ministry/Department. The contact details of the Nodal Officer should be communicated by 10th September, 2026" ; iado:evidenceIn ex:src-shs ] ;
+    iado:respondVia "mailto:amit.choubey@nic.in"^^xsd:anyURI,
+        "mailto:surabhi.malik@ias.gov.in"^^xsd:anyURI .
+
+ex:shs-p3 a iado:Provision ;
+    iado:topicClass iado:Campaign ;
+    iado:actionText "upload the activities undertaken during SHS-2026 every day" ;
+    iado:applicableTo ex:CentralMinistries ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Activities undertaken during SHS-2026 are to be uploaded on daily basis on the specially curated IT Portal for SHS-2026 (https://swachhatahiseva.gov.in/)." ; iado:evidenceIn ex:src-shs ] ;
+    iado:respondVia "https://swachhatahiseva.gov.in/"^^xsd:anyURI .
+
+ex:ugc-chair-p1 a iado:Provision ;
+    iado:topicClass iado:CareerChange ;
+    iado:applicableTo ex:UGCEmployees ;
+    iado:effectiveFrom "2013-01-18"^^xsd:date ;
+    iado:hasProvisionKind iado:DecisionKind ;
+    iado:makes ex:asg-ved-prakash-2013 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The Government of India has appointed Prof. Ved Prakash as Chairman of University Grants Commission (UGC) on 18th January, 2013." ; iado:evidenceIn ex:src-ugc-chair ] .
+
+ex:AIIMS a iado:Institute ;
+    rdfs:label "All India Institute of Medical Sciences, New Delhi" .
+
+ex:DoE-SO-RI a org:Post ;
+    rdfs:label "Section Officer (R&I), Department of Expenditure" ;
+    org:postIn ex:DoE .
+
+ex:KVS-JC-Trg a org:Post ;
+    rdfs:label "Joint Commissioner (Training), KVS" ;
+    org:postIn ex:KVS .
+
+ex:NETCandidates a iado:StudentGroup ;
+    rdfs:label "Candidates for the Joint CSIR-UGC NET" ;
+    iado:membershipDefinedBy ex:NTA .
+
+ex:RTIApplicantsDoE a iado:TargetGroup ;
+    rdfs:label "Applicants under the RTI Act to the Department of Expenditure" ;
+    iado:membershipDefinedBy ex:DoE .
+
+ex:UGC-Chairman a iado:Chair ;
+    rdfs:label "Chairman, UGC" ;
+    org:postIn ex:UGC .
+
+ex:UGC-DS-Admn a org:Post ;
+    rdfs:label "Deputy Secretary (Administration), UGC" ;
+    org:postIn ex:UGC .
+
+ex:src-aiims-plio a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "e33d718d9b820d5488b7343b412ca395ff4846871d1a8d3db68057b2164846ff"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_distractors/icmr/1782371496_vacancycircular25_06_2026.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/icmr/icmr-76568b87a1.txt" .
+
+ex:src-csir-net a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "0f1b223a40861712ecac62941336a70d3c6c39fc2079053b986364260020f58c"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_extension/csir/Regarding_Online_Registration_of_Join_CSIR_UGC_Net_Exam_Dec_2023_20231108171856068.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/csir/csir-29f4884ccb.txt" .
+
+ex:src-ugc-chair a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "5d2d2df3686d760247195bfad45e17f6070f1c2030f2362e036aca1a0ec04e5c"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_extension/ugc/0740546_pressrelease.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/ugc/ugc-a166859b82.txt" .
+
+ex:DDWS a iado:Department ;
+    rdfs:label "Department of Drinking Water and Sanitation, Ministry of Jal Shakti" .
+
+ex:DoUD a iado:Department ;
+    rdfs:label "Department of Urban Development, Ministry of Housing and Urban Affairs" .
+
+ex:NTA a iado:ExaminationAgency ;
+    rdfs:label "National Testing Agency" ;
+    iado:hasAdministrativeMinistry ex:MoE .
+
+ex:src-doe-rti a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "27190367202e77bc63303351d20a37d462cbd49fdb595580ace5809e7008c93e"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_distractors/doe/rticount_1.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/doe/doe-05a6d7d8bf.txt" .
+
+ex:src-kvs-cpd a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "023639905c6cf3501b60f0a96da3ec62e53f99c90f20c95a6b57d334e27a0b9b"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_distractors/kvs/2025042811.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/kvs/kvs-5b789a8e1b.txt" .
+
+ex:CentralMinistries a iado:InstitutionGroup ;
+    rdfs:label "Ministries and Departments of the Central Government and the institutions under them" ;
+    iado:membershipDefinedBy ex:GoI .
+
+ex:src-cbse-visit a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "89b691e09de3730ded2fb8ab77ef4564818a86a2e158b480ba7bda408fe5e05e"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_distractors/cbse/32_Notification_2026.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/cbse/cbse-71a02644e0.txt" .
+
+ex:src-shs a iado:SourceCopy ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "0900cda020a8057240ae0353dd1d03938088f8c5a9f207f05851152340795f39"^^xsd:hexBinary ] ;
+    ex:localPath "data/om_text/raw_om_distractors/icmr/1789617697_do_lettertosecretaries.txt" ;
+    iado:language "en" ;
+    spdx:fileName "text/icmr/icmr-c16d4d0bb8.txt" .
+
+ex:CBSESchoolPrincipals a iado:StaffGroup ;
+    rdfs:label "Principals of CBSE-affiliated schools" ;
+    iado:membershipDefinedBy ex:CBSE .
+
+ex:CBSE a iado:SchoolBoard ;
+    rdfs:label "Central Board of Secondary Education" ;
+    iado:hasAdministrativeMinistry ex:MoE .
+
+ex:KVS a iado:SchoolOrganisation ;
+    rdfs:label "Kendriya Vidyalaya Sangathan" ;
+    iado:hasAdministrativeMinistry ex:MoE .
+
+
+# Kinds of provisions that their links do not show, set by hand.
+<https://w3id.org/iado/example/doe-rti-p1> iado:hasProvisionKind iado:InstructionKind .
+<https://w3id.org/iado/example/doe-rti-p2> iado:hasProvisionKind iado:InstructionKind .
+
+# Modality of each provision, read from its wording (must, may, must not, informs).
+ex:aiims-plio-p1 iado:hasModality iado:Permissive .
+ex:cbse-ev-p1 iado:hasModality iado:Permissive .
+ex:cbse-ev-p2 iado:hasModality iado:Permissive .
+ex:cbse-ev-p3 iado:hasModality iado:Mandatory .
+ex:csir-net-p1 iado:hasModality iado:Permissive .
+ex:doe-rti-p1 iado:hasModality iado:Permissive .
+ex:doe-rti-p2 iado:hasModality iado:Permissive .
+ex:kvs-cpd-p1 iado:hasModality iado:Mandatory .
+ex:kvs-cpd-p2 iado:hasModality iado:Informative .
+ex:shs-p1 iado:hasModality iado:Informative .
+ex:shs-p2 iado:hasModality iado:Requested .
+ex:shs-p3 iado:hasModality iado:Mandatory .
+ex:ugc-chair-p1 iado:hasModality iado:Informative .
+
+# From the v19 review: the printed signatory and who must act
+ex:kvs-ltr-2025-03-28 iado:signatory ex:ChandanaMandal ; iado:hasEvidence ex:kvs-signature .
+ex:kvs-signature a iado:EvidenceSpan ; iado:quotedText "(Chandana Mandal) Joint Commissioner (Trg)" ; iado:evidenceIn ex:src-kvs-cpd .
+ex:shs-p2 iado:actionAssignedTo ex:CentralMinistries .
+ex:shs-p3 iado:actionAssignedTo ex:CentralMinistries ; dct:relation ex:SHS-2026 .
+
+# ---------- Paragraph 8 of the SHS-2026 letter (v20: six actions of differing force). The list opens with "are
+# requested to", so each item is a request unless its own wording says otherwise: item iii "should ensure" is
+# advisory, and item vi "are to be uploaded" (ex:shs-p3) stays mandatory. Item i is ex:shs-p2.
+ex:shs-p2 iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "8. In view of the same, Central Ministries/Departments are requested to:" ; iado:evidenceIn ex:src-shs ] .
+ex:shs-p4 a iado:Provision ;
+    iado:topicClass iado:Campaign ; iado:hasProvisionKind iado:InstructionKind ; iado:hasModality iado:Requested ;
+    iado:applicableTo ex:CentralMinistries ; iado:actionAssignedTo ex:CentralMinistries ;
+    iado:actionText "mobilise all CPSEs, subordinate offices, field units and institutions during the SHS-2026 fortnight" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "ii. Mobilize all CPSEs/ subordinate offices/ field units / institutions under the Ministry during the SHS-2026 fortnight for the activities at para (3) above." ; iado:evidenceIn ex:src-shs ] .
+ex:shs-p5 a iado:Provision ;
+    iado:topicClass iado:Campaign ; iado:hasProvisionKind iado:InstructionKind ; iado:hasModality iado:Advisory ;
+    iado:applicableTo ex:CentralMinistries ; iado:actionAssignedTo ex:CentralMinistries ;
+    iado:actionText "ensure that all institutions under the Ministry take a special cleanliness drive during the campaign" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "iii. Every Ministry / Department should ensure all their Institutions/ Organisations/ CPSEs/Campuses under their jurisdiction take a special cleanliness drive during the campaign period." ; iado:evidenceIn ex:src-shs ] .
+ex:shs-p6 a iado:Provision ;
+    iado:topicClass iado:Campaign ; iado:hasProvisionKind iado:InstructionKind ; iado:hasModality iado:Requested ;
+    iado:applicableTo ex:CentralMinistries ; iado:actionAssignedTo ex:CentralMinistries ;
+    iado:actionText "promote partnerships with private organisations, NGOs, CSOs, corporates and philanthropists" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "iv. Promote partnerships with private sector organizations, NGOs, CSOs, Corporates, philanthropists and other related stakeholders etc." ; iado:evidenceIn ex:src-shs ] .
+ex:shs-p7 a iado:Provision ;
+    iado:topicClass iado:Campaign ; iado:hasProvisionKind iado:InstructionKind ; iado:hasModality iado:Requested ;
+    iado:applicableTo ex:CentralMinistries ; iado:actionAssignedTo ex:CentralMinistries ;
+    iado:actionText "plan an advocacy strategy and promote the activities of SHS-2026" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "v. Plan an effective advocacy strategy and ensure due promotion of activities undertaken during SHS-2026." ; iado:evidenceIn ex:src-shs ] .
+
+# The rest of the eligibility the advertisement states (v20, CQ31): the service route at Level 12/11, the essential
+# qualifications and the evidence for the age limit
+ex:aiims-plio-p1 iado:applicableTo ex:Level12or11LibraryOfficers ;
+    iado:hasCondition ex:aiims-plio-q1 , ex:aiims-plio-q2 , ex:aiims-plio-q3 .
+ex:Level12or11LibraryOfficers a iado:StaffGroup ;
+    rdfs:label "Officers with at least 5 years of regular service at Level 12, or 8 years at Level 11, or equivalent" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "with at least 5/8 years of regular service in the post in the scale of Level-12/Level-11 respectively, or equivalent" ; iado:evidenceIn ex:src-aiims-plio ] .
+ex:aiims-plio-q1 a iado:Condition ;
+    iado:conditionText "at least a second class Master's degree in Science (preferably biological sciences)" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "i) Atleast a second class Master's Degree in Science (preferably in Biological sciences) of a recognized University or equivalent;" ; iado:evidenceIn ex:src-aiims-plio ] .
+ex:aiims-plio-q2 a iado:Condition ;
+    iado:conditionText "a degree or equivalent diploma in library science" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "ii) Degree or equivalent Diploma in Lib. Science of a recognized Institution or University; and" ; iado:evidenceIn ex:src-aiims-plio ] .
+ex:aiims-plio-q3 a iado:Condition ;
+    iado:conditionText "7 years' experience in a supervisory capacity in a library of standing" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "iii) 7 years' experience in a supervisory capacity in a library of standing." ; iado:evidenceIn ex:src-aiims-plio ] .
+ex:aiims-plio-p1-c iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The maximum age limit for appointment by deputation shall not exceed 56 years as on the closing date of receipt of application." ; iado:evidenceIn ex:src-aiims-plio ] .

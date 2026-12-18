@@ -1,0 +1,170 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://w3id.org/iado/education> a owl:Ontology ;
+    owl:imports <https://w3id.org/iado/core> , <https://w3id.org/iado/service> ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/education> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO education and research"@en ;
+    dct:description "Students, teachers and researchers, fellowships, scholarships and research grants, courses and degrees, and the bodies that run schools, universities and research."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-18" .
+
+iado:StudentGroup a owl:Class ; rdfs:subClassOf iado:TargetGroup ;
+    rdfs:label "student group"@en ;
+    skos:definition "Students or candidates, such as school students or applicants for an examination."@en .
+
+iado:ResearchScholarGroup a owl:Class ; rdfs:subClassOf iado:StudentGroup ;
+    rdfs:label "research scholar group"@en ;
+    skos:definition "Research scholars and fellows, such as PhD students holding a fellowship."@en .
+
+iado:TeacherGroup a owl:Class ; rdfs:subClassOf iado:StaffGroup ;
+    rdfs:label "teacher group"@en ;
+    skos:definition "Teachers of schools, colleges or universities."@en .
+
+iado:ScientistGroup a owl:Class ; rdfs:subClassOf iado:StaffGroup ;
+    rdfs:label "scientist group"@en ;
+    skos:definition "Scientists and technical staff of research councils and laboratories."@en .
+
+iado:Fellowship a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "fellowship"@en ;
+    skos:definition "A monthly sum paid to a research scholar for a fixed tenure, such as a JRF or SRF."@en .
+
+iado:ResearchAssociateship a owl:Class ; rdfs:subClassOf iado:Fellowship ;
+    rdfs:label "research associateship"@en ;
+    skos:definition "A fellowship for researchers who already hold a doctorate."@en .
+
+iado:Scholarship a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "scholarship"@en ;
+    skos:definition "A sum paid to a student on merit or need."@en .
+
+iado:ResearchGrant a owl:Class ; rdfs:subClassOf iado:Entitlement ;
+    rdfs:label "research grant"@en ;
+    skos:definition "Money given for a research project or for research expenses."@en .
+
+iado:ContingencyGrant a owl:Class ; rdfs:subClassOf iado:ResearchGrant ;
+    rdfs:label "contingency grant"@en ;
+    skos:definition "A yearly grant to a research fellow for books, consumables and travel."@en .
+
+iado:ResearchProject a owl:Class ;
+    rdfs:label "research project"@en ;
+    skos:definition "A funded research project with an investigator and a duration. It is carried out under a scheme or with a grant; it is not itself a government scheme."@en .
+
+iado:Course a owl:Class ; rdfs:subClassOf iado:RegulatedItem ;
+    rdfs:label "course"@en ;
+    skos:definition "A course or programme of study that an institution offers. Provisions set its terms, such as its fee, its seats or who may join, and later provisions revise them."@en .
+
+iado:OnlineCourse a owl:Class ; rdfs:subClassOf iado:Course ;
+    rdfs:label "online course"@en ;
+    skos:definition "A course taught online, such as on SWAYAM."@en .
+
+iado:Degree a owl:Class ; rdfs:subClassOf iado:RegulatedItem ;
+    rdfs:label "degree"@en ;
+    skos:definition "A degree that a university may award, whose terms a provision sets."@en .
+
+iado:CourseApproval a owl:Class ; rdfs:subClassOf iado:Topic ;
+    rdfs:label "course approval"@en ;
+    skos:definition "Permission for an institution to run a course or to admit students. Not the approval a document records, which is iado:approvedBy."@en .
+
+iado:University a owl:Class ; rdfs:subClassOf iado:Institution ;
+    rdfs:label "university"@en ;
+    skos:definition "A university."@en .
+
+iado:College a owl:Class ; rdfs:subClassOf iado:Institution ;
+    rdfs:label "college"@en ;
+    skos:definition "A college."@en .
+
+iado:School a owl:Class ; rdfs:subClassOf iado:Institution ;
+    rdfs:label "school"@en ;
+    skos:definition "A school."@en .
+
+iado:Institute a owl:Class ; rdfs:subClassOf iado:Institution ;
+    rdfs:label "institute"@en ;
+    skos:definition "An institute of research or higher education."@en .
+
+iado:Laboratory a owl:Class ; rdfs:subClassOf iado:Institution ;
+    rdfs:label "laboratory"@en ;
+    skos:definition "A laboratory or research institute of a council."@en .
+
+iado:ResearchCouncil a owl:Class ; rdfs:subClassOf iado:StatutoryBody ;
+    rdfs:label "research council"@en ;
+    skos:definition "A council that funds and runs research laboratories."@en .
+
+iado:SchoolBoard a owl:Class ; rdfs:subClassOf iado:StatutoryBody ;
+    rdfs:label "school board"@en ;
+    skos:definition "A board that affiliates schools and conducts school examinations."@en .
+
+iado:SchoolOrganisation a owl:Class ; rdfs:subClassOf iado:StatutoryBody ;
+    rdfs:label "school organisation"@en ;
+    skos:definition "An autonomous body that runs schools."@en .
+
+iado:ExaminationAgency a owl:Class ; rdfs:subClassOf iado:StatutoryBody ;
+    rdfs:label "examination agency"@en ;
+    skos:definition "A body that conducts national examinations."@en .
+
+iado:ExaminationResult a owl:Class ; rdfs:subClassOf iado:PublishedList ;
+    rdfs:label "examination result"@en ;
+    skos:definition "The declared result of an examination."@en .
+
+iado:Semester a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "semester"@en ;
+    skos:definition "A term of the academic calendar, with its start and end dates."@en .
+
+iado:offeredBy a owl:ObjectProperty ;
+    rdfs:label "offered by"@en ; skos:definition "The body that offers the course."@en ;
+    rdfs:domain iado:Course ; rdfs:range org:Organization .
+
+# Course is an Item, so the core's disjointness axioms keep it apart from documents, provisions, groups and bodies.
+
+# A group of people is not a group of bodies.
+[] a owl:AllDisjointClasses ; owl:members ( iado:StudentGroup iado:InstitutionGroup ) .
+
+# Hindi labels
+iado:College rdfs:label "महाविद्यालय"@hi .
+iado:Course rdfs:label "पाठ्यक्रम"@hi .
+iado:ExaminationResult rdfs:label "परीक्षा परिणाम"@hi .
+iado:Fellowship rdfs:label "अध्येतावृत्ति"@hi .
+iado:Institute rdfs:label "संस्थान"@hi .
+iado:Laboratory rdfs:label "प्रयोगशाला"@hi .
+iado:ResearchCouncil rdfs:label "अनुसंधान परिषद"@hi .
+iado:ResearchGrant rdfs:label "अनुसंधान अनुदान"@hi .
+iado:Scholarship rdfs:label "छात्रवृत्ति"@hi .
+iado:School rdfs:label "विद्यालय"@hi .
+iado:StudentGroup rdfs:label "छात्र समूह"@hi .
+iado:TeacherGroup rdfs:label "शिक्षक समूह"@hi .
+iado:University rdfs:label "विश्वविद्यालय"@hi .
+
+# Term status (written by scripts/term_evidence.py from the use of each term; do not edit by hand)
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+iado:College vs:term_status "unstable" .
+iado:ContingencyGrant vs:term_status "unstable" .
+iado:Course vs:term_status "testing" .
+iado:CourseApproval vs:term_status "unstable" .
+iado:Degree vs:term_status "stable" .
+iado:ExaminationAgency vs:term_status "testing" .
+iado:ExaminationResult vs:term_status "unstable" .
+iado:Fellowship vs:term_status "stable" .
+iado:Institute vs:term_status "testing" .
+iado:Laboratory vs:term_status "unstable" .
+iado:OnlineCourse vs:term_status "unstable" .
+iado:ResearchAssociateship vs:term_status "unstable" .
+iado:ResearchCouncil vs:term_status "testing" .
+iado:ResearchGrant vs:term_status "unstable" .
+iado:ResearchProject vs:term_status "unstable" .
+iado:ResearchScholarGroup vs:term_status "stable" .
+iado:Scholarship vs:term_status "unstable" .
+iado:School vs:term_status "unstable" .
+iado:SchoolBoard vs:term_status "testing" .
+iado:SchoolOrganisation vs:term_status "testing" .
+iado:ScientistGroup vs:term_status "testing" .
+iado:Semester vs:term_status "unstable" .
+iado:StudentGroup vs:term_status "stable" .
+iado:TeacherGroup vs:term_status "stable" .
+iado:University vs:term_status "stable" .
+iado:offeredBy vs:term_status "unstable" .

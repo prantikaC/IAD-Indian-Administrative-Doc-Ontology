@@ -1,0 +1,8 @@
+# expect: entailed
+# premise: ontology+examples
+
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+
+ex:CBSE a org:Organization .
+

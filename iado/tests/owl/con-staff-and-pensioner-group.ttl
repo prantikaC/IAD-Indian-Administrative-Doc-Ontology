@@ -1,0 +1,8 @@
+# expect: consistent
+# Staff and pensioner groups may overlap (an employee retires and draws a pension), so they are not disjoint.
+
+@prefix iado: <https://w3id.org/iado#> .
+@prefix t: <https://w3id.org/iado/test/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+t:x a iado:StaffGroup, iado:PensionerGroup .

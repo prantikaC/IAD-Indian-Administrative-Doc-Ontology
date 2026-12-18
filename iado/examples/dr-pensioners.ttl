@@ -1,0 +1,126 @@
+# Dearness Relief for pensioners (DoPPW), forwarded by UGC. A different item and group from DA,
+# so nothing here may replace a DA rule (design check dr_not_da).
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ugc-circ-2024-11-19 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "UGC Circular F.No. 3-1/2004(Admn.I/A&B/2874), November 2024" ;
+    iado:issueDate "2024-11-19"^^xsd:date ;
+    rdfs:comment "The printed date line reads 'November 2024' without a day. The day is that of the date stamp, which is visible on the scan and noted by the transcriber but not transcribed; check it against the PDF." ;
+    iado:copiedTo ex:sections53 ;
+    a iado:Circular ;
+    iado:forwards ex:doppw-om-2024-10-30 ;
+    iado:hasProvision ex:ugc-dr-53 ;
+    iado:issuedBy ex:UGC ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The undersigned is directed to circulate the following Office Memorandum received from the Government of India, Ministry of Personnel, Public Grievances & Pensions, Department of Pension & Pensioners Welfare" ; iado:evidenceIn ex:src-ugc-0554849 ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "November 2024" ; iado:evidenceIn ex:src-ugc-0554849 ] ;
+    iado:documentNumber "F.No. 3-1/2004(Admn.I/A&B/2874)" ;
+    iado:signedBy ex:UGC-US-Admn .
+
+ex:doppw-om-2024-03-13 a iado:AdministrativeDocument ;
+    rdfs:label "DoPPW O.M. No. 42/02/2024-P&PW(D), 13 March 2024 (stub)" ;
+    iado:issueDate "2024-03-13"^^xsd:date ;
+    rdfs:comment "STUB: referenced only. Same reference number as the October O.M.: reference numbers do not identify notices on their own." ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:dr-50 ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DoPPW ;
+    iado:documentNumber "No. 42/02/2024-P&PW(D)" .
+
+ex:doppw-om-2024-10-30 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:CompensationAndPension ;
+    rdfs:label "DoPPW O.M. No. 42/02/2024-P&PW (D), 30 October 2024" ;
+    iado:issueDate "2024-10-30"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:dr-53 , ex:dr-rounding-2024 , ex:dr-arrears-2024 ;
+    iado:issuedBy ex:DoPPW ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "refer to this Department's OM No. 42/02/2024-P&PW(D) dated 13.03.2024" ; iado:evidenceIn ex:src-ugc-0554849 ] ;
+    iado:documentNumber "No. 42/02/2024-P&PW (D)" ;
+    iado:cites ex:doppw-om-2024-03-13 .
+
+ex:dr-50 a iado:Provision ;
+    rdfs:comment "STUB: value from 'existing rate of 50%'." ;
+    iado:applicableTo ex:CentralGovtPensioners ;
+    iado:knownOnlyByCitation true ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "enhanced from the existing rate of 50% to 53%" ; iado:evidenceIn ex:src-ugc-0554849 ] ;
+    iado:regulates ex:DRrate ;
+    iado:hasValue ex:dr-50-v .
+
+ex:dr-50-v a iado:Value ;
+    iado:amount 50 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:dr-53-v a iado:Value ;
+    iado:amount 53 ;
+    iado:hasUnit unit:PERCENT .
+
+ex:ugc-dr-53 a iado:Provision ;
+    iado:actionAssignedTo ex:sections53 ;
+    iado:actionText "Take further action on the enclosed order." ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "1. US(FD-I/A&B)/SO(FD-I-A)/SO(FD-I/B)/CU/DC/DU-fully funded/IUC Sections with the request to take further action in the matter." ; iado:evidenceIn ex:src-ugc-0554849 ] .
+
+ex:dr-53 a iado:Provision ;
+    iado:applicableTo ex:CentralGovtPensioners ;
+    iado:effectiveFrom "2024-07-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "shall be enhanced from the existing rate of 50% to 53% of the basic pension/family pension (including additional pension/family pension) w.e.f 01st July, 2024" ; iado:evidenceIn ex:src-ugc-0554849 ] ;
+    iado:regulates ex:DRrate ;
+    iado:hasValue ex:dr-53-v .
+
+
+# Kinds of provisions that their links do not show, set by hand.
+<https://w3id.org/iado/example/ugc-dr-53> iado:hasProvisionKind iado:InstructionKind .
+
+# Each rate is a percentage of the base pay or pension, paid per month.
+ex:dr-50-v iado:percentOf ex:BasicPension ; iado:paidPer "month" .
+ex:dr-53-v iado:percentOf ex:BasicPension ; iado:paidPer "month" .
+
+# Modality of each provision, read from its wording (must, may, must not, informs).
+ex:dr-53 iado:hasModality iado:Permissive .
+ex:ugc-dr-53 iado:hasModality iado:Requested .
+
+# From the v19 review: the units the UGC circular asks to act (its copy list)
+ex:sections53 a iado:TargetGroup ; rdfs:label "Units listed for further action in the 53% circular" .
+
+# The previous rate the order gives ("enhanced from 50% to 53%")
+ex:dr-53-v iado:statedPreviousAmount 50 .
+
+# ---------- Paragraphs 2 to 4 of the DoPPW O.M. of 30 October 2024 (v20: categories, rounding and arrears)
+# Paragraph 2: the 53 % rate applies to six categories; category (i) is ex:CentralGovtPensioners.
+ex:dr-53 iado:applicableTo ex:DefencePensioners , ex:AISPensioners , ex:RailwayPensioners , ex:ProvisionalPensioners , ex:BurmaPakistanPensioners ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "These rates of DR will be applicable to the following categories:-" ; iado:evidenceIn ex:src-ugc-0554849 ] ,
+      [ a iado:EvidenceSpan ; iado:quotedText "(i) Civilian Central Government Pensioners/Family Pensioners including Central Govt. absorbee pensioners in PSU/Autonomous Bodies" ; iado:evidenceIn ex:src-ugc-0554849 ] ,
+      [ a iado:EvidenceSpan ; iado:quotedText "(ii) The Armed Forces Pensioners/Family Pensioners and Civilian Pensioners/Family Pensioners paid out of the Defence Service Estimates." ; iado:evidenceIn ex:src-ugc-0554849 ] ,
+      [ a iado:EvidenceSpan ; iado:quotedText "(iii) All India Service Pensioners/Family Pensioners." ; iado:evidenceIn ex:src-ugc-0554849 ] ,
+      [ a iado:EvidenceSpan ; iado:quotedText "(iv) Railway Pensioners/Family Pensioners." ; iado:evidenceIn ex:src-ugc-0554849 ] ,
+      [ a iado:EvidenceSpan ; iado:quotedText "(v) Pensioners who are in receipt of provisional pension" ; iado:evidenceIn ex:src-ugc-0554849 ] ,
+      [ a iado:EvidenceSpan ; iado:quotedText "(vi) The Burma Civilian Pensioners/Family Pensioners and Pensioners/families of displaced Government Pensioners from Burma/Pakistan" ; iado:evidenceIn ex:src-ugc-0554849 ] .
+ex:DefencePensioners a iado:PensionerGroup ; rdfs:label "Armed Forces pensioners and civilian pensioners paid out of the Defence Service Estimates, and their family pensioners" ; iado:membershipDefinedBy ex:GoI .
+ex:AISPensioners a iado:PensionerGroup ; rdfs:label "All India Service pensioners and family pensioners" ; iado:membershipDefinedBy ex:GoI .
+ex:RailwayPensioners a iado:PensionerGroup ; rdfs:label "Railway pensioners and family pensioners" ; iado:membershipDefinedBy ex:GoI .
+ex:ProvisionalPensioners a iado:PensionerGroup ; rdfs:label "Pensioners in receipt of provisional pension" ; iado:membershipDefinedBy ex:GoI .
+ex:BurmaPakistanPensioners a iado:PensionerGroup ; rdfs:label "Burma civilian pensioners and family pensioners, and displaced Government pensioners from Burma or Pakistan" ; iado:membershipDefinedBy ex:GoI .
+
+# Paragraph 3: rounding ("shall be rounded off": mandatory)
+ex:dr-rounding-2024 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Mandatory ;
+    iado:topicClass iado:DearnessRelief ;
+    iado:applicableTo ex:CentralGovtPensioners ;
+    iado:actionText "round any fraction of a rupee in the Dearness Relief up to the next higher rupee" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "3. The payment of Dearness Relief involving a fraction of a rupee shall be rounded off to the next higher rupee." ; iado:evidenceIn ex:src-ugc-0554849 ] .
+
+# Paragraph 4: no arrears before the October 2024 pension ("shall not be made": prohibitive)
+ex:dr-arrears-2024 a iado:Provision ;
+    iado:hasProvisionKind iado:InstructionKind ;
+    iado:hasModality iado:Prohibitive ;
+    iado:topicClass iado:DearnessRelief ;
+    iado:applicableTo ex:CentralGovtPensioners ;
+    iado:actionText "pay no arrears of Dearness Relief before the disbursement of the pension of October 2024" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "4. The payment of arrears of Dearness Relief shall not be made before the date of disbursement of pension/family pension of October, 2024." ; iado:evidenceIn ex:src-ugc-0554849 ] .

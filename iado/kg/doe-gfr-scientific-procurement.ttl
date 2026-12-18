@@ -1,0 +1,187 @@
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix kg:   <https://w3id.org/iado/kg/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# DoE Procurement Policy Division O.M. No. F.20/42/2021-PPD of 5 June 2025 (iacs-645d213a1b, dev split, pages 1-2)
+# and the IACS O.M. No. 1.2/541 of 18 June 2025 that forwards it (page 3). For scientific ministries, departments
+# and research and educational institutes, the DoE O.M. lets Vice-Chancellors and Directors buy scientific equipment
+# and consumables outside GeM, raises the ceilings of GFR 2017 rules 154, 155, 161 and 162 for such purchases, and
+# lets them approve global tender enquiries up to Rs. 200 crore. The new ceilings are values; the old ones are kept
+# only in the quotes, since the O.M. sets special limits for one group rather than changing the words of the GFR.
+# The O.M. of 20 May 2024, which it continues, is known only from this one (stub).
+
+kg:doe-om-2025-06-05 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:FinanceAndProcurement , iado:EducationAndResearch ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "DoE (PPD) O.M. No. F.20/42/2021-PPD, 5 June 2025 (special GFR provisions for scientific ministries and departments)" ;
+    iado:issueDate "2025-06-05"^^xsd:date ;
+    iado:issuedBy kg:DoE-PPD ;
+    iado:documentNumber "F.20/42/2021-PPD" ;
+    iado:documentTitle "Special provisions for Scientific Ministries/ Departments in General Financial Rules (GFRs), 2017." ;
+    iado:inContinuationOf kg:doe-om-2024-05-20 ;
+    iado:approvedBy kg:DoE-SecyExp ;
+    iado:addressedTo kg:MinistrySecretariesFAs ;
+    iado:signedBy kg:DoE-US-PP ;
+    iado:signatory kg:SherBahadur ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-iacs-645d213a1b ] ;
+    iado:hasPart kg:doe-om-2025-06-05-para2 , kg:doe-om-2025-06-05-para3 , kg:doe-om-2025-06-05-para4 ,
+        kg:doe-om-2025-06-05-table ;
+    iado:hasProvision kg:gfr-scope , kg:gfr-nongem , kg:gfr-r154 , kg:gfr-r155 , kg:gfr-r162 , kg:gfr-r161 ,
+        kg:gfr-gte , kg:gfr-list .
+
+kg:doe-om-2025-06-05-para2 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "2" .
+kg:doe-om-2025-06-05-para3 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "3" .
+kg:doe-om-2025-06-05-para4 a iado:DocumentPart ; iado:hasPartKind iado:Paragraph ; iado:partNumber "4" .
+kg:doe-om-2025-06-05-table a iado:DocumentPart ; iado:hasPartKind iado:Table ; iado:withinPart kg:doe-om-2025-06-05-para3 ;
+    rdfs:label "Monetary ceilings under GFR rules 154, 155, 161 and 162" .
+
+kg:DoE-PPD a org:OrganizationalUnit ; rdfs:label "Procurement Policy Division, Department of Expenditure" ;
+    org:subOrganizationOf kg:DoE .
+kg:DoE-SecyExp a org:Post ; rdfs:label "Secretary (Expenditure)" ; org:postIn kg:DoE .
+kg:DoE-US-PP a org:Post ; rdfs:label "Under Secretary (Procurement Policy), Department of Expenditure" ; org:postIn kg:DoE-PPD .
+kg:SherBahadur a prov:Person ; rdfs:label "Sher Bahadur" ; iado:holdsPost kg:DoE-US-PP .
+kg:MinistrySecretariesFAs a iado:StaffGroup ; rdfs:label "Secretaries and Financial Advisers of all Ministries and Departments" ;
+    iado:membershipDefinedBy kg:GoI .
+kg:ScientificBodies a iado:InstitutionGroup ;
+    rdfs:label "Scientific ministries, departments and organisations listed in para 2 (DST, DBT, DSIR, DAE, DoS, MoES, DRDO, ICAR, DHR with ICMR, and research and educational institutes)" ;
+    iado:membershipDefinedBy kg:DoE .
+kg:ScientificBodyHeads a iado:StaffGroup ;
+    rdfs:label "Vice-Chancellors and Directors of scientific organisations and academic institutions in para 2" ;
+    iado:membershipDefinedBy kg:DoE .
+
+kg:GFR2017 a iado:StatutoryRules ; rdfs:label "General Financial Rules, 2017" .
+kg:GFR-r154-ceiling a iado:RegulatedItem ; rdfs:label "Ceiling for purchase of goods without quotation (GFR 2017 rule 154)" .
+kg:GFR-r155-ceiling a iado:RegulatedItem ; rdfs:label "Range for purchase of goods by a purchase committee (GFR 2017 rule 155)" .
+kg:GFR-r162-ceiling a iado:RegulatedItem ; rdfs:label "Ceiling for limited tender enquiry (GFR 2017 rule 162)" .
+kg:GFR-r161-ceiling a iado:RegulatedItem ; rdfs:label "Threshold for advertised tender enquiry (GFR 2017 rule 161)" .
+kg:GFR-GTE-ceiling a iado:RegulatedItem ; rdfs:label "Ceiling up to which a global tender enquiry may be approved (GFR 2017 rule 161(iv))" .
+
+kg:research-only a iado:Condition ; iado:hasConditionType iado:OtherCondition ;
+    iado:conditionText "for procurement of scientific equipment and consumables for research purpose only" .
+kg:non-gem a iado:Condition ; iado:hasConditionType iado:ModeCondition ; iado:conditionValue "non-GeM" ;
+    iado:conditionText "non-Government e-Marketplace (GeM) procurement" .
+kg:lower-limit a iado:Condition ; iado:hasConditionType iado:AmountThreshold ; iado:conditionText "lower limit" .
+kg:upper-limit a iado:Condition ; iado:hasConditionType iado:AmountThreshold ; iado:conditionText "upper limit" .
+
+kg:gfr-scope a iado:Provision ;
+    iado:hasProvisionKind iado:ClarificationKind ;
+    iado:hasModality iado:Informative ;
+    iado:inPart kg:doe-om-2025-06-05-para2 ;
+    iado:applicableTo kg:ScientificBodies ;
+    iado:clarifies kg:gfr2024-amendments ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "2. The above said amendments are applicable only to the following Ministries/ Departments/ Organizations of Government of India:" ; iado:evidenceIn kg:src-iacs-645d213a1b ] .
+
+kg:gfr-nongem a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasModality iado:Permissive ;
+    iado:inPart kg:doe-om-2025-06-05-para3 ;
+    iado:topicClass iado:Procurement ;
+    iado:applicableTo kg:ScientificBodyHeads ;
+    iado:hasCondition kg:non-gem , kg:research-only ;
+    iado:actionText "buy scientific equipment and consumables outside GeM" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "i. Vice-Chancellors/ Directors of scientific organisations / academic institutions under Ministries/ Department/ Organizations indicated at para 2 above are permitted to make non-Government e-Marketplace (GeM) procurement of scientific equipment and consumables." ; iado:evidenceIn kg:src-iacs-645d213a1b ] .
+
+kg:gfr-r154 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ; iado:hasModality iado:Permissive ; iado:inPart kg:doe-om-2025-06-05-table ;
+    iado:topicClass iado:Procurement ; iado:applicableTo kg:ScientificBodies ; iado:hasCondition kg:research-only ;
+    iado:regulates kg:GFR-r154-ceiling ; iado:hasValue kg:gfr-r154-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "154 | Purchase of goods without quotation | Rs. 1,00,000/- (Rupees one lakh) | Rs. 2,00,000/- (Rupees two lakh) |" ; iado:evidenceIn kg:src-iacs-645d213a1b ] .
+kg:gfr-r154-v a iado:Value ; iado:amount 200000 ; iado:hasUnit unit:CCY_INR .
+
+kg:gfr-r155 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ; iado:hasModality iado:Permissive ; iado:inPart kg:doe-om-2025-06-05-table ;
+    iado:topicClass iado:Procurement ; iado:applicableTo kg:ScientificBodies ; iado:hasCondition kg:research-only ;
+    iado:regulates kg:GFR-r155-ceiling ; iado:hasValue kg:gfr-r155-lo , kg:gfr-r155-hi ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "155 | Purchase of goods by Purchase Committee. | Rs. 1,00,000/- (Rupees one lakh) and upto Rs. 10,00,000/- (Rupees ten lakh) | Rs. 2,00,000/- (Rupees two lakh) and upto Rs. 25,00,000/- (Rupees twenty five lakh) |" ; iado:evidenceIn kg:src-iacs-645d213a1b ] .
+kg:gfr-r155-lo a iado:Value ; iado:amount 200000 ; iado:hasUnit unit:CCY_INR ; iado:hasCondition kg:lower-limit .
+kg:gfr-r155-hi a iado:Value ; iado:amount 2500000 ; iado:hasUnit unit:CCY_INR ; iado:hasCondition kg:upper-limit .
+
+kg:gfr-r162 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ; iado:hasModality iado:Permissive ; iado:inPart kg:doe-om-2025-06-05-table ;
+    iado:topicClass iado:Procurement ; iado:applicableTo kg:ScientificBodies ; iado:hasCondition kg:research-only ;
+    iado:regulates kg:GFR-r162-ceiling ; iado:hasValue kg:gfr-r162-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "162 | Limited Tender Enquiry (LTE) | Upto Rs. 50 lakh | Upto Rs. 1 crore |" ; iado:evidenceIn kg:src-iacs-645d213a1b ] .
+kg:gfr-r162-v a iado:Value ; iado:amount 10000000 ; iado:hasUnit unit:CCY_INR ; iado:textValue "Upto Rs. 1 crore" .
+
+kg:gfr-r161 a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ; iado:hasModality iado:Mandatory ; iado:inPart kg:doe-om-2025-06-05-table ;
+    iado:topicClass iado:Procurement ; iado:applicableTo kg:ScientificBodies ; iado:hasCondition kg:research-only ;
+    iado:regulates kg:GFR-r161-ceiling ; iado:hasValue kg:gfr-r161-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "161 | Advertised Tender Enquiry | Above Rs. 50 lakh | Above Rs. 1 crore. |" ; iado:evidenceIn kg:src-iacs-645d213a1b ] .
+kg:gfr-r161-v a iado:Value ; iado:amount 10000000 ; iado:hasUnit unit:CCY_INR ; iado:textValue "Above Rs. 1 crore" .
+
+kg:gfr-gte a iado:Provision ;
+    iado:hasProvisionKind iado:TermsKind ; iado:hasModality iado:Permissive ; iado:inPart kg:doe-om-2025-06-05-para3 ;
+    iado:topicClass iado:Procurement ; iado:applicableTo kg:ScientificBodyHeads ; iado:hasCondition kg:research-only ;
+    iado:regulates kg:GFR-GTE-ceiling ; iado:hasValue kg:gfr-gte-v ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Vice-Chancellors/ Directors concerned, as the case may be, shall be the competent authority to approve issuance of Global Tender Enquiry (GTEs) upto Rs.200 crore under Rule 161(iv) of GFRs, 2017, where they are satisfied that there is justification for such exemption." ; iado:evidenceIn kg:src-iacs-645d213a1b ] .
+kg:gfr-gte-v a iado:Value ; iado:amount 2000000000 ; iado:hasUnit unit:CCY_INR .
+
+kg:gfr-list a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Requested ;
+    iado:actionAssignedTo kg:ScientificBodies ;
+    iado:inPart kg:doe-om-2025-06-05-para4 ;
+    iado:topicClass iado:Procurement ;
+    iado:applicableTo kg:ScientificBodies ;
+    iado:actionText "compile a list of these procurements and share it with the administrative ministry at the end of each financial year" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "A list of such procurements may be compiled and shared with concerned Administrative Ministry at the end of every Financial Year." ; iado:evidenceIn kg:src-iacs-645d213a1b ] .
+
+# ---------- the O.M. of 20 May 2024, known from this one (stub)
+
+kg:doe-om-2024-05-20 a iado:AdministrativeDocument ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "DoE (PPD) O.M. No. 20/42/2021-PPD, 20 May 2024 (amendments in GFRs for scientific ministries and departments)" ;
+    iado:issueDate "2024-05-20"^^xsd:date ;
+    iado:issuedBy kg:DoE-PPD ;
+    iado:documentNumber "20/42/2021-PPD" ;
+    iado:knownOnlyByCitation true ;
+    iado:hasProvision kg:gfr2024-amendments .
+kg:gfr2024-amendments a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo kg:ScientificBodies ;
+    iado:amends kg:GFR2017 ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "this Department's OM's of even number dated 20.05.2024 vide which amendments in the GFRs were carried out by this Department for Scientific Ministries/ Departments/ Organisations." ; iado:evidenceIn kg:src-iacs-645d213a1b ] .
+
+# ---------- the IACS O.M. that forwards it (page 3 of the same file)
+
+kg:iacs-om-2025-06-18 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:FinanceAndProcurement , iado:EducationAndResearch ;
+    a iado:OfficeMemorandum ;
+    rdfs:label "IACS O.M. No. 1.2/541, 18 June 2025 (forwards DoE O.M. of 5 June 2025 on GFR provisions)" ;
+    iado:issueDate "2025-06-18"^^xsd:date ;
+    iado:issuedBy kg:IACS ;
+    iado:documentNumber "1.2/541" ;
+    iado:documentTitle "Special provisions for Scientific Ministries/Departments in General Financial Rules (GFRs), 2017." ;
+    iado:forwards kg:doe-om-2025-06-05 ;
+    iado:copiedTo kg:IACS-Staff ;
+    iado:signedBy kg:IACS-ActingRegistrar ;
+    iado:signatory kg:PurbashaBanerjee ;
+    iado:hasSourceDocument [ a iado:SourceDocument ; iado:hasSourceCopy kg:src-iacs-645d213a1b ] ;
+    iado:hasProvision kg:iacs-gfr-fwd .
+kg:IACS-ActingRegistrar a org:Post ; rdfs:label "Acting Registrar, IACS" ; org:postIn kg:IACS .
+kg:PurbashaBanerjee a prov:Person ; rdfs:label "Purbasha Banerjee" ; iado:holdsPost kg:IACS-ActingRegistrar .
+kg:IACS-Staff a iado:StaffGroup ; rdfs:label "Faculty members and staff of IACS" ; iado:membershipDefinedBy kg:IACS .
+kg:iacs-gfr-fwd a iado:Provision ;
+    iado:hasProvisionKind iado:ProcedureKind ;
+    iado:hasModality iado:Requested ;
+    iado:applicableTo kg:IACS-Staff ;
+    iado:actionAssignedTo kg:Chairs ;
+    iado:actionText "bring the forwarded O.M. to the notice of faculty members under each chair" ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "Copy forwarded for information and necessary action to:" ; iado:evidenceIn kg:src-iacs-645d213a1b ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "3. All Chairs of Schools with a request to bring it under the notice of all faculty members under them" ; iado:evidenceIn kg:src-iacs-645d213a1b ] .
+
+kg:src-iacs-645d213a1b a iado:SourceCopy ;
+    iado:language "en" ;
+    spdx:fileName "pdf/iacs/iacs-645d213a1b.pdf" ;
+    iado:sourceURL "https://www.iacs.res.in/modules/news/images/news_20-06-255641.pdf"^^xsd:anyURI ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "645d213a1beebf049ea75cdc1a098c6ac4fce0f03b16fc127b52b544ea4ca547"^^xsd:hexBinary ] .
+
+# From the v19 review: the forwarding note asks the Chairs of Schools, not all staff, to act
+kg:Chairs a iado:TargetGroup ; rdfs:label "All Chairs of Schools" ; iado:membershipDefinedBy kg:IACS .

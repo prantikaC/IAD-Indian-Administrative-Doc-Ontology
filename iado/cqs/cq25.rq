@@ -1,0 +1,20 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ25 Which provision governs group G at body B on date D, its own or an adopted one?
+# Test: G = UGC employees, item = DA, D = 2022-02-01, as known today
+
+SELECT ?provision ?value ?adoptedFrom ?adoptedIssuer WHERE {
+  ?provision iado:applicableTo ex:UGCEmployees ; iado:topicClass iado:DearnessAllowance ; iado:effectiveFrom ?from ; iado:hasValue/iado:amount ?value .
+  ?provision iado:provisionOf/iado:issuedBy ex:UGC .
+  FILTER NOT EXISTS { ?provision (iado:provisionOf)?/iado:knownOnlyByCitation true }
+  OPTIONAL { ?provision iado:endedOn ?actual } OPTIONAL { ?provision iado:effectiveUntil ?expiry }
+  BIND(COALESCE(?actual,?expiry) AS ?until)
+  FILTER (?from <= "2022-02-01"^^xsd:date && (!BOUND(?until) || ?until > "2022-02-01"^^xsd:date))
+  OPTIONAL { ?provision iado:adopts ?adoptedFrom . ?adoptedFrom iado:provisionOf/iado:issuedBy ?adoptedIssuer . }
+}

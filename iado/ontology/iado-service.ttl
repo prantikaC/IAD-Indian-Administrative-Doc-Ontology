@@ -1,0 +1,135 @@
+@prefix iado: <https://w3id.org/iado#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://w3id.org/iado/service> a owl:Ontology ;
+    owl:imports <https://w3id.org/iado/core> ;
+    owl:versionIRI <https://w3id.org/iado/1.0.0/service> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "IADO service: careers, posts and staff"@en ;
+    dct:description "Groups of employees and pensioners, career changes (appointment, promotion, transfer, deputation, retirement), vacancies and seniority lists, for any body that employs staff."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-18" .
+
+iado:StaffGroup a owl:Class ; rdfs:subClassOf iado:TargetGroup ;
+    rdfs:label "staff group"@en ;
+    skos:definition "Employees of one or more bodies, such as Central Government employees, employees of a public sector bank or the staff of a council."@en .
+
+iado:PensionerGroup a owl:Class ; rdfs:subClassOf iado:TargetGroup ;
+    rdfs:label "pensioner group"@en ;
+    skos:definition "Pensioners and family pensioners."@en .
+
+iado:CareerChange a owl:Class ; rdfs:subClassOf iado:Event ;
+    rdfs:label "career change"@en ;
+    skos:definition "An event in a person's service that a provision makes: an appointment, promotion, transfer, deputation, additional charge, reversion or retirement, linking the person and a post. It starts on the provision's effective date and, for a fixed term such as a seat on a committee, ends on the provision's effectiveUntil."@en .
+
+iado:Appointment a owl:Class ; rdfs:subClassOf iado:CareerChange ;
+    rdfs:label "appointment"@en ;
+    skos:definition "A person is appointed to a post, including a seat on a committee."@en .
+
+iado:Promotion a owl:Class ; rdfs:subClassOf iado:CareerChange ;
+    rdfs:label "promotion"@en ;
+    skos:definition "A person moves to a higher post or pay level."@en .
+
+iado:Transfer a owl:Class ; rdfs:subClassOf iado:CareerChange ;
+    rdfs:label "transfer"@en ;
+    skos:definition "A person moves to another post or place at the same level."@en .
+
+iado:Deputation a owl:Class ; rdfs:subClassOf iado:CareerChange ;
+    rdfs:label "deputation"@en ;
+    skos:definition "A person is lent to another body for a period."@en .
+
+iado:AdditionalCharge a owl:Class ; rdfs:subClassOf iado:CareerChange ;
+    rdfs:label "additional charge"@en ;
+    skos:definition "A person holds another post in addition to their own for a period."@en .
+
+iado:Reversion a owl:Class ; rdfs:subClassOf iado:CareerChange ;
+    rdfs:label "reversion"@en ;
+    skos:definition "A person returns to a lower or the original post."@en .
+
+iado:Retirement a owl:Class ; rdfs:subClassOf iado:CareerChange ;
+    rdfs:label "retirement"@en ;
+    skos:definition "A person leaves service on reaching the age of retirement or voluntarily."@en .
+
+iado:Vacancy a owl:Class ; rdfs:subClassOf iado:RegulatedItem ;
+    rdfs:label "vacancy"@en ;
+    skos:definition "Posts that a provision advertises, with their number and mode of recruitment. A vacancy keeps its identity across documents: a corrigendum may change its last date or its number of posts. Who may apply is given by the provision's group."@en .
+
+iado:SeniorityList a owl:Class ; rdfs:subClassOf iado:PublishedList ;
+    rdfs:label "seniority list"@en ;
+    skos:definition "A list of the holders of a post or cadre in order of seniority."@en .
+
+iado:makes a owl:ObjectProperty ;
+    rdfs:label "makes"@en ; skos:definition "A career change that the provision makes."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:CareerChange .
+
+iado:concernsPerson a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "concerns person"@en ; skos:definition "The person whose career changes."@en ;
+    rdfs:domain iado:CareerChange ; rdfs:range prov:Person .
+
+iado:concernsPost a owl:ObjectProperty ;
+    rdfs:label "concerns post"@en ; skos:definition "The post that the career change concerns: the post the person takes up, or leaves on retirement."@en ;
+    rdfs:domain iado:CareerChange ; rdfs:range org:Post .
+
+iado:holdsPost a owl:ObjectProperty ;
+    rdfs:label "holds post"@en ; skos:definition "A post the person holds."@en ;
+    rdfs:domain prov:Person ; rdfs:range org:Post .
+
+iado:advertises a owl:ObjectProperty ;
+    rdfs:label "advertises"@en ; skos:definition "A vacancy that the provision advertises."@en ;
+    rdfs:domain iado:Provision ; rdfs:range iado:Vacancy .
+
+iado:vacantPost a owl:ObjectProperty ;
+    rdfs:label "vacant post"@en ; skos:definition "The post that is vacant."@en ;
+    rdfs:domain iado:Vacancy ; rdfs:range org:Post .
+
+iado:numberOfPosts a owl:DatatypeProperty ;
+    rdfs:label "number of posts"@en ; skos:definition "How many posts are vacant."@en ;
+    rdfs:domain iado:Vacancy ; rdfs:range xsd:integer .
+
+iado:recruitmentMode a owl:DatatypeProperty ;
+    rdfs:label "recruitment mode"@en ; skos:definition "How the post is filled: direct recruitment, deputation, promotion or a mix."@en ;
+    rdfs:domain iado:Vacancy ; rdfs:range xsd:string .
+
+# CareerChange (an Event) and Vacancy (an Item) are kept apart from the other core classes by the core's
+# disjointness axioms; that a career change is not a scheduled event is stated in the umbrella ontology.
+
+# Hindi labels
+iado:AdditionalCharge rdfs:label "अतिरिक्त प्रभार"@hi .
+iado:Appointment rdfs:label "नियुक्ति"@hi .
+iado:Deputation rdfs:label "प्रतिनियुक्ति"@hi .
+iado:PensionerGroup rdfs:label "पेंशनभोगी समूह"@hi .
+iado:Promotion rdfs:label "पदोन्नति"@hi .
+iado:Retirement rdfs:label "सेवानिवृत्ति"@hi .
+iado:SeniorityList rdfs:label "वरिष्ठता सूची"@hi .
+iado:StaffGroup rdfs:label "कर्मचारी समूह"@hi .
+iado:Transfer rdfs:label "स्थानांतरण"@hi .
+iado:Vacancy rdfs:label "रिक्ति"@hi .
+
+# Term status (written by scripts/term_evidence.py from the use of each term; do not edit by hand)
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+iado:AdditionalCharge vs:term_status "unstable" .
+iado:Appointment vs:term_status "stable" .
+iado:CareerChange vs:term_status "stable" .
+iado:Deputation vs:term_status "unstable" .
+iado:PensionerGroup vs:term_status "stable" .
+iado:Promotion vs:term_status "stable" .
+iado:Retirement vs:term_status "unstable" .
+iado:Reversion vs:term_status "unstable" .
+iado:SeniorityList vs:term_status "testing" .
+iado:StaffGroup vs:term_status "stable" .
+iado:Transfer vs:term_status "testing" .
+iado:Vacancy vs:term_status "stable" .
+iado:advertises vs:term_status "stable" .
+iado:concernsPerson vs:term_status "stable" .
+iado:concernsPost vs:term_status "stable" .
+iado:holdsPost vs:term_status "stable" .
+iado:makes vs:term_status "stable" .
+iado:numberOfPosts vs:term_status "stable" .
+iado:recruitmentMode vs:term_status "stable" .
+iado:vacantPost vs:term_status "stable" .

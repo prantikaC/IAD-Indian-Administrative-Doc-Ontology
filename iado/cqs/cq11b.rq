@@ -1,0 +1,17 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ11 What must group G do under document N, and by when?
+# Test: G = life insurers, N = IRDAI circular of 06.03.2020 amending the master circular on point-of-sales persons; G is the group the action is assigned to
+
+SELECT ?action ?due ?cutoff WHERE {
+  VALUES (?document ?group) { (ex:irdai-cir-2020-03-06 ex:LifeInsurers) }
+  ?document iado:hasProvision ?r .
+  ?r iado:actionAssignedTo ?group ; iado:hasModality iado:Mandatory ; iado:actionText ?action .
+  OPTIONAL { ?r iado:deadline ?due } OPTIONAL { ?r iado:deadlineAt ?cutoff }
+}

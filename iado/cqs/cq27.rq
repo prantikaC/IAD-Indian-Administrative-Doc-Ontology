@@ -1,0 +1,20 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ27 Which committees did body B set up, with what tenure, seats and members?
+# Test: B = CSIR; tenure = the dates of the constituting provision; members are seats, that is posts in the committee
+
+SELECT DISTINCT ?committee ?start ?end ?seat ?member WHERE {
+  ?document iado:issuedBy ex:CSIR ; iado:hasProvision ?r .
+  ?r iado:constitutes ?committee ; iado:effectiveFrom ?start .
+  OPTIONAL { ?r iado:effectiveUntil ?end }
+  OPTIONAL { ?seat org:postIn ?committee .
+    OPTIONAL { ?document iado:hasProvision/iado:makes ?a .
+      ?a a iado:Appointment ; iado:concernsPost ?seat ; iado:concernsPerson ?member }
+  }
+}

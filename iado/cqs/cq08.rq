@@ -1,0 +1,29 @@
+PREFIX iado:  <https://w3id.org/iado#>
+PREFIX ex:   <https://w3id.org/iado/example/>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ8 What value did item I have for group G on date D, counting every document known today?
+# Test: I = DA rate, G = Central Government employees, D = 2021-09-01; DoE orders on basic pay; stubs excluded; a value ends when a later value revises it, it is withdrawn or its end date passes
+
+SELECT ?order ?value ?from ?issued WHERE {
+  VALUES ?day { "2021-09-01"^^xsd:date }
+  ?r iado:regulates ex:DArate ; iado:applicableTo ex:CentralGovtEmployees ;
+     iado:hasValue ?entry ; iado:effectiveFrom ?from ; iado:provisionOf ?order .
+  ?order iado:issuedBy ex:DoE ; iado:issueDate ?issued .
+  ?entry iado:amount ?value ; iado:percentOf ex:BasicPay .
+  FILTER (?from <= ?day)
+  FILTER NOT EXISTS { ?order iado:knownOnlyByCitation true }
+  FILTER NOT EXISTS { ?r iado:knownOnlyByCitation true }
+  FILTER NOT EXISTS { ?r iado:effectiveUntil ?end . FILTER(?end <= ?day) }
+  FILTER NOT EXISTS { ?w iado:withdraws ?r ; iado:effectiveFrom ?wf ; iado:provisionOf/iado:issueDate ?wi . FILTER (?wf <= ?day) }
+  FILTER NOT EXISTS { ?r iado:endedOn ?ended . FILTER (?ended <= ?day) }
+  FILTER NOT EXISTS {
+    ?later iado:revisesValue+ ?entry .
+    ?q iado:hasValue ?later ; iado:effectiveFrom ?since ; iado:provisionOf/iado:issueDate ?issued2 .
+    FILTER (?since <= ?day)
+  }
+}

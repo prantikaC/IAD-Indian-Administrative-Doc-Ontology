@@ -1,0 +1,85 @@
+# WISE-PhD fellowship revision (DST, 18.10.2023), retrospective to 01.01.2023, triggered by the JRF
+# revision of 26.06.2023. The old amount is known only from the "Existing" column.
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://w3id.org/iado/example/> .
+@prefix iado: <https://w3id.org/iado#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:dst-om-2023-10-18 a iado:AdministrativeDocument ;
+    iado:hasSubjectDomain iado:EducationAndResearch ;
+    rdfs:label "DST O.M. No. DST/WISE-PhD/2023-2024, 18 October 2023" ;
+    iado:issueDate "2023-10-18"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:hasProvision ex:wise-37000 ;
+    iado:issuedBy ex:DST ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The fellowship for Junior Research Fellowship (JRF) has been revised vide this Department’s OM No. DST/PCPM/Z-06/2022 dated 26.06.2023." ; iado:evidenceIn ex:src-iacs-wise-phd ] ;
+    iado:documentNumber "No. DST/WISE-PhD/2023-2024" ;
+    iado:cites ex:dst-om-2023-06-26 ;
+    iado:signedBy ex:DST-WISE-Head .
+
+ex:dst-wise-phd-earlier a iado:AdministrativeDocument ;
+    rdfs:label "Earlier WISE-PhD norms (stub; notice not identified)" ;
+    rdfs:comment "STUB: the O.M. that set Rs. 31,000 is not named in the text or in the corpus." ;
+    iado:hasProvision ex:wise-31000 ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DST .
+
+ex:dst-om-2023-06-26 a iado:AdministrativeDocument ;
+    rdfs:label "DST O.M. No. DST/PCPM/Z-06/2022, 26 June 2023 (stub; JRF revision)" ;
+    iado:issueDate "2023-06-26"^^xsd:date ;
+    a iado:OfficeMemorandum ;
+    iado:knownOnlyByCitation true ;
+    iado:issuedBy ex:DST ;
+    iado:hasProvision ex:dst-jrf-2023 ;
+    iado:documentNumber "No. DST/PCPM/Z-06/2022" .
+
+# What the WISE-PhD O.M. says of the cited O.M.: it revised the JRF fellowship. Amount and date are not given.
+ex:dst-jrf-2023 a iado:Provision ;
+    iado:knownOnlyByCitation true ;
+    iado:applicableTo ex:DSTJuniorResearchFellows ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The fellowship for Junior Research Fellowship (JRF) has been revised vide this Department’s OM No. DST/PCPM/Z-06/2022 dated 26.06.2023." ; iado:evidenceIn ex:src-iacs-wise-phd ] ;
+    iado:regulates ex:DSTJRFFellowship .
+ex:DSTJRFFellowship a iado:Fellowship ;
+    rdfs:label "Junior Research Fellowship (JRF) amount, DST" .
+ex:DSTJuniorResearchFellows a iado:ResearchScholarGroup ;
+    rdfs:label "Junior Research Fellows supported by DST" .
+
+ex:wise-31000-v a iado:Value ;
+    iado:amount 31000 ;
+    iado:hasUnit unit:CCY_INR ;
+    iado:paidPer "month" .
+
+ex:wise-37000 a iado:Provision ;
+    iado:applicableTo ex:WISEPhDFellows ;
+    iado:effectiveFrom "2023-01-01"^^xsd:date ;
+    iado:hasProvisionKind iado:TermsKind ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "The fellowship under WISE-PhD programme is also hereby revised as mentioned below" ; iado:evidenceIn ex:src-iacs-wise-phd ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "The revised norms become effective from 01.01.2023." ; iado:evidenceIn ex:src-iacs-wise-phd ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "WISE Fellowship for Ph.D. (WISE-PhD) | Rs. 31,000/- | Rs. 37,000/-" ; iado:evidenceIn ex:src-iacs-wise-phd ] ,
+        [ a iado:EvidenceSpan ; iado:quotedText "Amount of Fellowship per month" ; iado:evidenceIn ex:src-iacs-wise-phd ] ;
+    iado:replaces ex:wise-31000 ;
+    iado:regulates ex:WISEPhDFellowship ;
+    iado:hasValue ex:wise-37000-v .
+
+ex:wise-37000-v a iado:Value ;
+    iado:amount 37000 ;
+    iado:hasUnit unit:CCY_INR ;
+    iado:paidPer "month" .
+
+ex:wise-31000 a iado:Provision ;
+    rdfs:comment "STUB: value from the 'Existing' column; effective date unknown." ;
+    iado:applicableTo ex:WISEPhDFellows ;
+    iado:knownOnlyByCitation true ;
+    iado:hasEvidence [ a iado:EvidenceSpan ; iado:quotedText "WISE Fellowship for Ph.D. (WISE-PhD) | Rs. 31,000/-" ; iado:evidenceIn ex:src-iacs-wise-phd ] ;
+    iado:regulates ex:WISEPhDFellowship ;
+    iado:hasValue ex:wise-31000-v .
+
+
+# Modality of each provision, read from its wording (must, may, must not, informs).
+ex:wise-37000 iado:hasModality iado:Permissive .
+
+# From the v19 review: the revised rate replaces the earlier one for the same tenure
+ex:wise-37000-v iado:revisesValue ex:wise-31000-v .
